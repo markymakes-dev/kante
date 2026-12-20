@@ -48,7 +48,7 @@ export const KanteMeter: React.FC<KanteMeterProps> = ({
     .filter((seg) => seg.widthPct > 0);
 
   return (
-    <div className={cn('space-y-1.5', className)}>
+    <div data-slot="kante-meter" className={cn('space-y-1.5', className)}>
       <div
         role="progressbar"
         aria-valuenow={pct}

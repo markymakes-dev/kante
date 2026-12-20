@@ -42,7 +42,7 @@ export const KanteTimePicker: React.FC<KanteTimePickerProps> = ({
   const [emer, setEmer] = useState<'AM' | 'PM'>('PM');
 
   return (
-    <div className={cn('space-y-1', className)}>
+    <div data-slot="kante-time-picker" className={cn('space-y-1', className)}>
       {label ? (
         <label htmlFor={fieldId} className="block text-[12.5px] font-bold text-[var(--kante-ink)]">
           {label}

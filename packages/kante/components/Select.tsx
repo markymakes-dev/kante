@@ -133,7 +133,7 @@ export const KanteSelect: React.FC<KanteSelectProps> = ({
 
   if (useSheet) {
     return (
-      <div className={cn('space-y-1', className)}>
+      <div data-slot="kante-select" className={cn('space-y-1', className)}>
         {label ? (
           <label htmlFor={fieldId} className="block text-[12.5px] font-bold text-[var(--kante-ink)]">
             {label}
@@ -182,7 +182,7 @@ export const KanteSelect: React.FC<KanteSelectProps> = ({
   }
 
   return (
-    <div className={cn('space-y-1', className)}>
+    <div data-slot="kante-select" className={cn('space-y-1', className)}>
       {label ? (
         <label htmlFor={fieldId} className="block text-[12.5px] font-bold text-[var(--kante-ink)]">
           {label}

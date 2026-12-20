@@ -9,7 +9,21 @@
 :root {
   color-scheme: light;
 
-  /* Surfaces & Inks (Paper Light) */
+  /* Tier 1 — 12-Step OKLCH Neutral Scale (Paper Light) */
+  --kante-neutral-1: oklch(0.971 0.011 94);
+  --kante-neutral-2: oklch(1 0 0);
+  --kante-neutral-3: oklch(0.952 0.013 92);
+  --kante-neutral-4: oklch(0.924 0.014 91);
+  --kante-neutral-5: oklch(0.892 0.016 90);
+  --kante-neutral-6: oklch(0.842 0.014 256);
+  --kante-neutral-7: oklch(0.734 0.018 258);
+  --kante-neutral-8: oklch(0.588 0.022 258);
+  --kante-neutral-9: oklch(0.456 0.028 258);
+  --kante-neutral-10: oklch(0.382 0.030 260);
+  --kante-neutral-11: oklch(0.415 0.027 258);
+  --kante-neutral-12: oklch(0.208 0.029 262);
+
+  /* Tier 2 — Semantic Surfaces & Inks (Paper Light) */
   --kante-paper: #F7F5EE;
   --kante-surface: #FFFFFF;
   --kante-surface-subtle: #F2EFE6;
@@ -19,7 +33,18 @@
   --kante-shadow: #121826;
   --kante-divider: rgba(18, 24, 38, 0.14);
 
-  /* Brand & Semantic Accents */
+  /* Tier 2 — v0.3.0 Canonical Semantic Aliases */
+  --kante-bg-canvas: var(--kante-paper);
+  --kante-bg-surface: var(--kante-surface);
+  --kante-bg-subtle: var(--kante-surface-subtle);
+  --kante-bg-raised: var(--kante-surface);
+  --kante-fg-default: var(--kante-ink);
+  --kante-fg-muted: var(--kante-ink-muted);
+  --kante-fg-on-gold: #121826;
+  --kante-border-strong: 1.5px;
+  --kante-border-hairline: 1px;
+
+  /* Brand & Semantic Accents (Swiss 5-Ink — zero purple/violet) */
   --kante-gold: #F5C518;
   --kante-gold-hover: #FACC15;
   --kante-cobalt: #2563EB;
@@ -32,7 +57,13 @@
   --kante-crimson-text: #9F1239;
   --kante-slate: #475569;
 
-  /* Radii & Hard Offset Elevation */
+  /* Single-knob active accent (defaults to Gold) */
+  --kante-accent: var(--kante-gold);
+  --kante-accent-hover: var(--kante-gold-hover);
+  --kante-accent-fg: #121826;
+  --kante-accent-ring: var(--kante-gold);
+
+  /* Radii (Concentric law: 16px outer - 6px pad = 10px inner) & Hard Offset Elevation */
   --kante-radius-swatch: 2px;
   --kante-radius-stamp: 4px;
   --kante-radius-control: 8px;
@@ -50,13 +81,27 @@
 [data-theme="dark"] {
   color-scheme: dark;
 
-  /* Surfaces & Inks (Drafting Obsidian Dark) */
+  /* Tier 1 — 12-Step OKLCH Neutral Scale (Drafting Obsidian Dark) */
+  --kante-neutral-1: oklch(0.178 0.014 260);
+  --kante-neutral-2: oklch(0.222 0.019 262);
+  --kante-neutral-3: oklch(0.262 0.022 262);
+  --kante-neutral-4: oklch(0.305 0.024 262);
+  --kante-neutral-5: oklch(0.348 0.026 262);
+  --kante-neutral-6: oklch(0.385 0.022 260);
+  --kante-neutral-7: oklch(0.478 0.022 258);
+  --kante-neutral-8: oklch(0.585 0.020 256);
+  --kante-neutral-9: oklch(0.840 0.168 90);
+  --kante-neutral-10: oklch(0.875 0.164 93);
+  --kante-neutral-11: oklch(0.715 0.020 256);
+  --kante-neutral-12: oklch(0.958 0.013 91);
+
+  /* Tier 2 — Surfaces & Inks (Drafting Obsidian Dark) */
   --kante-paper: #0E1117;
   --kante-surface: #161B26;
   --kante-surface-subtle: #1D2433;
   --kante-ink: #F4F1E8;
   --kante-ink-muted: #94A3B8;
-  --kante-border: #F5C518;
+  --kante-border: var(--kante-accent);
   --kante-shadow: #000000;
   --kante-divider: rgba(244, 241, 232, 0.14);
 
@@ -64,6 +109,42 @@
   --kante-emerald-text: #34D399;
   --kante-orange-text: #FB923C;
   --kante-crimson-text: #FB7185;
+}
+
+/* Single-knob Accent Theme Presets */
+[data-accent="gold"] {
+  --kante-accent: #F5C518;
+  --kante-accent-hover: #FACC15;
+  --kante-accent-fg: #121826;
+  --kante-accent-ring: #F5C518;
+}
+
+[data-accent="cobalt"] {
+  --kante-accent: #2563EB;
+  --kante-accent-hover: #1D4ED8;
+  --kante-accent-fg: #FFFFFF;
+  --kante-accent-ring: #2563EB;
+}
+
+[data-accent="emerald"] {
+  --kante-accent: #047857;
+  --kante-accent-hover: #065F46;
+  --kante-accent-fg: #FFFFFF;
+  --kante-accent-ring: #047857;
+}
+
+[data-accent="orange"] {
+  --kante-accent: #EA580C;
+  --kante-accent-hover: #C2410C;
+  --kante-accent-fg: #FFFFFF;
+  --kante-accent-ring: #EA580C;
+}
+
+[data-accent="crimson"] {
+  --kante-accent: #9F1239;
+  --kante-accent-hover: #881337;
+  --kante-accent-fg: #FFFFFF;
+  --kante-accent-ring: #9F1239;
 }
 
 @layer base {
@@ -141,6 +222,12 @@
     box-shadow: none;
   }
 
+  .kante-btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+    box-shadow: none;
+  }
+
   .kante-btn-gold {
     background-color: var(--kante-gold);
     color: #121826;
@@ -149,6 +236,20 @@
 
   .kante-btn-gold:hover:not(:disabled) {
     background-color: var(--kante-gold-hover);
+  }
+
+  .kante-btn-accent {
+    background-color: var(--kante-accent);
+    color: var(--kante-accent-fg);
+    border-color: #121826;
+  }
+
+  [data-theme="dark"] .kante-btn-accent {
+    border-color: var(--kante-accent);
+  }
+
+  .kante-btn-accent:hover:not(:disabled) {
+    background-color: var(--kante-accent-hover);
   }
 
   .kante-btn-surface {
@@ -162,6 +263,8 @@
 
   .kante-input {
     width: 100%;
+    max-width: 100%;
+    min-width: 0;
     border: 1.5px solid var(--kante-border);
     border-radius: var(--kante-radius-control);
     background-color: var(--kante-surface);
@@ -175,7 +278,7 @@
   .kante-input:focus-visible,
   .kante-input:focus {
     outline: none;
-    box-shadow: 0 0 0 3px var(--kante-gold);
+    box-shadow: 0 0 0 3px var(--kante-accent-ring, var(--kante-gold));
   }
 
   .kante-dock {
@@ -211,11 +314,11 @@
   }
 
   .kante-pin-cell[data-filled="true"] {
-    background-color: color-mix(in srgb, var(--kante-gold) 12%, var(--kante-surface));
+    background-color: color-mix(in srgb, var(--kante-accent) 12%, var(--kante-surface));
   }
 
   .kante-pin-cell[data-complete="true"] {
-    background-color: color-mix(in srgb, var(--kante-gold) 24%, var(--kante-surface));
+    background-color: color-mix(in srgb, var(--kante-accent) 24%, var(--kante-surface));
   }
 
   .kante-pin-cell[data-error="true"] {
@@ -225,7 +328,7 @@
   .kante-pin-cell:focus-visible,
   .kante-pin-cell:focus {
     outline: none;
-    box-shadow: 0 0 0 3px var(--kante-gold);
+    box-shadow: 0 0 0 3px var(--kante-accent-ring, var(--kante-gold));
   }
 
   .kante-pin-cell:disabled {
@@ -246,6 +349,14 @@
 
 .tabular-nums {
   font-variant-numeric: tabular-nums;
+}
+
+[data-motion="reduce"] *,
+[data-motion="reduce"] *::before,
+[data-motion="reduce"] *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -2,51 +2,51 @@
 
 **Swiss Neo-Brutalist Expressive Design System** for React 19, Tailwind v4, Base UI, and Motion.
 
-*Kante* (German for *edge* or *border*) pairs disciplined Swiss International grid geometry with tactile mechanical spring physics, bold variable typography, architectural chamfered accents, and dual **Paper Light** / **Drafting Obsidian Dark** polarity.
+- **Live Catalog & Docs:** https://kante.levelupsids.bond
+- **AI Reference (`llms.txt`):** https://kante.levelupsids.bond/llms.txt
+- **Component Registry (shadcn v4):** https://kante.levelupsids.bond/registry.json
+
+*Kante* (German for *edge* or *border*) pairs disciplined Swiss International grid geometry with tactile mechanical spring physics, 12-step OKLCH polarity, architectural chamfered accents, and dual **Paper Light** / **Drafting Obsidian Dark** polarity.
 
 Born inside [LevelUpSIDS](https://github.com/markymakes-dev/levelupsids) and extracted as a copy-and-own component library.
 
 ## Principles
 
 1. **Crisp Ink Borders, Zero Mush:** Hard `1.5px` structural borders with tight `2px–4px` offset shadows on elevated cards and CTAs. Flat `1px` hairlines inside dense data tables.
-2. **Expressive Mechanical Physics:** Every interactive shift (OTP/PIN pop, Floating Pill Dock glide, drawer snap) uses damped `motion` springs and respects `prefers-reduced-motion`.
+2. **Expressive Mechanical Physics:** `KANTE_MOTION` separates damped **Spatial** springs (geometry, dock pill, toggles) from zero-bounce **Effects** curves (opacity, color, overlays) and respects `prefers-reduced-motion` + `[data-motion="reduce"]`.
 3. **Zero Pastel Capsule Soup:** Categories use sharp `8×8px` square **Index Swatches** (`KanteSwatchLabel`), statuses use `4px` **Stamps** (`KanteStamp`), and progress uses segmented **Architectural Meters** (`KanteMeter`).
-4. **Dual Polarity:** Toggle effortlessly between **Paper Light** (`#F7F5EE` canvas / `#121826` ink) and **Drafting Obsidian Dark** (`#0E1117` canvas / `#F4F1E8` ink / `#F5C518` edge).
-5. **Single Focus Ring Guarantee:** Base `:focus-visible` outlines live inside `@layer base` so `.kante-input` and `.kante-pin-cell` always show a single crisp `#F5C518` gold focus ring — never a double browser + theme ring.
+4. **Dual Polarity + Single-Knob Accent:** Toggle cleanly between **Paper Light** and **Drafting Obsidian Dark** with 12-step OKLCH neutral scales and 5 Swiss ink accents (Gold, Cobalt, Emerald, Orange, Crimson — zero purple/violet).
+5. **Single Focus Ring & Zero-Backspace Contract:** Base `:focus-visible` outlines live inside `@layer base` so inputs show a single crisp focus ring, and `KanteNumberField` preserves `null` so Backspace deletes `0` cleanly.
 
-## Components (`packages/kante/`)
+## Primitives & Foundations (`packages/kante/`)
 
-| Primitive | Description |
+| File / Primitive | Description |
 |---|---|
-| `tokens.css` | Semantic CSS variables (Light Paper & Drafting Obsidian Dark), `.kante-card`, `.kante-btn`, `.kante-input`, `.kante-pin-cell`, `.kante-dock`, `.kante-chamfer` |
-| `KanteStamp` | Hard-edged `4px` monospace status/tier stamp with optional `6×6px` semantic pip |
-| `KanteSwatchLabel` | Box-free `8×8px` ink-bordered square index swatch + crisp label |
+| `tokens.dtcg.json` | Canonical W3C DTCG `2025.10` token file (Primitive → Semantic → Geometry → Motion) |
+| `tokens.css` | 12-step OKLCH `paper`/`obsidian` scales, 5-ink `[data-accent]` presets, `[data-motion="reduce"]`, and utility classes |
+| `motion.ts` | `KANTE_MOTION` Spatial vs. Effects presets + `resolveKanteTransition` helper |
+| `KanteNumberField` | Null-safe Base UI `NumberField` (Backspace clears `0`, select-on-focus, `inputMode="decimal"`) |
+| `KanteToggle` | Square-thumb Base UI `Switch` with Spatial Fast spring snap |
+| `KanteStepper` | Responsive Swiss multi-step progress track |
+| `KanteEmptyState` | Chamfered icon tile placeholder with dashed Swiss framing |
+| `KanteSheet` | Base UI `Dialog` drawer/bottom-sheet with inline `isDirty` discard confirmation guard |
+| `KanteStamp` / `KanteSwatchLabel` | Hard-edged `4px` monospace stamps & `8×8px` square index swatches |
 | `KanteMeter` | Segmented `4px` architectural gauge with vertical dividers & `role="progressbar"` |
 | `KanteAlert` | Grounded inline notice banner (`info`, `success`, `warning`, `danger`) |
 | `KantePinOtp` | Tactile 4-digit PIN or 6-character OTP input with spring pop, paste, arrow & show/hide support |
-| `KanteAppBar` | Calm editorial sticky top bar with quiet status pip + Base UI Popover account menu |
-| `KanteFloatingDock` | Mobile floating pill dock (`16px` radius) with `layoutId` spring-sliding gold pill |
-| `KanteRailNav` | Desktop sidebar navigation with matching `layoutId` spring indicator |
-| `KanteSheet` | Accessible bottom/side drawer powered by `@base-ui/react/dialog` |
-| `KanteSelect` | Searchable bottom-sheet select (auto-promotes `> 8` items) with 2-line rows & square swatches |
-| `KanteDatePicker` | 6×7 monthly grid with `Calendar ↔ Input` toggle and quick date presets |
-| `KanteTimePicker` | 12-hour `PHT` event-window picker with presets & hour/minute controls |
+| `KanteAppBar` / `KanteFloatingDock` / `KanteRailNav` | Editorial sticky bar, concentric `16px - 6px = 10px` floating dock, and desktop spring rail |
+| `KanteSelect` / `KanteDatePicker` / `KanteTimePicker` | Searchable sheet select, 6×7 calendar picker, and 12h PHT time window builder |
 
 ## Research & Architecture
 
-- [Design System Benchmarks (`docs/research/01-design-system-benchmarks.md`)](./docs/research/01-design-system-benchmarks.md) — Primary-source comparison of 12 major systems (Material 3 Expressive, W3C DTCG `2025.10`, Radix Colors, IBM Carbon, Vercel Geist, Meta Astryx, shadcn/ui + Base UI, Apple HIG, Primer/Atlassian, Polaris/Stripe, Linear, and Swiss/Braun/TE).
-- [Architecture Specification (`docs/ARCHITECTURE.md`)](./docs/ARCHITECTURE.md) — Formal 3-tier OKLCH token taxonomy, Spatial vs. Effects motion grammar, concentric corner radii, AI-readiness contract, and `v0.3.0 → v1.0.0` roadmap.
+- [Design System Benchmarks (`docs/research/01-design-system-benchmarks.md`)](./docs/research/01-design-system-benchmarks.md)
+- [Architecture Specification (`docs/ARCHITECTURE.md`)](./docs/ARCHITECTURE.md)
 
 ## Local Development
 
 ```bash
 npm install
 npm run dev
-```
-
-Build the interactive showcase gallery:
-
-```bash
 npm run build
 ```
 

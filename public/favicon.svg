@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <path
+    d="M4 4 H46 L60 18 V60 H4 Z"
+    fill="#F5C518"
+    stroke="#121826"
+    stroke-width="4"
+    stroke-linejoin="miter"
+  />
+  <path
+    d="M21 16 V48 M21 33 L42 16 M28 28 L43 48"
+    fill="none"
+    stroke="#121826"
+    stroke-width="6.5"
+    stroke-linecap="square"
+    stroke-linejoin="miter"
+  />
+</svg>

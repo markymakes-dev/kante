@@ -94,7 +94,7 @@ export const KanteDatePicker: React.FC<KanteDatePickerProps> = ({
   };
 
   return (
-    <div className={cn('space-y-1', className)}>
+    <div data-slot="kante-date-picker" className={cn('space-y-1', className)}>
       {label ? (
         <label htmlFor={fieldId} className="block text-[12.5px] font-bold text-[var(--kante-ink)]">
           {label}

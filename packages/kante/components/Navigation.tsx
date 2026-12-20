@@ -3,6 +3,7 @@ import { Popover } from '@base-ui/react/popover';
 import { LayoutGroup, motion, useReducedMotion } from 'motion/react';
 import { CloudOff, LogOut } from 'lucide-react';
 import { cn } from '../utils';
+import { resolveKanteTransition } from '../motion';
 import { KanteStamp, KanteSwatchLabel } from './Stamp';
 
 export interface KanteNavItem {
@@ -41,6 +42,7 @@ export const KanteAppBar: React.FC<KanteAppBarProps> = ({
 
   return (
     <header
+      data-slot="kante-app-bar"
       className={cn(
         'flex h-[56px] items-center justify-between gap-3 border-b-[1.5px] border-[var(--kante-border)] bg-[var(--kante-paper)]/94 px-4 backdrop-blur-md',
         className,
@@ -136,6 +138,7 @@ export const KanteFloatingDock: React.FC<KanteFloatingDockProps> = ({
   return (
     <LayoutGroup id={layoutId}>
       <nav
+        data-slot="kante-floating-dock"
         aria-label={ariaLabel}
         className={cn('kante-dock mx-auto grid max-w-[440px] grid-cols-5 items-center gap-1 p-1.5', className)}
       >
@@ -149,19 +152,15 @@ export const KanteFloatingDock: React.FC<KanteFloatingDockProps> = ({
               onClick={() => onSelect(item.key)}
               className={cn(
                 'relative flex min-h-[46px] flex-col items-center justify-center gap-0.5 rounded-[11px] px-1 py-1.5 text-[10px] font-bold leading-none transition-colors cursor-pointer',
-                active ? 'text-[#121826]' : 'text-[var(--kante-ink-muted)] hover:text-[var(--kante-ink)]',
+                active ? 'text-[var(--kante-accent-fg)]' : 'text-[var(--kante-ink-muted)] hover:text-[var(--kante-ink)]',
               )}
             >
               {active ? (
                 <motion.span
                   layoutId={layoutId}
                   aria-hidden="true"
-                  transition={
-                    reducedMotion
-                      ? { duration: 0.01 }
-                      : { type: 'spring', stiffness: 480, damping: 32 }
-                  }
-                  className="absolute inset-0 rounded-[10px] border-[1.5px] border-[#121826] bg-[var(--kante-gold)]"
+                  transition={resolveKanteTransition('spatialDefault', reducedMotion)}
+                  className="absolute inset-0 rounded-[10px] border-[1.5px] border-[#121826] bg-[var(--kante-accent)]"
                 />
               ) : null}
               <span className="relative z-10 inline-flex items-center justify-center">{item.icon}</span>
@@ -184,6 +183,7 @@ export interface KanteRailNavProps {
   activeKey: string;
   onSelect: (key: string) => void;
   layoutId?: string;
+  reducedMotionOverride?: boolean;
   ariaLabel?: string;
   className?: string;
 }
@@ -193,14 +193,16 @@ export const KanteRailNav: React.FC<KanteRailNavProps> = ({
   activeKey,
   onSelect,
   layoutId = 'kante-rail-active',
+  reducedMotionOverride,
   ariaLabel = 'Rail navigation',
   className,
 }) => {
-  const reducedMotion = useReducedMotion();
+  const sysReduced = useReducedMotion();
+  const reducedMotion = reducedMotionOverride ?? sysReduced;
 
   return (
     <LayoutGroup id={layoutId}>
-      <nav aria-label={ariaLabel} className={cn('space-y-1', className)}>
+      <nav data-slot="kante-rail-nav" aria-label={ariaLabel} className={cn('space-y-1', className)}>
         {items.map((item) => {
           const active = activeKey === item.key;
           return (
@@ -210,9 +212,9 @@ export const KanteRailNav: React.FC<KanteRailNavProps> = ({
               aria-current={active ? 'page' : undefined}
               onClick={() => onSelect(item.key)}
               className={cn(
-                'relative flex w-full items-center justify-between gap-2 rounded-[8px] px-3 py-2 text-[13.5px] font-bold transition-colors cursor-pointer',
+                'relative flex min-h-[44px] w-full items-center justify-between gap-2 rounded-[8px] px-3 py-2 text-[13.5px] font-bold transition-colors cursor-pointer sm:min-h-[38px]',
                 active
-                  ? 'text-[#121826]'
+                  ? 'text-[var(--kante-accent-fg)]'
                   : 'text-[var(--kante-ink-muted)] hover:bg-[var(--kante-surface-subtle)] hover:text-[var(--kante-ink)]',
               )}
             >
@@ -220,12 +222,8 @@ export const KanteRailNav: React.FC<KanteRailNavProps> = ({
                 <motion.span
                   layoutId={layoutId}
                   aria-hidden="true"
-                  transition={
-                    reducedMotion
-                      ? { duration: 0.01 }
-                      : { type: 'spring', stiffness: 460, damping: 32 }
-                  }
-                  className="absolute inset-0 rounded-[8px] border-[1.5px] border-[#121826] bg-[var(--kante-gold)] shadow-[2px_2px_0_var(--kante-shadow)]"
+                  transition={resolveKanteTransition('spatialDefault', reducedMotion)}
+                  className="absolute inset-0 rounded-[8px] border-[1.5px] border-[#121826] bg-[var(--kante-accent)] shadow-[2px_2px_0_var(--kante-shadow)]"
                 />
               ) : null}
               <span className="relative z-10 flex items-center gap-2.5">

@@ -66,7 +66,7 @@ export const KanteSwatchLabel: React.FC<KanteSwatchLabelProps> = ({
 }) => {
   const safeTone = normalizeKanteTone(tone);
   return (
-    <div className={cn('min-w-0', className)}>
+    <div data-slot="kante-swatch-label" className={cn('min-w-0', className)}>
       <div className="flex min-w-0 items-center gap-2">
         <span
           aria-hidden="true"
@@ -129,6 +129,7 @@ export const KanteStamp: React.FC<KanteStampProps> = ({
 
   return (
     <span
+      data-slot="kante-stamp"
       title={title}
       className={cn(
         'inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-[4px] border px-2 py-0.5 font-mono text-[11px] font-bold leading-tight tabular-nums',

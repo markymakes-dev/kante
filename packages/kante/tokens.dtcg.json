@@ -1,0 +1,94 @@
+{
+  "$schema": "https://tr.designtokens.org/format/",
+  "$description": "Kante Design System v0.3.0 — W3C DTCG 2025.10 canonical token file (Swiss Neo-Brutalist Expressive, OKLCH polarity, zero purple/violet).",
+  "primitive": {
+    "neutral": {
+      "paper": {
+        "$type": "color",
+        "1": { "$value": "oklch(0.971 0.011 94)", "$description": "Canvas background (#F7F5EE)" },
+        "2": { "$value": "oklch(1.000 0.000 0)", "$description": "Raised surface / card (#FFFFFF)" },
+        "3": { "$value": "oklch(0.952 0.013 92)", "$description": "Subtle container fill (#F2EFE6)" },
+        "4": { "$value": "oklch(0.924 0.014 91)", "$description": "Interactive hover fill (#EAE6DB)" },
+        "5": { "$value": "oklch(0.892 0.016 90)", "$description": "Interactive active / pressed fill (#E0DBCE)" },
+        "6": { "$value": "oklch(0.842 0.014 256)", "$description": "Subtle hairline divider (#CBD0D8)" },
+        "7": { "$value": "oklch(0.734 0.018 258)", "$description": "Secondary structural border (#9AA3B2)" },
+        "8": { "$value": "oklch(0.588 0.022 258)", "$description": "Muted control border / disabled icon (#6E7A8D)" },
+        "9": { "$value": "oklch(0.456 0.028 258)", "$description": "Solid slate accent (#475569)" },
+        "10": { "$value": "oklch(0.382 0.030 260)", "$description": "Solid slate hover (#334155)" },
+        "11": { "$value": "oklch(0.415 0.027 258)", "$description": "Secondary text / WCAG AA (#475569)" },
+        "12": { "$value": "oklch(0.208 0.029 262)", "$description": "Primary ink & structural edge / WCAG AAA (#121826)" }
+      },
+      "obsidian": {
+        "$type": "color",
+        "1": { "$value": "oklch(0.178 0.014 260)", "$description": "Drafting Obsidian canvas (#0E1117)" },
+        "2": { "$value": "oklch(0.222 0.019 262)", "$description": "Raised dark surface / card (#161B26)" },
+        "3": { "$value": "oklch(0.262 0.022 262)", "$description": "Subtle dark container fill (#1D2433)" },
+        "4": { "$value": "oklch(0.305 0.024 262)", "$description": "Dark hover fill (#252E42)" },
+        "5": { "$value": "oklch(0.348 0.026 262)", "$description": "Dark active fill (#2E3952)" },
+        "6": { "$value": "oklch(0.385 0.022 260)", "$description": "Dark subtle hairline divider (#3B465E)" },
+        "7": { "$value": "oklch(0.478 0.022 258)", "$description": "Dark secondary border (#55627A)" },
+        "8": { "$value": "oklch(0.585 0.020 256)", "$description": "Dark muted border / disabled icon (#75829A)" },
+        "9": { "$value": "oklch(0.840 0.168 90)", "$description": "Signature CIDS Gold edge (#F5C518)" },
+        "10": { "$value": "oklch(0.875 0.164 93)", "$description": "Gold hover (#FACC15)" },
+        "11": { "$value": "oklch(0.715 0.020 256)", "$description": "Dark secondary text / WCAG AA (#94A3B8)" },
+        "12": { "$value": "oklch(0.958 0.013 91)", "$description": "Dark primary ink / WCAG AAA (#F4F1E8)" }
+      }
+    },
+    "brand": {
+      "$type": "color",
+      "gold": { "$value": "oklch(0.840 0.168 90)", "$description": "CIDS Gold primary brand accent (#F5C518)" },
+      "goldHover": { "$value": "oklch(0.875 0.164 93)", "$description": "CIDS Gold hover (#FACC15)" },
+      "cobalt": { "$value": "oklch(0.546 0.215 262.9)", "$description": "Electric Cobalt informational ink (#2563EB)" },
+      "emerald": { "$value": "oklch(0.508 0.118 165.6)", "$description": "Emerald positive/cleared ink (#047857)" },
+      "orange": { "$value": "oklch(0.646 0.194 41.1)", "$description": "Signal Orange warning ink (#EA580C)" },
+      "crimson": { "$value": "oklch(0.455 0.168 12.2)", "$description": "Crimson danger/overdue ink (#9F1239)" },
+      "slate": { "$value": "oklch(0.456 0.028 258)", "$description": "Neutral slate ink (#475569)" }
+    }
+  },
+  "semantic": {
+    "surface": {
+      "$type": "color",
+      "canvas": { "$value": "{primitive.neutral.paper.1}" },
+      "raised": { "$value": "{primitive.neutral.paper.2}" },
+      "subtle": { "$value": "{primitive.neutral.paper.3}" }
+    },
+    "ink": {
+      "$type": "color",
+      "default": { "$value": "{primitive.neutral.paper.12}" },
+      "muted": { "$value": "{primitive.neutral.paper.11}" },
+      "onGold": { "$value": "{primitive.neutral.paper.12}" }
+    },
+    "border": {
+      "$type": "dimension",
+      "hairline": { "$value": "1px", "$description": "Dense data tables & internal dividers" },
+      "strong": { "$value": "1.5px", "$description": "Elevated cards, controls, docks & sheets" }
+    },
+    "radius": {
+      "$type": "dimension",
+      "swatch": { "$value": "2px", "$description": "8x8 square index swatches" },
+      "stamp": { "$value": "4px", "$description": "Status stamps & segmented meters" },
+      "control": { "$value": "8px", "$description": "Buttons, inputs & rail items" },
+      "card": { "$value": "10px", "$description": "Cards, sheets & dock inner pill (16 - 6)" },
+      "dock": { "$value": "16px", "$description": "Floating pill dock outer frame" }
+    },
+    "shadow": {
+      "$type": "shadow",
+      "sm": { "$value": "2px 2px 0px #121826" },
+      "md": { "$value": "3px 3px 0px #121826" },
+      "lg": { "$value": "4px 4px 0px #121826" }
+    },
+    "typography": {
+      "display": { "$type": "fontFamily", "$value": "Space Grotesk, Inter, system-ui, sans-serif" },
+      "sans": { "$type": "fontFamily", "$value": "Inter, system-ui, -apple-system, sans-serif" },
+      "mono": { "$type": "fontFamily", "$value": "JetBrains Mono, ui-monospace, SFMono-Regular, monospace" }
+    },
+    "motion": {
+      "$type": "transition",
+      "spatialFast": { "$value": "spring(stiffness: 520, damping: 24)", "$description": "PIN/OTP pop, toggles, micro-taps" },
+      "spatialDefault": { "$value": "spring(stiffness: 460, damping: 32)", "$description": "Floating dock pill glide, rail indicator, popovers" },
+      "spatialSlow": { "$value": "spring(stiffness: 240, damping: 26)", "$description": "Sheets, drawers & panel transitions" },
+      "effectsFast": { "$value": "120ms cubic-bezier(0.22, 1, 0.36, 1)", "$description": "Hover colors, border tints, focus ring settle (no bounce)" },
+      "effectsDefault": { "$value": "180ms cubic-bezier(0.22, 1, 0.36, 1)", "$description": "Backdrop opacity & fade overlays (no bounce)" }
+    }
+  }
+}

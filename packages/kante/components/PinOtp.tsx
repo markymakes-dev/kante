@@ -2,6 +2,7 @@ import React, { useRef, useState } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
 import { Eye, EyeOff } from 'lucide-react';
 import { cn } from '../utils';
+import { resolveKanteTransition } from '../motion';
 
 export interface KantePinOtpProps {
   id: string;
@@ -114,7 +115,7 @@ export const KantePinOtp: React.FC<KantePinOtpProps> = ({
   };
 
   return (
-    <div className={cn('space-y-2', className)}>
+    <div data-slot="kante-pin-otp" className={cn('space-y-2', className)}>
       <div className="flex items-center justify-between gap-2">
         <label htmlFor={`${id}-0`} className="text-[13px] font-semibold text-[var(--kante-ink)]">
           {label}
@@ -144,7 +145,7 @@ export const KantePinOtp: React.FC<KantePinOtpProps> = ({
               ) : null}
               <motion.div
                 animate={shouldPop && !reducedMotion ? { scale: [1, 1.07, 1] } : { scale: 1 }}
-                transition={{ type: 'spring', stiffness: 520, damping: 24 }}
+                transition={resolveKanteTransition('spatialFast', reducedMotion)}
               >
                 <input
                   ref={(el) => {

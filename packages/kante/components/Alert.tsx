@@ -43,6 +43,7 @@ export const KanteAlert: React.FC<KanteAlertProps> = ({
   const style = ALERT_STYLES[tone];
   return (
     <div
+      data-slot="kante-alert"
       role={tone === 'danger' ? 'alert' : 'status'}
       className={cn(
         'flex items-start gap-2.5 rounded-[8px] border-[1.5px] border-l-[4px] border-[var(--kante-border)] bg-[var(--kante-surface)] px-3.5 py-2.5 text-[13px] text-[var(--kante-ink)]',
