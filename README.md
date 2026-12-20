@@ -32,6 +32,11 @@ Born inside [LevelUpSIDS](https://github.com/markymakes-dev/levelupsids) and ext
 | `KanteDatePicker` | 6×7 monthly grid with `Calendar ↔ Input` toggle and quick date presets |
 | `KanteTimePicker` | 12-hour `PHT` event-window picker with presets & hour/minute controls |
 
+## Research & Architecture
+
+- [Design System Benchmarks (`docs/research/01-design-system-benchmarks.md`)](./docs/research/01-design-system-benchmarks.md) — Primary-source comparison of 12 major systems (Material 3 Expressive, W3C DTCG `2025.10`, Radix Colors, IBM Carbon, Vercel Geist, Meta Astryx, shadcn/ui + Base UI, Apple HIG, Primer/Atlassian, Polaris/Stripe, Linear, and Swiss/Braun/TE).
+- [Architecture Specification (`docs/ARCHITECTURE.md`)](./docs/ARCHITECTURE.md) — Formal 3-tier OKLCH token taxonomy, Spatial vs. Effects motion grammar, concentric corner radii, AI-readiness contract, and `v0.3.0 → v1.0.0` roadmap.
+
 ## Local Development
 
 ```bash
