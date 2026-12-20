@@ -13,13 +13,16 @@ import {
 import {
   KanteAlert,
   KanteAppBar,
+  KanteDatePicker,
   KanteFloatingDock,
   KanteMeter,
   KantePinOtp,
   KanteRailNav,
+  KanteSelect,
   KanteSheet,
   KanteStamp,
   KanteSwatchLabel,
+  KanteTimePicker,
   type KanteNavItem,
 } from '../packages/kante/components';
 
@@ -66,6 +69,10 @@ export default function App() {
   const [reservedPct, setReservedPct] = useState(26);
   const [sheetOpen, setSheetOpen] = useState(false);
 
+  const [selectedCommittee, setSelectedCommittee] = useState('comm');
+  const [selectedDate, setSelectedDate] = useState<string | null>('2026-12-20');
+  const [selectedTime, setSelectedTime] = useState('1:00 PM – 4:00 PM PHT');
+
   useEffect(() => {
     document.documentElement.dataset.theme = dark ? 'dark' : 'light';
     const meta = document.querySelector('meta[name="theme-color"]');
@@ -96,7 +103,7 @@ export default function App() {
             </span>
             <span className="font-display text-[18px] font-bold tracking-[-0.025em]">Kante</span>
             <KanteStamp variant="ink" showPip={false}>
-              v0.1.0
+              v0.2.0
             </KanteStamp>
           </div>
 
@@ -419,6 +426,50 @@ export default function App() {
               <Layers size={15} aria-hidden="true" />
               <span>Open KanteSheet Drawer</span>
             </button>
+          </div>
+        </section>
+
+        {/* 5. Form Pickers — Select, DatePicker & TimePicker (PHT) */}
+        <section className="kante-card p-6 space-y-5">
+          <div className="flex flex-wrap items-start justify-between gap-2">
+            <div>
+              <h2 className="font-display text-[20px] font-bold tracking-[-0.02em]">
+                07 · Pickers (Select, Date &amp; Time PHT)
+              </h2>
+              <p className="mt-1 text-[13px] text-[var(--kante-ink-muted)]">
+                Searchable bottom-sheet promotion, 6×7 calendar grid with presets, and 12h PHT windows.
+              </p>
+            </div>
+            <KanteStamp tone="cobalt">New in v0.2.0</KanteStamp>
+          </div>
+
+          <div className="grid gap-4 md:grid-cols-3">
+            <KanteSelect
+              id="demo-kante-select"
+              label="Committee"
+              value={selectedCommittee}
+              onChange={setSelectedCommittee}
+              searchable
+              options={[
+                { value: 'exec', label: 'Executive Committee', sublabel: 'Fee exempt officers', tone: 'gold' },
+                { value: 'comm', label: 'Communications', sublabel: 'Design & social media', tone: 'cobalt' },
+                { value: 'log', label: 'Logistics', sublabel: 'Purchasing & receipts', tone: 'emerald' },
+                { value: 'tech', label: 'Technical Affairs', sublabel: 'AV & systems', tone: 'slate' },
+                { value: 'fin', label: 'Finance', sublabel: 'Collections & ledger', tone: 'orange' },
+              ]}
+            />
+            <KanteDatePicker
+              id="demo-kante-date"
+              label="Event date"
+              value={selectedDate}
+              onChange={setSelectedDate}
+            />
+            <KanteTimePicker
+              id="demo-kante-time"
+              label="Time window (PHT)"
+              value={selectedTime}
+              onChange={setSelectedTime}
+            />
           </div>
         </section>
       </main>

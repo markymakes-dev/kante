@@ -28,6 +28,9 @@ Born inside [LevelUpSIDS](https://github.com/markymakes-dev/levelupsids) and ext
 | `KanteFloatingDock` | Mobile floating pill dock (`16px` radius) with `layoutId` spring-sliding gold pill |
 | `KanteRailNav` | Desktop sidebar navigation with matching `layoutId` spring indicator |
 | `KanteSheet` | Accessible bottom/side drawer powered by `@base-ui/react/dialog` |
+| `KanteSelect` | Searchable bottom-sheet select (auto-promotes `> 8` items) with 2-line rows & square swatches |
+| `KanteDatePicker` | 6×7 monthly grid with `Calendar ↔ Input` toggle and quick date presets |
+| `KanteTimePicker` | 12-hour `PHT` event-window picker with presets & hour/minute controls |
 
 ## Local Development
 
