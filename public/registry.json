@@ -7,7 +7,7 @@
       "name": "kante-tokens",
       "type": "registry:style",
       "title": "Kante Tokens & Theme CSS",
-      "description": "W3C DTCG 2025.10 + 12-step OKLCH Paper Light / Obsidian Dark polarity, 5-ink Swiss accents, and single-focus-ring base layer.",
+      "description": "W3C DTCG 2025.10 + 12-step OKLCH Paper Light / Obsidian Dark polarity, 5-ink Swiss accents, kinetic loader keyframes, and single-focus-ring base layer.",
       "files": [
         { "path": "packages/kante/tokens.css", "type": "registry:style" },
         { "path": "packages/kante/tokens.dtcg.json", "type": "registry:file", "target": "kante/tokens.dtcg.json" }
@@ -25,138 +25,204 @@
       ]
     },
     {
+      "name": "kante-primitives",
+      "type": "registry:ui",
+      "title": "Kante Core Primitives",
+      "description": "Button, ButtonGroup, CopyButton, Card slots, Kbd, Separator, Avatar, AvatarGroup, and ScrollArea on Base UI.",
+      "dependencies": ["@base-ui/react", "motion", "lucide-react", "clsx", "tailwind-merge"],
+      "files": [{ "path": "packages/kante/components/Primitives.tsx", "type": "registry:ui" }]
+    },
+    {
+      "name": "kante-forms",
+      "type": "registry:ui",
+      "title": "Kante Form Controls",
+      "description": "Field, Input, InputGroup, Textarea, PasswordField, Checkbox, RadioGroup, SegmentedControl, Slider, Combobox, and FileDropzone.",
+      "dependencies": ["@base-ui/react", "motion", "lucide-react", "clsx", "tailwind-merge"],
+      "files": [{ "path": "packages/kante/components/FormControls.tsx", "type": "registry:ui" }]
+    },
+    {
+      "name": "kante-disclosure",
+      "type": "registry:ui",
+      "title": "Kante Disclosure",
+      "description": "Tabs (boxed/underline), Swiss indexed Accordion, and Collapsible on Base UI.",
+      "dependencies": ["@base-ui/react", "motion", "lucide-react", "clsx", "tailwind-merge"],
+      "files": [{ "path": "packages/kante/components/Disclosure.tsx", "type": "registry:ui" }]
+    },
+    {
+      "name": "kante-overlays",
+      "type": "registry:ui",
+      "title": "Kante Overlays",
+      "description": "Dialog, AlertDialog, DropdownMenu, ContextMenu, Tooltip, Popover, PreviewCard, and swipeable Drawer.",
+      "dependencies": ["@base-ui/react", "lucide-react", "clsx", "tailwind-merge"],
+      "files": [{ "path": "packages/kante/components/Overlays.tsx", "type": "registry:ui" }]
+    },
+    {
+      "name": "kante-toast",
+      "type": "registry:ui",
+      "title": "Kante Toast Queue",
+      "description": "Base UI Toast provider and hook supporting info, success, warning, error, Undo action, and promise states.",
+      "dependencies": ["@base-ui/react", "lucide-react", "clsx", "tailwind-merge"],
+      "files": [{ "path": "packages/kante/components/Toast.tsx", "type": "registry:ui" }]
+    },
+    {
+      "name": "kante-progress",
+      "type": "registry:ui",
+      "title": "Kante Progress & Loaders",
+      "description": "Progress (default/indeterminate/stepped), RadialProgress, TopProgress, 6 Swiss SVG Loaders, Skeleton, and Banner.",
+      "dependencies": ["@base-ui/react", "lucide-react", "clsx", "tailwind-merge"],
+      "files": [{ "path": "packages/kante/components/Progress.tsx", "type": "registry:ui" }]
+    },
+    {
+      "name": "kante-wayfinding",
+      "type": "registry:ui",
+      "title": "Kante Wayfinding & CommandPalette",
+      "description": "Breadcrumb, Pagination, DescriptionList, TreeView, and grouped Cmd+K CommandPalette.",
+      "dependencies": ["@base-ui/react", "lucide-react", "clsx", "tailwind-merge"],
+      "files": [{ "path": "packages/kante/components/Wayfinding.tsx", "type": "registry:ui" }]
+    },
+    {
+      "name": "kante-animated-icons",
+      "type": "registry:ui",
+      "title": "Kante Animated Icons (16)",
+      "description": "16 pure-SVG + Motion interactive icons with zero Lottie runtime.",
+      "dependencies": ["motion", "clsx", "tailwind-merge"],
+      "files": [{ "path": "packages/kante/icons/AnimatedIcons.tsx", "type": "registry:ui" }]
+    },
+    {
+      "name": "kante-micro-charts",
+      "type": "registry:ui",
+      "title": "Kante Micro-Charts (0 Deps)",
+      "description": "Pure SVG Sparkline, BarList, Tracker, Heatmap, RadialGauge, and StatCard.",
+      "dependencies": ["lucide-react", "clsx", "tailwind-merge"],
+      "files": [{ "path": "packages/kante/charts/MicroCharts.tsx", "type": "registry:ui" }]
+    },
+    {
+      "name": "kante-charts",
+      "type": "registry:ui",
+      "title": "Kante Recharts v3 Suite",
+      "description": "Swiss 5-ink Bar, Line, Area, Donut, and Composed chart wrappers with custom tooltips.",
+      "dependencies": ["recharts", "clsx", "tailwind-merge"],
+      "files": [{ "path": "packages/kante/charts/Charts.tsx", "type": "registry:ui" }]
+    },
+    {
+      "name": "kante-data-workspace",
+      "type": "registry:ui",
+      "title": "Kante DataGrid & Workspace",
+      "description": "TanStack Table v9 DataGrid with search/sort/select/CSV/mobile cards, FilterBar, Timeline, DiffPill, Calendar, DateRangePicker, and CodeBlock.",
+      "dependencies": ["@tanstack/react-table", "lucide-react", "clsx", "tailwind-merge"],
+      "files": [{ "path": "packages/kante/components/DataWorkspace.tsx", "type": "registry:ui" }]
+    },
+    {
+      "name": "kante-blocks",
+      "type": "registry:block",
+      "title": "Kante Page Blocks (6)",
+      "description": "Hero, KPI Bento, Auth, Settings, Pricing Tiers, and Error State copy-and-own sections.",
+      "registryDependencies": ["kante-primitives", "kante-pin-otp", "kante-toggle", "kante-micro-charts"],
+      "files": [{ "path": "packages/kante/blocks/PageBlocks.tsx", "type": "registry:block" }]
+    },
+    {
       "name": "kante-stamp",
       "type": "registry:ui",
       "title": "KanteStamp & KanteSwatchLabel",
       "description": "Hard-edged 4px monospace stamps and box-free 8x8 square index swatches.",
       "dependencies": ["clsx", "tailwind-merge"],
-      "files": [
-        { "path": "packages/kante/components/Stamp.tsx", "type": "registry:ui" }
-      ]
+      "files": [{ "path": "packages/kante/components/Stamp.tsx", "type": "registry:ui" }]
     },
     {
       "name": "kante-meter",
       "type": "registry:ui",
       "title": "KanteMeter",
-      "description": "Segmented 4px architectural progress gauge with vertical ink dividers and ARIA progressbar semantics.",
+      "description": "Segmented 4px architectural progress gauge with vertical ink dividers.",
       "registryDependencies": ["kante-stamp"],
-      "files": [
-        { "path": "packages/kante/components/Meter.tsx", "type": "registry:ui" }
-      ]
+      "files": [{ "path": "packages/kante/components/Meter.tsx", "type": "registry:ui" }]
     },
     {
       "name": "kante-alert",
       "type": "registry:ui",
       "title": "KanteAlert",
-      "description": "Inline semantic callout banner (info, success, warning, danger) with left accent stripe.",
+      "description": "Inline semantic callout banner (info, success, warning, danger).",
       "dependencies": ["lucide-react", "clsx", "tailwind-merge"],
-      "files": [
-        { "path": "packages/kante/components/Alert.tsx", "type": "registry:ui" }
-      ]
+      "files": [{ "path": "packages/kante/components/Alert.tsx", "type": "registry:ui" }]
     },
     {
       "name": "kante-number-field",
       "type": "registry:ui",
       "title": "KanteNumberField",
-      "description": "Null-safe Base UI NumberField with Backspace-on-0 clearing, select-on-focus, decimal inputMode, and mobile stepper targets.",
+      "description": "Null-safe Base UI NumberField where Backspace cleanly deletes 0.",
       "dependencies": ["@base-ui/react", "lucide-react", "clsx", "tailwind-merge"],
-      "files": [
-        { "path": "packages/kante/components/NumberField.tsx", "type": "registry:ui" }
-      ]
+      "files": [{ "path": "packages/kante/components/NumberField.tsx", "type": "registry:ui" }]
     },
     {
       "name": "kante-pin-otp",
       "type": "registry:ui",
       "title": "KantePinOtp",
-      "description": "Tactile 4-digit PIN or 6-character alphanumeric OTP input with spring pop, paste, arrow keys, and visibility toggle.",
+      "description": "Tactile 4-digit PIN and 6-character alphanumeric OTP entry with spring pop.",
       "dependencies": ["motion", "lucide-react", "clsx", "tailwind-merge"],
-      "registryDependencies": ["kante-motion"],
-      "files": [
-        { "path": "packages/kante/components/PinOtp.tsx", "type": "registry:ui" }
-      ]
-    },
-    {
-      "name": "kante-sheet",
-      "type": "registry:ui",
-      "title": "KanteSheet",
-      "description": "Accessible Base UI Dialog drawer/bottom-sheet with optional isDirty inline discard confirmation guard.",
-      "dependencies": ["@base-ui/react", "lucide-react", "clsx", "tailwind-merge"],
-      "files": [
-        { "path": "packages/kante/components/Sheet.tsx", "type": "registry:ui" }
-      ]
+      "files": [{ "path": "packages/kante/components/PinOtp.tsx", "type": "registry:ui" }]
     },
     {
       "name": "kante-select",
       "type": "registry:ui",
       "title": "KanteSelect",
-      "description": "Popover or searchable bottom-sheet select with 2-line rows and square color swatches.",
-      "dependencies": ["@base-ui/react", "lucide-react", "clsx", "tailwind-merge"],
-      "registryDependencies": ["kante-stamp", "kante-sheet"],
-      "files": [
-        { "path": "packages/kante/components/Select.tsx", "type": "registry:ui" }
-      ]
+      "description": "Popover dropdown or searchable bottom-sheet select with 2-line rows.",
+      "dependencies": ["lucide-react", "clsx", "tailwind-merge"],
+      "files": [{ "path": "packages/kante/components/Select.tsx", "type": "registry:ui" }]
     },
     {
       "name": "kante-date-picker",
       "type": "registry:ui",
       "title": "KanteDatePicker",
-      "description": "6x7 calendar grid with Calendar/Input mode toggle and quick PHT date presets.",
-      "dependencies": ["@base-ui/react", "lucide-react", "clsx", "tailwind-merge"],
-      "files": [
-        { "path": "packages/kante/components/DatePicker.tsx", "type": "registry:ui" }
-      ]
+      "description": "6x7 calendar grid with Calendar/Input toggle and quick PHT date presets.",
+      "dependencies": ["lucide-react", "clsx", "tailwind-merge"],
+      "files": [{ "path": "packages/kante/components/DatePicker.tsx", "type": "registry:ui" }]
     },
     {
       "name": "kante-time-picker",
       "type": "registry:ui",
       "title": "KanteTimePicker",
-      "description": "12-hour PHT event window picker with quick presets and custom hour/minute controls.",
-      "dependencies": ["@base-ui/react", "lucide-react", "clsx", "tailwind-merge"],
-      "files": [
-        { "path": "packages/kante/components/TimePicker.tsx", "type": "registry:ui" }
-      ]
+      "description": "12-hour PHT event window picker with presets and custom range builder.",
+      "dependencies": ["lucide-react", "clsx", "tailwind-merge"],
+      "files": [{ "path": "packages/kante/components/TimePicker.tsx", "type": "registry:ui" }]
     },
     {
       "name": "kante-navigation",
       "type": "registry:ui",
-      "title": "KanteAppBar, KanteFloatingDock & KanteRailNav",
-      "description": "Editorial top bar, mobile floating pill dock (16px - 6px = 10px concentric pill), and desktop spring rail nav.",
-      "dependencies": ["@base-ui/react", "motion", "lucide-react", "clsx", "tailwind-merge"],
-      "registryDependencies": ["kante-motion", "kante-stamp"],
-      "files": [
-        { "path": "packages/kante/components/Navigation.tsx", "type": "registry:ui" }
-      ]
+      "title": "Kante Navigation",
+      "description": "KanteAppBar, concentric KanteFloatingDock, and KanteRailNav with layoutId springs.",
+      "dependencies": ["motion", "lucide-react", "clsx", "tailwind-merge"],
+      "files": [{ "path": "packages/kante/components/Navigation.tsx", "type": "registry:ui" }]
+    },
+    {
+      "name": "kante-sheet",
+      "type": "registry:ui",
+      "title": "KanteSheet",
+      "description": "Base UI Dialog bottom/side drawer with inline isDirty discard confirmation guard.",
+      "dependencies": ["@base-ui/react", "lucide-react", "clsx", "tailwind-merge"],
+      "files": [{ "path": "packages/kante/components/Sheet.tsx", "type": "registry:ui" }]
     },
     {
       "name": "kante-toggle",
       "type": "registry:ui",
       "title": "KanteToggle",
-      "description": "Crisp square-thumb switch built on Base UI Switch with Spatial Fast spring snap.",
+      "description": "Crisp square-thumb switch built on Base UI Switch with spatial spring snap.",
       "dependencies": ["@base-ui/react", "motion", "clsx", "tailwind-merge"],
-      "registryDependencies": ["kante-motion"],
-      "files": [
-        { "path": "packages/kante/components/Toggle.tsx", "type": "registry:ui" }
-      ]
+      "files": [{ "path": "packages/kante/components/Toggle.tsx", "type": "registry:ui" }]
     },
     {
       "name": "kante-stepper",
       "type": "registry:ui",
       "title": "KanteStepper",
-      "description": "Responsive Swiss step progress track with completed, current, and upcoming stamped blocks.",
+      "description": "Responsive Swiss multi-step progress track.",
       "dependencies": ["lucide-react", "clsx", "tailwind-merge"],
-      "files": [
-        { "path": "packages/kante/components/Stepper.tsx", "type": "registry:ui" }
-      ]
+      "files": [{ "path": "packages/kante/components/Stepper.tsx", "type": "registry:ui" }]
     },
     {
       "name": "kante-empty-state",
       "type": "registry:ui",
       "title": "KanteEmptyState",
-      "description": "Chamfered icon tile empty state with dashed Swiss framing and CTA action slot.",
+      "description": "Chamfered icon tile placeholder with dashed Swiss framing.",
       "dependencies": ["clsx", "tailwind-merge"],
-      "files": [
-        { "path": "packages/kante/components/EmptyState.tsx", "type": "registry:ui" }
-      ]
+      "files": [{ "path": "packages/kante/components/EmptyState.tsx", "type": "registry:ui" }]
     }
   ]
 }

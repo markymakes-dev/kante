@@ -10,7 +10,6 @@ import {
   Plus,
 } from 'lucide-react';
 import {
-  KanteAlert,
   KanteAppBar,
   KanteDatePicker,
   KanteEmptyState,
@@ -30,6 +29,32 @@ import {
 } from '../../packages/kante/components';
 import { CodeBlock, PropsTable, type PropRow } from './CodeBlock';
 import type { DocPageId } from './docsData';
+import {
+  ButtonDoc,
+  CardAvatarDoc,
+  ChoiceControlsDoc,
+  ComboboxUploadDoc,
+  FormsDoc,
+} from './CoreFormsPages';
+import {
+  CommandPaletteDoc,
+  DialogsDoc,
+  DisclosureDoc,
+  MenusTooltipsDoc,
+  WayfindingDoc,
+} from './OverlaysNavPages';
+import {
+  AlertToastDoc,
+  AnimatedIconsDoc,
+  ProgressLoadersDoc,
+  SkeletonBannerDoc,
+} from './FeedbackIconsPages';
+import {
+  DataGridDoc,
+  MicroChartsDoc,
+  RechartsSuiteDoc,
+  TimelineCalendarDoc,
+} from './ChartsDataPages';
 
 function ComponentDocLayout({
   title,
@@ -238,45 +263,6 @@ function MeterDoc() {
       notes={[
         'Emits role="progressbar", aria-valuemin="0", aria-valuemax="100", and computed aria-valuenow.',
         'Hard 4px corners and vertical 1px dividers match Swiss ledger tables cleanly.',
-      ]}
-    />
-  );
-}
-
-function AlertDoc() {
-  return (
-    <ComponentDocLayout
-      title="Alert"
-      stamps={[{ label: 'role="status" | "alert"' }]}
-      summary="Grounded inline callout banners with a crisp 4px semantic left border stripe and high-contrast text inks."
-      preview={
-        <div className="space-y-3">
-          <KanteAlert tone="info" title="Academic Year AY 2026-2027">
-            All section allocations are locked for clearance review.
-          </KanteAlert>
-          <KanteAlert tone="success" title="Ledger reconciled">
-            Section treasurer submissions match 100% of verified receipts.
-          </KanteAlert>
-          <KanteAlert tone="warning" title="Receipt attachment pending">
-            Logistics logged ₱1,200.00 awaiting photo verification.
-          </KanteAlert>
-          <KanteAlert tone="danger" title="Sync failed for BSIT 4A">
-            Connection timed out before saving rows. Retry safely without duplicates.
-          </KanteAlert>
-        </div>
-      }
-      code={`<KanteAlert tone="warning" title="Receipt pending">
-  Logistics submitted a purchase draft awaiting photo attachment.
-</KanteAlert>`}
-      codeLabel="AlertDemo.tsx"
-      propsRows={[
-        { prop: 'tone', type: "'info' | 'success' | 'warning' | 'danger'", defaultValue: "'info'", description: 'Controls accent stripe, icon, and ARIA live role.' },
-        { prop: 'title', type: 'ReactNode', description: 'Optional bold headline line.' },
-        { prop: 'children', type: 'ReactNode', description: 'Body message rendered in muted ink.' },
-      ]}
-      notes={[
-        'Automatically switches ARIA role to "alert" for danger tone and "status" for info/success/warning.',
-        'Uses semantic text tokens (--kante-*-text) tuned for Paper Light and Obsidian Dark contrast.',
       ]}
     />
   );
@@ -939,12 +925,46 @@ function EmptyStateDoc() {
 
 export function renderComponentDoc(pageId: DocPageId, reducedMotion: boolean): ReactNode {
   switch (pageId) {
+    case 'button':
+      return <ButtonDoc />;
+    case 'card-avatar':
+      return <CardAvatarDoc />;
+    case 'forms':
+      return <FormsDoc />;
+    case 'choice-controls':
+      return <ChoiceControlsDoc reducedMotion={reducedMotion} />;
+    case 'combobox-upload':
+      return <ComboboxUploadDoc />;
+    case 'disclosure':
+      return <DisclosureDoc reducedMotion={reducedMotion} />;
+    case 'dialogs':
+      return <DialogsDoc />;
+    case 'menus-tooltips':
+      return <MenusTooltipsDoc />;
+    case 'wayfinding':
+      return <WayfindingDoc />;
+    case 'command-palette':
+      return <CommandPaletteDoc />;
+    case 'progress-loaders':
+      return <ProgressLoadersDoc />;
+    case 'skeleton-banner':
+      return <SkeletonBannerDoc />;
+    case 'alert-toast':
+      return <AlertToastDoc />;
+    case 'animated-icons':
+      return <AnimatedIconsDoc reducedMotion={reducedMotion} />;
+    case 'micro-charts':
+      return <MicroChartsDoc />;
+    case 'recharts-suite':
+      return <RechartsSuiteDoc />;
+    case 'data-grid':
+      return <DataGridDoc />;
+    case 'timeline-calendar':
+      return <TimelineCalendarDoc />;
     case 'stamp':
       return <StampDoc />;
     case 'meter':
       return <MeterDoc />;
-    case 'alert':
-      return <AlertDoc />;
     case 'number-field':
       return <NumberFieldDoc />;
     case 'pin-otp':

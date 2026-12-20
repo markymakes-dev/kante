@@ -1,76 +1,46 @@
-# Kante Design System (`v0.3.0`)
+# Kante Design System (`v1.0.0`)
 
-> Swiss Neo-Brutalist Expressive Design System for React 19, Tailwind v4, Base UI, and Motion.
+> Swiss Neo-Brutalist Expressive Design System for React 19, Tailwind v4, Base UI, Motion, Recharts v3, and TanStack Table v9.
 > Live catalog: https://kante.levelupsids.bond
 > Registry (shadcn v4): https://kante.levelupsids.bond/registry.json
 > Source: https://github.com/markymakes-dev/kante
 
 ## Non-Negotiable Invariants
 1. **Zero purple/violet** in the brand ramp. Use the 5 Swiss inks: Gold (`#F5C518`), Cobalt (`#2563EB`), Emerald (`#047857`), Orange (`#EA580C`), Crimson (`#9F1239`), plus neutral Slate (`#475569`).
-2. **Single Focus Ring Guarantee.** Base `:focus-visible` outlines live inside `@layer base`. Inputs (`.kante-input`, `.kante-pin-cell`, `KanteNumberField`) must display exactly one `#F5C518` (or `--kante-accent-ring`) focus ring — never double blue+gold rings.
-3. **Concentric Corner Radius Law.** `R_inner = R_outer - padding`. Floating Dock: `16px` outer − `6px` (`p-1.5`) padding = `10px` active indicator pill. Cards/Sheets: `10px`, Controls: `8px`, Stamps/Meters: `4px`, Swatches: `2px`.
-4. **Null-safe `KanteNumberField`.** Never coerce `null` or `""` to `0` while editing. Backspace must cleanly delete `0`, focus on `0` auto-selects it, and `inputMode="decimal"` is required.
+2. **Single Focus Ring Guarantee.** Base `:focus-visible` outlines live inside `@layer base`. Inputs display exactly one `#F5C518` (or `--kante-accent-ring`) focus ring.
+3. **Concentric Corner Radius Law.** `R_inner = R_outer - padding`. Floating Dock: `16px - 6px = 10px`. Cards/Sheets: `10px`, Controls: `8px`, Stamps/Meters: `4px`, Swatches: `2px`.
+4. **Null-safe `KanteNumberField`.** Never coerce `null` or `""` to `0` while editing. Backspace cleanly deletes `0`, focus on `0` auto-selects it, and `inputMode="decimal"` is required.
 5. **Spatial vs. Effects Motion Split.** Springs (`KANTE_MOTION.spatial*`) are strictly for geometry/position; zero-bounce cubic curves (`KANTE_MOTION.effects*`) are strictly for opacity/color/overlays. Honor OS `prefers-reduced-motion` and `[data-motion="reduce"]`.
-6. **Touch Target Floor & Mobile Safety.** Interactive mobile controls provide `>= 44px` hit height and inputs set `max-width: 100%; min-width: 0` for zero horizontal overflow at `360px`.
-7. **Layering Discipline.** Elevated cards/CTAs/docks use `1.5px` crisp borders + `2px–4px` hard offset shadows. Dense data tables use flat `1px` hairlines and zero nested offset shadows.
-8. **Slot Hooks.** Every primitive root emits `data-slot="kante-<name>"` for wrapper-free styling overrides.
+6. **Touch Target Floor & Mobile Safety.** Interactive mobile controls target `>= 44px` hit height and inputs set `max-width: 100%; min-width: 0` for zero horizontal overflow at `360px`.
+7. **Zero `!important` dark-mode overrides.** Use semantic `var(--kante-*)` tokens switched via `data-theme="light" | "dark"` and `data-accent="gold" | "cobalt" | "emerald" | "orange" | "crimson"`.
+8. **Slot Hooks.** Every primitive emits `data-slot="kante-<name>"`.
 
-## Theme Polarity & Accent Attributes
-Set attributes on `document.documentElement`:
-- `data-theme="light" | "dark"` — Paper Light (`#F7F5EE`) vs. Drafting Obsidian Dark (`#0E1117`).
-- `data-accent="gold" | "cobalt" | "emerald" | "orange" | "crimson"` — Single-knob active accent with contrast-safe `--kante-accent-fg`.
-- `data-motion="expressive" | "reduce"` — In-app reduced-motion override.
+## Barrel Export (`packages/kante/index.ts`)
+- **Core Primitives (`Primitives.tsx`):** `KanteButton`, `KanteButtonGroup`, `KanteCopyButton`, `KanteCard`, `KanteCardHeader`, `KanteCardBody`, `KanteCardFooter`, `KanteKbd`, `KanteSeparator`, `KanteAvatar`, `KanteAvatarGroup`, `KanteScrollArea`
+- **Forms (`FormControls.tsx`, `NumberField.tsx`, `PinOtp.tsx`, `Select.tsx`, `DatePicker.tsx`, `TimePicker.tsx`, `Toggle.tsx`):** `KanteField`, `KanteInput`, `KanteInputGroup`, `KanteTextarea`, `KantePasswordField`, `KanteCheckbox`, `KanteCheckboxGroup`, `KanteRadioGroup`, `KanteSegmentedControl`, `KanteSlider`, `KanteCombobox`, `KanteFileDropzone`, `KanteNumberField`, `KantePinOtp`, `KanteSelect`, `KanteDatePicker`, `KanteTimePicker`, `KanteToggle`
+- **Disclosure (`Disclosure.tsx`):** `KanteTabs`, `KanteAccordion`, `KanteCollapsible`
+- **Overlays (`Overlays.tsx`, `Sheet.tsx`):** `KanteDialog`, `KanteAlertDialog`, `KanteDropdownMenu`, `KanteContextMenu`, `KanteTooltipProvider`, `KanteTooltip`, `KantePopover`, `KantePreviewCard`, `KanteDrawer`, `KanteSheet`
+- **Toast & Feedback (`Toast.tsx`, `Alert.tsx`, `EmptyState.tsx`):** `KanteToastProvider`, `useKanteToast`, `KanteAlert`, `KanteEmptyState`
+- **Progress & Loaders (`Progress.tsx`, `Meter.tsx`, `Stepper.tsx`):** `KanteProgress`, `KanteRadialProgress`, `KanteTopProgress`, `KanteLoader` (`hex-pulse` | `block-step` | `equalizer` | `dot-matrix` | `chamfer-ring` | `bars`), `KanteSkeleton` (`line` | `card` | `kpi` | `table`), `KanteBanner`, `KanteMeter`, `KanteStepper`
+- **Navigation & Wayfinding (`Navigation.tsx`, `Wayfinding.tsx`):** `KanteAppBar`, `KanteFloatingDock`, `KanteRailNav`, `KanteBreadcrumb`, `KantePagination`, `KanteDescriptionList`, `KanteTreeView`, `KanteCommandPalette`
+- **Badges (`Stamp.tsx`):** `KanteStamp`, `KanteSwatchLabel`
+- **Animated Icons (`icons/AnimatedIcons.tsx` — 16 pure SVG + Motion):** `KanteIconCheck`, `KanteIconCopy`, `KanteIconBell`, `KanteIconRefresh`, `KanteIconSunMoon`, `KanteIconLock`, `KanteIconTrash`, `KanteIconSend`, `KanteIconSearch`, `KanteIconSparkles`, `KanteIconUpload`, `KanteIconDownload`, `KanteIconChevron`, `KanteIconPlusMinus`, `KanteIconBolt`, `KanteIconShield`
+- **Tier 1 Micro-Charts (`charts/MicroCharts.tsx` — 0 deps):** `KanteSparkline`, `KanteBarList`, `KanteTracker`, `KanteHeatmap`, `KanteRadialGauge`, `KanteStatCard`
+- **Tier 2 Recharts v3 Suite (`charts/Charts.tsx`):** `KANTE_CHART_COLORS`, `KanteChartContainer`, `KanteChartTooltip`, `KanteBarChart`, `KanteLineChart`, `KanteAreaChart`, `KanteDonutChart`, `KanteComposedChart`
+- **Data Workspace (`DataWorkspace.tsx` — TanStack Table v9):** `KanteDataGrid`, `KanteFilterBar`, `KanteFilterChip`, `KanteTimeline`, `KanteDiffPill`, `KanteCalendar`, `KanteDateRangePicker`, `KanteCodeBlock`
+- **Page Blocks (`blocks/PageBlocks.tsx` — 6 blocks):** `KanteAuthBlock`, `KanteKpiBentoBlock`, `KanteSettingsBlock`, `KanteHeroBlock`, `KantePricingBlock`, `KanteErrorStateBlock`
 
-## Core CSS Custom Properties
-- 12-Step OKLCH Neutrals: `--kante-neutral-1` .. `--kante-neutral-12` (switches automatically with `data-theme`).
-- Surfaces: `--kante-paper` (`--kante-bg-canvas`), `--kante-surface` (`--kante-bg-surface`), `--kante-surface-subtle` (`--kante-bg-subtle`).
-- Inks: `--kante-ink` (`--kante-fg-default`), `--kante-ink-muted` (`--kante-fg-muted`), `--kante-fg-on-gold` (`#121826`).
-- Borders & Shadows: `--kante-border`, `--kante-divider`, `--kante-shadow-sm` (`2px 2px 0`), `--kante-shadow-md` (`3px 3px 0`), `--kante-shadow-lg` (`4px 4px 0`).
-- Brand Inks: `--kante-gold` (`#F5C518`), `--kante-cobalt` (`#2563EB`), `--kante-emerald` (`#047857`), `--kante-orange` (`#EA580C`), `--kante-crimson` (`#9F1239`), `--kante-slate` (`#475569`).
-- Active Accent: `--kante-accent`, `--kante-accent-hover`, `--kante-accent-fg`, `--kante-accent-ring`.
-- Radii: `--kante-radius-swatch` (`2px`), `--kante-radius-stamp` (`4px`), `--kante-radius-control` (`8px`), `--kante-radius-card` (`10px`), `--kante-radius-dock` (`16px`).
-- Utility Classes: `.kante-card`, `.kante-card-sm`, `.kante-chamfer`, `.kante-btn`, `.kante-btn-gold`, `.kante-btn-accent`, `.kante-btn-surface`, `.kante-input`, `.kante-dock`, `.kante-pin-cell`, `.kante-modal-popup`, `.tabular-nums`.
-
-## Motion API (`packages/kante/motion.ts`)
-- `KANTE_MOTION.spatialFast`: `{ type: 'spring', stiffness: 520, damping: 24 }`
-- `KANTE_MOTION.spatialDefault`: `{ type: 'spring', stiffness: 460, damping: 32 }`
-- `KANTE_MOTION.spatialSlow`: `{ type: 'spring', stiffness: 240, damping: 26 }`
-- `KANTE_MOTION.effectsFast`: `{ duration: 0.12, ease: [0.22, 1, 0.36, 1] }`
-- `KANTE_MOTION.effectsDefault`: `{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }`
-- `resolveKanteTransition(preset, reduced?)`
-
-## Exported React Components (`packages/kante/components`)
-- `KanteStamp`: `{ tone?, variant?: 'paper'|'gold'|'ink'|'muted', icon?, showPip?, children, className?, title? }`
-- `KanteSwatchLabel`: `{ tone?, label, sublabel?, size?: 'sm'|'md', className? }`
-- `KanteMeter`: `{ segments: { value, tone, label? }[], total, ariaLabel, size?: 'compact'|'default', showLegend?, className? }`
-- `KanteAlert`: `{ tone?: 'info'|'success'|'warning'|'danger', title?, children, className? }`
-- `KanteNumberField`: `{ id?, label?, hint?, prefix?, suffix?, value: number | null, onChange: (v: number | null) => void, min?, max?, step?, placeholder?, showSteppers?, disabled?, error?, className? }`
-- `KantePinOtp`: `{ id, label, value, onChange, onComplete?, length?: number, mode?: 'numeric'|'alphanumeric', masked?, disabled?, error?, showToggle?, onToggleMasked?, reducedMotionOverride? }`
-- `KanteSelect`: `{ id?, label?, value, onChange, options: { value, label, sublabel?, tone? }[], placeholder?, searchable?, disabled? }`
-- `KanteDatePicker`: `{ id?, label?, value: string | null, onChange: (iso: string | null) => void, min?, max?, placeholder?, clearable?, disabled? }`
-- `KanteTimePicker`: `{ id?, label?, value, onChange, placeholder?, disabled? }`
-- `KanteAppBar`: `{ title, subtitle?, isOnline?, initials, accountName, accountMeta, groupLabel?, groupTone?, onSignOut? }`
-- `KanteFloatingDock`: `{ items: KanteNavItem[], activeKey, onSelect, layoutId?, reducedMotionOverride?, ariaLabel? }`
-- `KanteRailNav`: `{ items: KanteNavItem[], activeKey, onSelect, layoutId?, reducedMotionOverride?, ariaLabel? }`
-- `KanteSheet`: `{ open, onOpenChange, title, description?, isDirty?, discardTitle?, discardMessage?, onDiscardConfirm?, children, className? }`
-- `KanteToggle`: `{ id?, label, description?, checked, onCheckedChange, disabled?, reducedMotionOverride?, className? }`
-- `KanteStepper`: `{ steps: { key, label, detail? }[], currentIndex, onSelect?, ariaLabel?, className? }`
-- `KanteEmptyState`: `{ icon?, title, description?, action?, className? }`
-
-## Minimal Usage Example
+## Minimal Usage
 ```tsx
-import { useState } from 'react';
-import { KanteNumberField, KanteSheet, KanteStamp } from './packages/kante/components';
+import { KanteToastProvider, KanteButton, KanteStatCard, useKanteToast } from './packages/kante';
 
-export function FeeEditor() {
-  const [amount, setAmount] = useState<number | null>(0);
-  const [open, setOpen] = useState(false);
-
+export function Example() {
+  const toast = useKanteToast();
   return (
-    <KanteSheet open={open} onOpenChange={setOpen} title="Edit fee" isDirty={amount !== 0}>
-      <KanteStamp tone="emerald">Null-safe input</KanteStamp>
-      <KanteNumberField label="Amount" prefix="₱" value={amount} onChange={setAmount} min={0} />
-    </KanteSheet>
+    <KanteToastProvider>
+      <KanteStatCard label="Collected" value="₱273,809" delta="+14.2%" deltaTone="up" sparkline={[12, 24, 38, 49]} />
+      <KanteButton variant="gold" onClick={() => toast.success('Synced')}>Sync Ledger</KanteButton>
+    </KanteToastProvider>
   );
 }
 ```

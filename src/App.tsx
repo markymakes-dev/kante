@@ -9,23 +9,34 @@ import {
   Sparkles,
   Sun,
 } from 'lucide-react';
-import { KanteSheet, KanteStamp } from '../packages/kante/components';
+import { KanteSheet, KanteStamp, KanteToastProvider } from '../packages/kante/components';
 import {
   ACCENT_PRESETS,
   DOC_PAGES,
   DOC_SECTIONS,
-  isDocPageId,
+  normalizeDocPageId,
   type DocPageId,
   type KanteAccent,
 } from './docs/docsData';
 import { CommandSearch } from './docs/CommandSearch';
 import { ColorsPage, MotionPage, OverviewPage, TypographyPage } from './docs/FoundationsPages';
 import { renderComponentDoc } from './docs/ComponentsPages';
+import { BlocksPage } from './docs/BlocksPage';
 import { TokensReferencePage } from './docs/TokensReferencePage';
 
 function readInitialPage(): DocPageId {
   const param = new URLSearchParams(window.location.search).get('page');
-  return isDocPageId(param) ? param : 'overview';
+  return normalizeDocPageId(param);
+}
+
+function readStoredPref<T>(key: string, fallback: T): T {
+  try {
+    const raw = window.localStorage.getItem(key);
+    if (raw === null) return fallback;
+    return JSON.parse(raw) as T;
+  } catch {
+    return fallback;
+  }
 }
 
 function SidebarNav({
@@ -85,9 +96,9 @@ function SidebarNav({
 
 export default function App() {
   const [page, setPage] = useState<DocPageId>(readInitialPage);
-  const [dark, setDark] = useState(false);
-  const [accent, setAccent] = useState<KanteAccent>('gold');
-  const [reducedMotion, setReducedMotion] = useState(false);
+  const [dark, setDark] = useState<boolean>(() => readStoredPref('kante:dark', false));
+  const [accent, setAccent] = useState<KanteAccent>(() => readStoredPref<KanteAccent>('kante:accent', 'gold'));
+  const [reducedMotion, setReducedMotion] = useState<boolean>(() => readStoredPref('kante:reduced', false));
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
 
@@ -112,6 +123,11 @@ export default function App() {
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        setSearchOpen((v) => !v);
+        return;
+      }
       if (e.key !== '/' || e.ctrlKey || e.metaKey || e.altKey) return;
       const target = e.target as HTMLElement | null;
       const tag = target?.tagName.toLowerCase();
@@ -129,14 +145,29 @@ export default function App() {
     document.documentElement.dataset.theme = dark ? 'dark' : 'light';
     const meta = document.querySelector('meta[name="theme-color"]');
     if (meta) meta.setAttribute('content', dark ? '#0E1117' : '#F7F5EE');
+    try {
+      window.localStorage.setItem('kante:dark', JSON.stringify(dark));
+    } catch {
+      // Storage blocked
+    }
   }, [dark]);
 
   useEffect(() => {
     document.documentElement.dataset.accent = accent;
+    try {
+      window.localStorage.setItem('kante:accent', JSON.stringify(accent));
+    } catch {
+      // Storage blocked
+    }
   }, [accent]);
 
   useEffect(() => {
     document.documentElement.dataset.motion = reducedMotion ? 'reduce' : 'expressive';
+    try {
+      window.localStorage.setItem('kante:reduced', JSON.stringify(reducedMotion));
+    } catch {
+      // Storage blocked
+    }
   }, [reducedMotion]);
 
   const currentIdx = DOC_PAGES.findIndex((p) => p.id === page);
@@ -160,6 +191,8 @@ export default function App() {
       <TypographyPage />
     ) : page === 'motion' ? (
       <MotionPage reducedMotion={reducedMotion} />
+    ) : page === 'blocks' ? (
+      <BlocksPage onNavigate={navigate} />
     ) : page === 'tokens' ? (
       <TokensReferencePage />
     ) : (
@@ -167,6 +200,7 @@ export default function App() {
     );
 
   return (
+    <KanteToastProvider>
     <div className="min-h-screen overflow-x-clip bg-[var(--kante-paper)] text-[var(--kante-ink)] transition-colors duration-200">
       {/* Top Utility Bar */}
       <header className="sticky top-0 z-30 border-b-[1.5px] border-[var(--kante-border)] bg-[var(--kante-paper)]/95 backdrop-blur-md">
@@ -196,7 +230,7 @@ export default function App() {
                 Kante
               </span>
               <KanteStamp variant="ink" showPip={false} className="hidden sm:inline-flex">
-                v0.3.0
+                v1.0.0
               </KanteStamp>
             </button>
           </div>
@@ -211,7 +245,7 @@ export default function App() {
               <Search size={14} aria-hidden="true" />
               <span className="hidden md:inline">Search docs</span>
               <kbd className="hidden rounded-[4px] border border-[var(--kante-divider)] bg-[var(--kante-surface-subtle)] px-1.5 py-0.5 font-mono text-[10px] font-bold md:inline">
-                /
+                ⌘K
               </kbd>
             </button>
 
@@ -310,7 +344,7 @@ export default function App() {
       <KanteSheet
         open={mobileMenuOpen}
         onOpenChange={setMobileMenuOpen}
-        title="Kante v0.3.0"
+        title="Kante v1.0.0"
         description="Catalog & Design System Docs"
       >
         <div className="space-y-4">
@@ -339,5 +373,6 @@ export default function App() {
 
       <CommandSearch open={searchOpen} onOpenChange={setSearchOpen} onSelect={navigate} />
     </div>
+    </KanteToastProvider>
   );
 }

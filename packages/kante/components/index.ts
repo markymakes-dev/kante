@@ -34,3 +34,17 @@ export {
 export { KanteStepper, type KanteStepItem, type KanteStepperProps } from './Stepper';
 export { KanteTimePicker, type KanteTimePickerProps } from './TimePicker';
 export { KanteToggle, type KanteToggleProps } from './Toggle';
+
+// Wave 1 — Core Primitives, Forms, Disclosure, Overlays & Toast
+export * from './Primitives';
+export * from './FormControls';
+export * from './Disclosure';
+export * from './Overlays';
+export * from './Toast';
+
+// Wave 2 — Progress, Loaders & Wayfinding
+export * from './Progress';
+export * from './Wayfinding';
+
+// Wave 3 — Data Workspace
+export * from './DataWorkspace';

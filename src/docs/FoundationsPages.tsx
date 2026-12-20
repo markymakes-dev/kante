@@ -43,7 +43,7 @@ export function OverviewPage({ onNavigate }: { onNavigate: (id: DocPageId) => vo
       <section className="space-y-5">
         <div className="flex flex-wrap items-center gap-2">
           <KanteStamp variant="gold">Swiss Neo-Brutalist Expressive</KanteStamp>
-          <KanteStamp tone="cobalt">v0.3.0</KanteStamp>
+          <KanteStamp tone="cobalt">v1.0.0</KanteStamp>
           <KanteStamp tone="emerald">React 19 · Tailwind v4 · Base UI</KanteStamp>
         </div>
 
@@ -79,10 +79,10 @@ export function OverviewPage({ onNavigate }: { onNavigate: (id: DocPageId) => vo
 
       <section className="grid grid-cols-2 gap-3 sm:grid-cols-4">
         {[
-          { label: 'Exported Primitives', value: '16', note: '13 docs pages' },
-          { label: 'OKLCH Neutral Steps', value: '12', note: 'Paper ↔ Obsidian' },
-          { label: 'Swiss Ink Accents', value: '5', note: 'Zero purple/violet' },
-          { label: 'Touch Target Floor', value: '44px', note: 'Mobile verified' },
+          { label: 'Exported Primitives', value: '55+', note: '36 live docs pages' },
+          { label: 'Animated Icons', value: '16', note: 'Pure SVG + Motion' },
+          { label: 'Charts & Loaders', value: '17', note: '11 charts · 6 loaders' },
+          { label: 'Page Blocks', value: '6', note: 'Zero purple/violet' },
         ].map((stat) => (
           <div key={stat.label} className="kante-card-sm p-4 space-y-1">
             <p className="font-mono text-[10.5px] font-bold uppercase tracking-wider text-[var(--kante-ink-muted)]">
@@ -168,7 +168,7 @@ export function OverviewPage({ onNavigate }: { onNavigate: (id: DocPageId) => vo
             12-System Benchmark Summary
           </h2>
           <p className="text-[13.5px] text-[var(--kante-ink-muted)]">
-            Key engineering patterns distilled from industry standards into Kante v0.3.0.
+            Key engineering patterns distilled from industry standards into Kante v1.0.0.
           </p>
         </div>
 

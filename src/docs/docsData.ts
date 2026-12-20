@@ -3,19 +3,37 @@ export type DocPageId =
   | 'colors'
   | 'typography'
   | 'motion'
+  | 'button'
+  | 'card-avatar'
   | 'stamp'
-  | 'meter'
-  | 'alert'
+  | 'forms'
+  | 'choice-controls'
   | 'number-field'
   | 'pin-otp'
   | 'select'
+  | 'combobox-upload'
   | 'date-picker'
   | 'time-picker'
-  | 'navigation'
-  | 'sheet'
   | 'toggle'
+  | 'navigation'
+  | 'disclosure'
+  | 'dialogs'
+  | 'sheet'
+  | 'menus-tooltips'
+  | 'wayfinding'
   | 'stepper'
+  | 'command-palette'
+  | 'meter'
+  | 'progress-loaders'
+  | 'skeleton-banner'
+  | 'alert-toast'
+  | 'animated-icons'
   | 'empty-state'
+  | 'micro-charts'
+  | 'recharts-suite'
+  | 'data-grid'
+  | 'timeline-calendar'
+  | 'blocks'
   | 'tokens';
 
 export type KanteAccent = 'gold' | 'cobalt' | 'emerald' | 'orange' | 'crimson';
@@ -36,10 +54,19 @@ export const ACCENT_PRESETS: AccentPreset[] = [
   { id: 'crimson', label: 'Crimson', hex: '#9F1239', fg: '#FFFFFF', role: 'Danger & overdue' },
 ];
 
+export type DocSectionName =
+  | 'Getting Started'
+  | 'Foundations'
+  | 'Core & Forms'
+  | 'Overlays & Navigation'
+  | 'Progress, Icons & Feedback'
+  | 'Charts & Data'
+  | 'Blocks & Reference';
+
 export interface DocNavEntry {
   id: DocPageId;
   title: string;
-  section: 'Getting Started' | 'Foundations' | 'Components' | 'Reference';
+  section: DocSectionName;
   description: string;
   keywords: string[];
   badge?: string;
@@ -51,7 +78,7 @@ export const DOC_PAGES: DocNavEntry[] = [
     title: 'Overview & Philosophy',
     section: 'Getting Started',
     description: 'Design manifesto, quick start, 12-system benchmarks, and AI-ready links.',
-    keywords: ['home', 'intro', 'install', 'start', 'benchmark', 'swiss', 'neo-brutalism'],
+    keywords: ['home', 'intro', 'install', 'start', 'benchmark', 'swiss', 'neo-brutalism', 'v1'],
   },
   {
     id: 'colors',
@@ -59,7 +86,6 @@ export const DOC_PAGES: DocNavEntry[] = [
     section: 'Foundations',
     description: '12-step OKLCH Paper Light and Obsidian Dark scales, 5 Swiss inks, and WCAG grades.',
     keywords: ['oklch', 'theme', 'dark', 'light', 'palette', 'wcag', 'contrast', 'gold', 'accent'],
-    badge: 'v0.3',
   },
   {
     id: 'typography',
@@ -74,123 +100,275 @@ export const DOC_PAGES: DocNavEntry[] = [
     section: 'Foundations',
     description: 'Interactive Spatial vs. Effects spring sandbox with reduced-motion toggle.',
     keywords: ['spring', 'animation', 'transition', 'spatial', 'effects', 'reduced'],
-    badge: 'v0.3',
+  },
+  // Core & Forms
+  {
+    id: 'button',
+    title: 'Button & CopyButton',
+    section: 'Core & Forms',
+    description: 'Base UI buttons with 6 Swiss variants, ButtonGroup, loading state, and CopyButton.',
+    keywords: ['button', 'cta', 'action', 'group', 'copy', 'loading', 'kbd'],
+    badge: 'New',
+  },
+  {
+    id: 'card-avatar',
+    title: 'Card, Avatar & Layout',
+    section: 'Core & Forms',
+    description: 'KanteCard slots, Avatar, AvatarGroup, Kbd, Separator, and ScrollArea primitives.',
+    keywords: ['card', 'avatar', 'stack', 'kbd', 'separator', 'divider', 'scroll'],
+    badge: 'New',
   },
   {
     id: 'stamp',
     title: 'Stamp & SwatchLabel',
-    section: 'Components',
-    description: 'Sharp 4px monospace status stamps and box-free 8x8 square index swatches.',
+    section: 'Core & Forms',
+    description: 'Sharp 4px monospace status stamps and box-free 8×8 square index swatches.',
     keywords: ['badge', 'pill', 'tag', 'label', 'status', 'indicator'],
   },
   {
-    id: 'meter',
-    title: 'Meter',
-    section: 'Components',
-    description: 'Segmented architectural progress gauge with vertical dividers and ARIA semantics.',
-    keywords: ['progress', 'bar', 'gauge', 'budget', 'allocation'],
+    id: 'forms',
+    title: 'Field, Input & Password',
+    section: 'Core & Forms',
+    description: 'KanteField, Input, InputGroup, Textarea with count, and PasswordField strength meter.',
+    keywords: ['input', 'form', 'field', 'textarea', 'password', 'group', 'prefix', 'suffix'],
+    badge: 'New',
   },
   {
-    id: 'alert',
-    title: 'Alert',
-    section: 'Components',
-    description: 'Inline semantic notice banners for info, success, warning, and danger states.',
-    keywords: ['banner', 'notice', 'callout', 'warning', 'error', 'status'],
+    id: 'choice-controls',
+    title: 'Checkbox, Radio & Slider',
+    section: 'Core & Forms',
+    description: 'Base UI Checkbox, RadioGroup, spring SegmentedControl, and Slider range control.',
+    keywords: ['checkbox', 'radio', 'segmented', 'slider', 'range', 'choice'],
+    badge: 'New',
   },
   {
     id: 'number-field',
     title: 'NumberField',
-    section: 'Components',
+    section: 'Core & Forms',
     description: 'Null-safe Base UI numeric input where Backspace clears 0 cleanly.',
     keywords: ['input', 'currency', 'amount', 'backspace', 'zero', 'decimal', 'stepper'],
-    badge: 'New',
   },
   {
     id: 'pin-otp',
     title: 'PinOtp',
-    section: 'Components',
+    section: 'Core & Forms',
     description: 'Tactile 4-digit PIN and 6-character alphanumeric OTP entry with spring pop.',
     keywords: ['otp', 'pin', 'code', 'access', 'verification', 'password'],
   },
   {
     id: 'select',
     title: 'Select',
-    section: 'Components',
+    section: 'Core & Forms',
     description: 'Popover dropdown or searchable bottom-sheet select with 2-line rows.',
-    keywords: ['dropdown', 'picker', 'menu', 'search', 'combobox'],
+    keywords: ['dropdown', 'picker', 'menu', 'search'],
+  },
+  {
+    id: 'combobox-upload',
+    title: 'Combobox & FileDropzone',
+    section: 'Core & Forms',
+    description: 'Searchable Base UI Combobox and drag-and-drop receipt/CSV FileDropzone.',
+    keywords: ['combobox', 'autocomplete', 'upload', 'dropzone', 'file', 'receipt'],
+    badge: 'New',
   },
   {
     id: 'date-picker',
     title: 'DatePicker',
-    section: 'Components',
+    section: 'Core & Forms',
     description: '6×7 calendar grid with Calendar/Input toggle and quick PHT date presets.',
     keywords: ['calendar', 'date', 'schedule', 'deadline'],
   },
   {
     id: 'time-picker',
     title: 'TimePicker',
-    section: 'Components',
+    section: 'Core & Forms',
     description: '12-hour PHT event window picker with presets and custom range builder.',
     keywords: ['time', 'clock', 'pht', 'window', 'hours'],
   },
   {
+    id: 'toggle',
+    title: 'Toggle',
+    section: 'Core & Forms',
+    description: 'Crisp square-thumb switch built on Base UI Switch with spatial spring snap.',
+    keywords: ['switch', 'boolean', 'setting'],
+  },
+  // Overlays & Navigation
+  {
     id: 'navigation',
-    title: 'Navigation',
-    section: 'Components',
+    title: 'AppBar, Dock & RailNav',
+    section: 'Overlays & Navigation',
     description: 'KanteAppBar, KanteFloatingDock, and KanteRailNav with shared layoutId springs.',
-    keywords: ['appbar', 'dock', 'rail', 'sidebar', 'tabs', 'header'],
+    keywords: ['appbar', 'dock', 'rail', 'sidebar', 'header', 'nav'],
+  },
+  {
+    id: 'disclosure',
+    title: 'Tabs, Accordion & Collapsible',
+    section: 'Overlays & Navigation',
+    description: 'Boxed/underline Base UI Tabs, Swiss indexed Accordion, and Collapsible panels.',
+    keywords: ['tabs', 'accordion', 'faq', 'collapsible', 'disclosure'],
+    badge: 'New',
+  },
+  {
+    id: 'dialogs',
+    title: 'Dialog, AlertDialog & Drawer',
+    section: 'Overlays & Navigation',
+    description: 'Accessible modal dialogs, destructive confirmation alerts, and swipeable Drawer.',
+    keywords: ['dialog', 'modal', 'alert-dialog', 'confirm', 'drawer', 'swipe'],
+    badge: 'New',
   },
   {
     id: 'sheet',
     title: 'Sheet',
-    section: 'Components',
+    section: 'Overlays & Navigation',
     description: 'Base UI Dialog bottom/side drawer with inline isDirty discard confirmation guard.',
     keywords: ['modal', 'drawer', 'dialog', 'dirty', 'unsaved', 'confirm'],
-    badge: 'Upgraded',
   },
   {
-    id: 'toggle',
-    title: 'Toggle',
-    section: 'Components',
-    description: 'Crisp square-thumb switch built on Base UI Switch with spatial spring snap.',
-    keywords: ['switch', 'boolean', 'checkbox', 'setting'],
+    id: 'menus-tooltips',
+    title: 'Menus, Popover & Tooltip',
+    section: 'Overlays & Navigation',
+    description: 'DropdownMenu, ContextMenu, Tooltip, Popover, and hover PreviewCard.',
+    keywords: ['menu', 'dropdown', 'context', 'tooltip', 'popover', 'hover', 'preview'],
+    badge: 'New',
+  },
+  {
+    id: 'wayfinding',
+    title: 'Breadcrumb, Pagination & Tree',
+    section: 'Overlays & Navigation',
+    description: 'Breadcrumb, responsive Pagination, DescriptionList, and expandable TreeView.',
+    keywords: ['breadcrumb', 'pagination', 'tree', 'description-list', 'dl', 'folder'],
     badge: 'New',
   },
   {
     id: 'stepper',
     title: 'Stepper',
-    section: 'Components',
+    section: 'Overlays & Navigation',
     description: 'Responsive Swiss multi-step progress track for checkout, forms, and onboarding.',
     keywords: ['steps', 'wizard', 'workflow', 'progress'],
+  },
+  {
+    id: 'command-palette',
+    title: 'CommandPalette',
+    section: 'Overlays & Navigation',
+    description: 'Keyboard-driven Cmd+K command launcher grouped by action category.',
+    keywords: ['command', 'cmd', 'ctrl', 'k', 'search', 'palette', 'spotlight'],
     badge: 'New',
+  },
+  // Progress, Icons & Feedback
+  {
+    id: 'meter',
+    title: 'Meter',
+    section: 'Progress, Icons & Feedback',
+    description: 'Segmented architectural progress gauge with vertical dividers and ARIA semantics.',
+    keywords: ['progress', 'bar', 'gauge', 'budget', 'allocation'],
+  },
+  {
+    id: 'progress-loaders',
+    title: 'Progress & Kinetic Loaders',
+    section: 'Progress, Icons & Feedback',
+    description: 'Linear, indeterminate, stepped, radial progress, top bar, and 6 Swiss SVG loaders.',
+    keywords: ['progress', 'loader', 'spinner', 'radial', 'indeterminate', 'top-bar', 'hex'],
+    badge: 'New',
+  },
+  {
+    id: 'skeleton-banner',
+    title: 'Skeleton & Banner',
+    section: 'Progress, Icons & Feedback',
+    description: 'Architectural loading skeletons (line/card/kpi/table) and dismissible top banners.',
+    keywords: ['skeleton', 'placeholder', 'shimmer', 'banner', 'announcement'],
+    badge: 'New',
+  },
+  {
+    id: 'alert-toast',
+    title: 'Alert & Toast Queue',
+    section: 'Progress, Icons & Feedback',
+    description: 'Inline semantic alerts plus Base UI Toast queue with Undo actions and promises.',
+    keywords: ['alert', 'toast', 'notification', 'snackbar', 'undo', 'promise'],
+    badge: 'New',
+  },
+  {
+    id: 'animated-icons',
+    title: 'Animated Icons (16)',
+    section: 'Progress, Icons & Feedback',
+    description: '16 pure-SVG + Motion interactive icons with zero Lottie runtime overhead.',
+    keywords: ['icon', 'animated', 'svg', 'motion', 'lucide', 'hover', 'micro-interaction'],
+    badge: '16',
   },
   {
     id: 'empty-state',
     title: 'EmptyState',
-    section: 'Components',
+    section: 'Progress, Icons & Feedback',
     description: 'Chamfered icon tile placeholder with dashed Swiss framing and action slot.',
     keywords: ['blank', 'zero', 'placeholder', 'no-data'],
+  },
+  // Charts & Data
+  {
+    id: 'micro-charts',
+    title: 'Micro-Charts (0 Deps)',
+    section: 'Charts & Data',
+    description: 'Zero-dependency SVG Sparkline, BarList, Tracker, Heatmap, RadialGauge & StatCard.',
+    keywords: ['sparkline', 'barlist', 'tracker', 'uptime', 'heatmap', 'gauge', 'kpi', 'stat'],
     badge: 'New',
+  },
+  {
+    id: 'recharts-suite',
+    title: 'Recharts v3 Suite',
+    section: 'Charts & Data',
+    description: 'Swiss 5-ink Bar, Line, Area, Donut, and Composed charts with custom tooltips.',
+    keywords: ['chart', 'graph', 'recharts', 'bar', 'line', 'area', 'donut', 'pie', 'composed'],
+    badge: 'v1.0',
+  },
+  {
+    id: 'data-grid',
+    title: 'DataGrid & FilterBar',
+    section: 'Charts & Data',
+    description: 'TanStack Table v9 grid with search, sort, selection, CSV export, and mobile cards.',
+    keywords: ['table', 'datagrid', 'tanstack', 'sort', 'filter', 'csv', 'pagination', 'chips'],
+    badge: 'v1.0',
+  },
+  {
+    id: 'timeline-calendar',
+    title: 'Timeline, Calendar & Code',
+    section: 'Charts & Data',
+    description: 'Audit activity Timeline, DiffPill, Calendar, DateRangePicker, and KanteCodeBlock.',
+    keywords: ['timeline', 'audit', 'diff', 'calendar', 'date-range', 'code'],
+    badge: 'New',
+  },
+  // Blocks & Reference
+  {
+    id: 'blocks',
+    title: 'Page Blocks (6)',
+    section: 'Blocks & Reference',
+    description: 'Copy-and-own Auth, KPI Bento, Settings, Hero, Pricing Tiers, and Error State blocks.',
+    keywords: ['blocks', 'templates', 'auth', 'bento', 'settings', 'hero', 'pricing', 'error'],
+    badge: '6',
   },
   {
     id: 'tokens',
     title: 'Tokens & AI Reference',
-    section: 'Reference',
+    section: 'Blocks & Reference',
     description: 'Searchable DTCG token directory plus live llms.txt and registry.json previews.',
     keywords: ['css', 'variables', 'dtcg', 'json', 'llms', 'registry', 'shadcn', 'agent'],
-    badge: 'v0.3',
+    badge: 'v1.0',
   },
 ];
 
-export const DOC_SECTIONS: Array<DocNavEntry['section']> = [
+export const DOC_SECTIONS: DocSectionName[] = [
   'Getting Started',
   'Foundations',
-  'Components',
-  'Reference',
+  'Core & Forms',
+  'Overlays & Navigation',
+  'Progress, Icons & Feedback',
+  'Charts & Data',
+  'Blocks & Reference',
 ];
 
 export function isDocPageId(value: string | null): value is DocPageId {
   return DOC_PAGES.some((p) => p.id === value);
+}
+
+export function normalizeDocPageId(value: string | null): DocPageId {
+  if (value === 'alert') return 'alert-toast';
+  return isDocPageId(value) ? value : 'overview';
 }
 
 export interface NeutralStep {

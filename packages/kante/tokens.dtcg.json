@@ -1,6 +1,6 @@
 {
   "$schema": "https://tr.designtokens.org/format/",
-  "$description": "Kante Design System v0.3.0 — W3C DTCG 2025.10 canonical token file (Swiss Neo-Brutalist Expressive, OKLCH polarity, zero purple/violet).",
+  "$description": "Kante Design System v1.0.0 — W3C DTCG 2025.10 canonical token file (Swiss Neo-Brutalist Expressive, OKLCH polarity, zero purple/violet).",
   "primitive": {
     "neutral": {
       "paper": {

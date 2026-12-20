@@ -368,3 +368,76 @@
     transition-duration: 0.01ms !important;
   }
 }
+
+@keyframes kanteIndeterminateSweep {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(350%);
+  }
+}
+
+@keyframes kanteBlockStep {
+  0%, 100% {
+    opacity: 0.25;
+    transform: scaleY(0.7);
+  }
+  50% {
+    opacity: 1;
+    transform: scaleY(1);
+  }
+}
+
+@keyframes kanteEqualizer {
+  0%, 100% {
+    transform: scaleY(0.32);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes kanteSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes kantePulseHex {
+  0%, 100% {
+    transform: scale(0.92);
+    opacity: 0.72;
+  }
+  50% {
+    transform: scale(1.06);
+    opacity: 1;
+  }
+}
+
+.kante-indeterminate-bar {
+  animation: kanteIndeterminateSweep 1.15s var(--kante-ease-snap) infinite;
+}
+
+.kante-spin {
+  animation: kanteSpin 0.9s linear infinite;
+}
+
+.kante-pulse-hex {
+  animation: kantePulseHex 1.2s ease-in-out infinite;
+}
+
+.kante-scrollbar::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+.kante-scrollbar::-webkit-scrollbar-track {
+  background: var(--kante-surface-subtle);
+}
+
+.kante-scrollbar::-webkit-scrollbar-thumb {
+  background: var(--kante-ink-muted);
+  border: 1.5px solid var(--kante-surface-subtle);
+  border-radius: 2px;
+}
