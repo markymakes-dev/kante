@@ -1,6 +1,6 @@
 {
   "$schema": "https://tr.designtokens.org/format/",
-  "$description": "Kante Design System v1.0.0 — W3C DTCG 2025.10 canonical token file (Swiss Neo-Brutalist Expressive, OKLCH polarity, zero purple/violet).",
+  "$description": "Kante Design System v2.0.0 — W3C DTCG 2025.10 canonical token file (Dual-Mode Expressive + Workspace, 4 Light Canvas Materials, Matte Slate PCB Dark Mode, zero purple/violet).",
   "primitive": {
     "neutral": {
       "paper": {
@@ -20,19 +20,26 @@
       },
       "obsidian": {
         "$type": "color",
-        "1": { "$value": "oklch(0.178 0.014 260)", "$description": "Drafting Obsidian canvas (#0E1117)" },
+        "1": { "$value": "oklch(0.178 0.014 260)", "$description": "Matte Slate PCB canvas (#0E1117)" },
         "2": { "$value": "oklch(0.222 0.019 262)", "$description": "Raised dark surface / card (#161B26)" },
         "3": { "$value": "oklch(0.262 0.022 262)", "$description": "Subtle dark container fill (#1D2433)" },
         "4": { "$value": "oklch(0.305 0.024 262)", "$description": "Dark hover fill (#252E42)" },
         "5": { "$value": "oklch(0.348 0.026 262)", "$description": "Dark active fill (#2E3952)" },
-        "6": { "$value": "oklch(0.385 0.022 260)", "$description": "Dark subtle hairline divider (#3B465E)" },
+        "6": { "$value": "oklch(0.385 0.022 260)", "$description": "Dark neutral silkscreen hairline (rgba(244,241,232,0.12) workspace / 0.26 expressive)" },
         "7": { "$value": "oklch(0.478 0.022 258)", "$description": "Dark secondary border (#55627A)" },
         "8": { "$value": "oklch(0.585 0.020 256)", "$description": "Dark muted border / disabled icon (#75829A)" },
-        "9": { "$value": "oklch(0.840 0.168 90)", "$description": "Signature CIDS Gold edge (#F5C518)" },
+        "9": { "$value": "oklch(0.840 0.168 90)", "$description": "Signature CIDS Gold accent trace (#F5C518 — active nav & CTAs only)" },
         "10": { "$value": "oklch(0.875 0.164 93)", "$description": "Gold hover (#FACC15)" },
         "11": { "$value": "oklch(0.715 0.020 256)", "$description": "Dark secondary text / WCAG AA (#94A3B8)" },
         "12": { "$value": "oklch(0.958 0.013 91)", "$description": "Dark primary ink / WCAG AAA (#F4F1E8)" }
       }
+    },
+    "canvas": {
+      "$type": "color",
+      "paper": { "$value": "#F7F5EE", "$description": "Warm Paper editorial stationery (subtle #F2EFE6, hairline #D6D1C4)" },
+      "stone": { "$value": "#F3F3F1", "$description": "Braun Stone architectural gray — recommended with CIDS Gold (subtle #EAEAE6, hairline #D5D5CF)" },
+      "chalk": { "$value": "#F2F4F7", "$description": "Cool Chalk aluminum / Fluent 2 (subtle #E8EDF3, hairline #CFD7E2)" },
+      "swiss": { "$value": "#FFFFFF", "$description": "Swiss White print grid + sunken trays (subtle #F6F7F9, hairline #D8DEE6)" }
     },
     "brand": {
       "$type": "color",
@@ -57,6 +64,10 @@
       "default": { "$value": "{primitive.neutral.paper.12}" },
       "muted": { "$value": "{primitive.neutral.paper.11}" },
       "onGold": { "$value": "{primitive.neutral.paper.12}" }
+    },
+    "surfaceMode": {
+      "expressive": { "$value": "1.5px ink edge + offset shadows", "$description": "Marketing, Home, Clearance, Crew, Slips & Auth gates" },
+      "workspace": { "$value": "1px neutral hairline + zero resting shadow", "$description": "Console dashboards, dense tables, event budgets & settings" }
     },
     "border": {
       "$type": "dimension",

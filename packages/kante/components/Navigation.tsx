@@ -44,7 +44,7 @@ export const KanteAppBar: React.FC<KanteAppBarProps> = ({
     <header
       data-slot="kante-app-bar"
       className={cn(
-        'flex h-[56px] items-center justify-between gap-3 border-b-[1.5px] border-[var(--kante-border)] bg-[var(--kante-paper)]/94 px-4 backdrop-blur-md',
+        'flex h-[56px] items-center justify-between gap-3 border-b-[length:var(--kante-edge-width)] border-[var(--kante-border)] bg-[var(--kante-paper)]/94 px-4 backdrop-blur-md',
         className,
       )}
     >
@@ -77,7 +77,7 @@ export const KanteAppBar: React.FC<KanteAppBarProps> = ({
           <Popover.Trigger
             type="button"
             aria-label={`Account menu for ${accountName}`}
-            className="inline-flex h-9 w-9 items-center justify-center rounded-[10px] border-[1.5px] border-[var(--kante-border)] bg-[var(--kante-surface)] font-display text-[12px] font-bold text-[var(--kante-ink)] shadow-[2px_2px_0_var(--kante-shadow)] transition-colors hover:bg-[var(--kante-gold)] hover:text-[#121826] cursor-pointer"
+            className="inline-flex h-9 w-9 items-center justify-center rounded-[10px] border-[length:var(--kante-edge-width)] border-[var(--kante-border)] bg-[var(--kante-surface)] font-display text-[12px] font-bold text-[var(--kante-ink)] shadow-[var(--kante-btn-shadow)] transition-colors hover:bg-[var(--kante-gold)] hover:text-[#121826] cursor-pointer"
           >
             {initials}
           </Popover.Trigger>
@@ -223,7 +223,7 @@ export const KanteRailNav: React.FC<KanteRailNavProps> = ({
                   layoutId={layoutId}
                   aria-hidden="true"
                   transition={resolveKanteTransition('spatialDefault', reducedMotion)}
-                  className="absolute inset-0 rounded-[8px] border-[1.5px] border-[#121826] bg-[var(--kante-accent)] shadow-[2px_2px_0_var(--kante-shadow)]"
+                  className="absolute inset-0 rounded-[8px] border-[length:var(--kante-edge-width)] border-[var(--kante-border-emphasis)] bg-[var(--kante-accent)] shadow-[var(--kante-cta-shadow)]"
                 />
               ) : null}
               <span className="relative z-10 flex items-center gap-2.5">

@@ -77,7 +77,7 @@ export function KanteDataGrid<TData extends Record<string, any>>({
           aria-label="Select all visible rows"
           checked={table.getIsAllPageRowsSelected()}
           onChange={table.getToggleAllPageRowsSelectedHandler()}
-          className="h-4 w-4 accent-[#121826] cursor-pointer"
+          className="h-4 w-4 accent-[var(--kante-accent)] cursor-pointer"
         />
       ),
       cell: ({ row }) => (
@@ -86,7 +86,7 @@ export function KanteDataGrid<TData extends Record<string, any>>({
           aria-label={`Select row ${row.id}`}
           checked={row.getIsSelected()}
           onChange={row.getToggleSelectedHandler()}
-          className="h-4 w-4 accent-[#121826] cursor-pointer"
+          className="h-4 w-4 accent-[var(--kante-accent)] cursor-pointer"
         />
       ),
       enableSorting: false,
@@ -191,13 +191,13 @@ export function KanteDataGrid<TData extends Record<string, any>>({
       </div>
 
       {/* Desktop Table */}
-      <div className="hidden max-w-full overflow-x-auto rounded-[10px] border-[1.5px] border-[var(--kante-border)] bg-[var(--kante-surface)] shadow-[var(--kante-shadow-sm)] sm:block">
+      <div className="hidden max-w-full overflow-x-auto rounded-[10px] border-[length:var(--kante-edge-width)] border-[var(--kante-border)] bg-[var(--kante-surface)] shadow-[var(--kante-surface-shadow-sm)] sm:block">
         <table className="w-full border-collapse text-left text-[12.5px]">
           <thead>
             {table.getHeaderGroups().map((hg) => (
               <tr
                 key={hg.id}
-                className="border-b-[1.5px] border-[var(--kante-border)] bg-[var(--kante-surface-subtle)] font-mono text-[10.5px] font-bold uppercase tracking-wider text-[var(--kante-ink-muted)]"
+                className="border-b-[length:var(--kante-edge-width)] border-[var(--kante-border)] bg-[var(--kante-surface-subtle)] font-mono text-[10.5px] font-bold uppercase tracking-wider text-[var(--kante-ink-muted)]"
               >
                 {hg.headers.map((header) => {
                   const canSort = header.column.getCanSort();
@@ -250,7 +250,7 @@ export function KanteDataGrid<TData extends Record<string, any>>({
                   )}
                 >
                   {row.getVisibleCells().map((cell) => (
-                    <td key={cell.id} className="whitespace-nowrap px-3.5 py-2.5 text-[var(--kante-ink)]">
+                    <td key={cell.id} className="whitespace-nowrap px-3.5 py-[var(--kante-cell-py)] text-[var(--kante-ink)]">
                       {flexRender(cell.column.columnDef.cell, cell.getContext())}
                     </td>
                   ))}
@@ -271,7 +271,7 @@ export function KanteDataGrid<TData extends Record<string, any>>({
           visibleRows.map((row) => (
             <div
               key={row.id}
-              className="rounded-[10px] border-[1.5px] border-[var(--kante-border)] bg-[var(--kante-surface)] p-3.5 shadow-[var(--kante-shadow-sm)] space-y-2"
+              className="rounded-[10px] border-[length:var(--kante-edge-width)] border-[var(--kante-border)] bg-[var(--kante-surface)] p-3.5 shadow-[var(--kante-surface-shadow-sm)] space-y-2"
             >
               {row
                 .getVisibleCells()
@@ -341,10 +341,10 @@ export function KanteFilterChip({ label, active, count, onClick, onRemove }: Kan
       aria-pressed={active}
       data-slot="kante-filter-chip"
       className={cn(
-        'inline-flex min-h-[36px] items-center gap-1.5 rounded-[6px] border-[1.5px] px-2.5 py-1 font-mono text-[11.5px] font-bold transition-colors cursor-pointer',
+        'inline-flex min-h-[36px] items-center gap-1.5 rounded-[6px] border-[length:var(--kante-edge-width)] px-2.5 py-1 font-mono text-[11.5px] font-bold transition-colors cursor-pointer',
         active
-          ? 'border-[#121826] bg-[var(--kante-accent)] text-[var(--kante-accent-fg)] shadow-[2px_2px_0_var(--kante-shadow)]'
-          : 'border-[var(--kante-divider)] bg-[var(--kante-surface)] text-[var(--kante-ink-muted)] hover:border-[var(--kante-border)] hover:text-[var(--kante-ink)]',
+          ? 'border-[var(--kante-border-emphasis)] bg-[var(--kante-accent)] text-[var(--kante-accent-fg)] shadow-[var(--kante-cta-shadow)]'
+          : 'border-[var(--kante-border)] bg-[var(--kante-surface)] text-[var(--kante-ink-muted)] hover:border-[var(--kante-border-emphasis)] hover:text-[var(--kante-ink)]',
       )}
     >
       <span>{label}</span>
@@ -474,11 +474,11 @@ export function KanteDiffPill({ before, after }: { before: string; after: string
       data-slot="kante-diff-pill"
       className="inline-flex flex-wrap items-center gap-1.5 font-mono text-[11px] font-bold tabular-nums"
     >
-      <span className="rounded-[4px] border border-[#9F1239]/30 bg-[#FFE4E6] px-1.5 py-0.5 text-[#9F1239] line-through">
+      <span className="rounded-[4px] border border-[color-mix(in_srgb,#9F1239_32%,transparent)] bg-[color-mix(in_srgb,#9F1239_14%,var(--kante-surface))] px-1.5 py-0.5 text-[var(--kante-crimson-text)] line-through">
         {before}
       </span>
       <span aria-hidden="true" className="text-[var(--kante-ink-muted)]">→</span>
-      <span className="rounded-[4px] border border-[#047857]/30 bg-[#D1FAE5] px-1.5 py-0.5 text-[#065F46]">
+      <span className="rounded-[4px] border border-[color-mix(in_srgb,#047857_32%,transparent)] bg-[color-mix(in_srgb,#047857_14%,var(--kante-surface))] px-1.5 py-0.5 text-[var(--kante-emerald-text)]">
         {after}
       </span>
     </span>
@@ -547,7 +547,7 @@ export function KanteCalendar({
     <div
       data-slot="kante-calendar"
       className={cn(
-        'w-full max-w-[304px] rounded-[10px] border-[1.5px] border-[var(--kante-border)] bg-[var(--kante-surface)] p-3 shadow-[var(--kante-shadow-sm)]',
+        'w-full max-w-[304px] rounded-[10px] border-[length:var(--kante-edge-width)] border-[var(--kante-border)] bg-[var(--kante-surface)] p-3 shadow-[var(--kante-surface-shadow-sm)]',
         className,
       )}
     >

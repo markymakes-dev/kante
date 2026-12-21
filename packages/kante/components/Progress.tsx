@@ -95,7 +95,7 @@ export function KanteProgress({
       ) : null}
       <Progress.Track
         className={cn(
-          'relative w-full overflow-hidden rounded-[4px] border-[1.5px] border-[var(--kante-border)] bg-[var(--kante-surface-subtle)]',
+          'relative w-full overflow-hidden rounded-[4px] border-[length:var(--kante-edge-width)] border-[var(--kante-border)] bg-[var(--kante-surface-subtle)]',
           size === 'sm' ? 'h-2' : 'h-3',
         )}
       >
@@ -389,7 +389,7 @@ export function KanteSkeleton({ variant = 'card', lines = 3, className }: KanteS
         aria-busy="true"
         aria-label="Loading metric"
         className={cn(
-          'rounded-[10px] border-[1.5px] border-[var(--kante-border)] bg-[var(--kante-surface)] p-4 space-y-2.5',
+          'rounded-[10px] border-[length:var(--kante-edge-width)] border-[var(--kante-border)] bg-[var(--kante-surface)] p-4 space-y-2.5',
           className,
         )}
       >
@@ -406,7 +406,7 @@ export function KanteSkeleton({ variant = 'card', lines = 3, className }: KanteS
         aria-busy="true"
         aria-label="Loading table"
         className={cn(
-          'overflow-hidden rounded-[10px] border-[1.5px] border-[var(--kante-border)] bg-[var(--kante-surface)] divide-y divide-[var(--kante-divider)]',
+          'overflow-hidden rounded-[10px] border-[length:var(--kante-edge-width)] border-[var(--kante-border)] bg-[var(--kante-surface)] divide-y divide-[var(--kante-divider)]',
           className,
         )}
       >
@@ -431,7 +431,7 @@ export function KanteSkeleton({ variant = 'card', lines = 3, className }: KanteS
       aria-busy="true"
       aria-label="Loading content"
       className={cn(
-        'rounded-[10px] border-[1.5px] border-[var(--kante-border)] bg-[var(--kante-surface)] p-5 space-y-3',
+        'rounded-[10px] border-[length:var(--kante-edge-width)] border-[var(--kante-border)] bg-[var(--kante-surface)] p-5 space-y-3',
         className,
       )}
     >

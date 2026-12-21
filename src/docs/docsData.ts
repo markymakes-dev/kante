@@ -1,5 +1,6 @@
 export type DocPageId =
   | 'overview'
+  | 'workspace-lab'
   | 'colors'
   | 'typography'
   | 'motion'
@@ -37,6 +38,64 @@ export type DocPageId =
   | 'tokens';
 
 export type KanteAccent = 'gold' | 'cobalt' | 'emerald' | 'orange' | 'crimson';
+export type KanteSurfaceMode = 'expressive' | 'workspace';
+export type KanteCanvasMaterial = 'paper' | 'stone' | 'chalk' | 'swiss';
+
+export interface CanvasPreset {
+  id: KanteCanvasMaterial;
+  label: string;
+  shortLabel: string;
+  hex: string;
+  surfaceHex: string;
+  subtleHex: string;
+  borderHex: string;
+  inspiration: string;
+  recommended?: boolean;
+}
+
+export const CANVAS_PRESETS: CanvasPreset[] = [
+  {
+    id: 'paper',
+    label: 'Warm Paper',
+    shortLabel: 'Paper',
+    hex: '#F7F5EE',
+    surfaceHex: '#FFFFFF',
+    subtleHex: '#F2EFE6',
+    borderHex: '#D6D1C4',
+    inspiration: 'Current Kante editorial stationery',
+  },
+  {
+    id: 'stone',
+    label: 'Braun Stone',
+    shortLabel: 'Stone',
+    hex: '#F3F3F1',
+    surfaceHex: '#FFFFFF',
+    subtleHex: '#EAEAE6',
+    borderHex: '#D5D5CF',
+    inspiration: 'Dieter Rams / Teenage Engineering — Recommended with CIDS Gold',
+    recommended: true,
+  },
+  {
+    id: 'chalk',
+    label: 'Cool Chalk',
+    shortLabel: 'Chalk',
+    hex: '#F2F4F7',
+    surfaceHex: '#FFFFFF',
+    subtleHex: '#E8EDF3',
+    borderHex: '#CFD7E2',
+    inspiration: 'Stripe / Fluent 2 anodized aluminum',
+  },
+  {
+    id: 'swiss',
+    label: 'Swiss White',
+    shortLabel: 'Swiss',
+    hex: '#FFFFFF',
+    surfaceHex: '#FFFFFF',
+    subtleHex: '#F6F7F9',
+    borderHex: '#D8DEE6',
+    inspiration: 'Vercel Geist / Pure Swiss print grid + sunken trays',
+  },
+];
 
 export interface AccentPreset {
   id: KanteAccent;
@@ -77,15 +136,23 @@ export const DOC_PAGES: DocNavEntry[] = [
     id: 'overview',
     title: 'Overview & Philosophy',
     section: 'Getting Started',
-    description: 'Design manifesto, quick start, 12-system benchmarks, and AI-ready links.',
-    keywords: ['home', 'intro', 'install', 'start', 'benchmark', 'swiss', 'neo-brutalism', 'v1'],
+    description: 'Design manifesto, dual surface modes, quick start, and AI-ready links.',
+    keywords: ['home', 'intro', 'install', 'start', 'benchmark', 'swiss', 'neo-brutalism', 'v2'],
+  },
+  {
+    id: 'workspace-lab',
+    title: 'Dashboard & Material Lab',
+    section: 'Getting Started',
+    description: 'Compare Expressive vs. Workspace modes, 4 light canvases, and Matte Slate PCB Dark Mode live.',
+    keywords: ['dashboard', 'workspace', 'expressive', 'canvas', 'stone', 'chalk', 'paper', 'swiss', 'dark', 'console', 'lab', 'compare', 'v2'],
+    badge: 'v2.0',
   },
   {
     id: 'colors',
     title: 'Colors & Polarity',
     section: 'Foundations',
-    description: '12-step OKLCH Paper Light and Obsidian Dark scales, 5 Swiss inks, and WCAG grades.',
-    keywords: ['oklch', 'theme', 'dark', 'light', 'palette', 'wcag', 'contrast', 'gold', 'accent'],
+    description: '4 light canvases, 12-step OKLCH Matte Slate PCB Dark scale, 5 Swiss inks, and WCAG grades.',
+    keywords: ['oklch', 'theme', 'dark', 'light', 'palette', 'wcag', 'contrast', 'gold', 'accent', 'stone', 'chalk', 'paper'],
   },
   {
     id: 'typography',
@@ -336,11 +403,11 @@ export const DOC_PAGES: DocNavEntry[] = [
   // Blocks & Reference
   {
     id: 'blocks',
-    title: 'Page Blocks (6)',
+    title: 'Page Blocks (7)',
     section: 'Blocks & Reference',
-    description: 'Copy-and-own Auth, KPI Bento, Settings, Hero, Pricing Tiers, and Error State blocks.',
-    keywords: ['blocks', 'templates', 'auth', 'bento', 'settings', 'hero', 'pricing', 'error'],
-    badge: '6',
+    description: 'Copy-and-own Console Dashboard Showcase, Auth, KPI Bento, Settings, Hero, Pricing & Error blocks.',
+    keywords: ['blocks', 'templates', 'dashboard', 'console', 'auth', 'bento', 'settings', 'hero', 'pricing', 'error'],
+    badge: '7',
   },
   {
     id: 'tokens',
@@ -348,7 +415,7 @@ export const DOC_PAGES: DocNavEntry[] = [
     section: 'Blocks & Reference',
     description: 'Searchable DTCG token directory plus live llms.txt and registry.json previews.',
     keywords: ['css', 'variables', 'dtcg', 'json', 'llms', 'registry', 'shadcn', 'agent'],
-    badge: 'v1.0',
+    badge: 'v2.0',
   },
 ];
 
@@ -390,7 +457,7 @@ export const NEUTRAL_SCALE: NeutralStep[] = [
   { step: 6, role: 'Hairline divider', lightHex: '#CBD0D8', lightOklch: 'oklch(0.842 0.014 256)', darkHex: '#3B465E', darkOklch: 'oklch(0.385 0.022 260)' },
   { step: 7, role: 'Secondary border', lightHex: '#9AA3B2', lightOklch: 'oklch(0.734 0.018 258)', darkHex: '#55627A', darkOklch: 'oklch(0.478 0.022 258)' },
   { step: 8, role: 'Control border / muted icon', lightHex: '#6E7A8D', lightOklch: 'oklch(0.588 0.022 258)', darkHex: '#75829A', darkOklch: 'oklch(0.585 0.020 256)' },
-  { step: 9, role: 'Solid accent / structural', lightHex: '#475569', lightOklch: 'oklch(0.456 0.028 258)', darkHex: '#F5C518', darkOklch: 'oklch(0.840 0.168 90)', badge: 'Edge' },
+  { step: 9, role: 'Solid accent / structural', lightHex: '#475569', lightOklch: 'oklch(0.456 0.028 258)', darkHex: '#F5C518', darkOklch: 'oklch(0.840 0.168 90)', badge: 'Trace' },
   { step: 10, role: 'Solid accent hover', lightHex: '#334155', lightOklch: 'oklch(0.382 0.030 260)', darkHex: '#FACC15', darkOklch: 'oklch(0.875 0.164 93)' },
   { step: 11, role: 'Secondary ink', lightHex: '#475569', lightOklch: 'oklch(0.415 0.027 258)', darkHex: '#94A3B8', darkOklch: 'oklch(0.715 0.020 256)', badge: 'AA' },
   { step: 12, role: 'Primary ink & hard edge', lightHex: '#121826', lightOklch: 'oklch(0.208 0.029 262)', darkHex: '#F4F1E8', darkOklch: 'oklch(0.958 0.013 91)', badge: 'AAA' },
@@ -417,8 +484,10 @@ export const TOKEN_DIRECTORY: TokenRow[] = [
   { name: '--kante-surface-subtle', tier: 'Semantic', light: '#F2EFE6', dark: '#1D2433', note: 'Alias: --kante-bg-subtle' },
   { name: '--kante-ink', tier: 'Semantic', light: '#121826', dark: '#F4F1E8', note: 'Alias: --kante-fg-default (AAA)' },
   { name: '--kante-ink-muted', tier: 'Semantic', light: '#475569', dark: '#94A3B8', note: 'Alias: --kante-fg-muted (AA)' },
-  { name: '--kante-border', tier: 'Semantic', light: '#121826', dark: 'var(--kante-accent)', note: '1.5px crisp structural edge' },
-  { name: '--kante-divider', tier: 'Semantic', light: 'rgba(18,24,38,0.14)', dark: 'rgba(244,241,232,0.14)', note: '1px table & row hairline' },
+  { name: '--kante-border', tier: 'Semantic', light: '#121826 (exp) / #D6D1C4 (ws)', dark: 'rgba(244,241,232,0.26) / 0.12', note: 'Mode-aware structural edge (never neon yellow)' },
+  { name: '--kante-workspace-border', tier: 'Semantic', light: 'Canvas-matched hairline', dark: 'rgba(244,241,232,0.12)', note: 'Quiet 1px edge in Workspace mode' },
+  { name: '--kante-edge-width', tier: 'Geometry', light: '1.5px (exp) / 1px (ws)', dark: '1.5px (exp) / 1px (ws)', note: 'Dual-mode border width token' },
+  { name: '--kante-divider', tier: 'Semantic', light: 'rgba(18,24,38,0.10–0.12)', dark: 'rgba(244,241,232,0.10)', note: '1px table & row hairline' },
   { name: '--kante-gold', tier: 'Accent', light: '#F5C518', dark: '#F5C518', note: 'Primary CIDS Gold (ink fg)' },
   { name: '--kante-cobalt', tier: 'Accent', light: '#2563EB', dark: '#2563EB', note: 'Informational blue (white fg)' },
   { name: '--kante-emerald', tier: 'Accent', light: '#047857', dark: '#047857', note: 'Cleared / positive (white fg)' },
@@ -432,7 +501,11 @@ export const TOKEN_DIRECTORY: TokenRow[] = [
   { name: '--kante-radius-control', tier: 'Geometry', light: '8px', dark: '8px', note: 'Buttons, inputs & rail items' },
   { name: '--kante-radius-card', tier: 'Geometry', light: '10px', dark: '10px', note: 'Cards, sheets & dock inner pill' },
   { name: '--kante-radius-dock', tier: 'Geometry', light: '16px', dark: '16px', note: 'Floating pill dock (16 - 6 = 10)' },
-  { name: '--kante-shadow-sm', tier: 'Elevation', light: '2px 2px 0 #121826', dark: '2px 2px 0 #000000', note: 'Buttons & small cards' },
-  { name: '--kante-shadow-md', tier: 'Elevation', light: '3px 3px 0 #121826', dark: '3px 3px 0 #000000', note: 'Cards & floating dock' },
+  { name: '--kante-shadow-sm', tier: 'Elevation', light: '2px 2px 0 #121826', dark: '2px 2px 0 #000000', note: 'Buttons & small cards (Expressive)' },
+  { name: '--kante-shadow-md', tier: 'Elevation', light: '3px 3px 0 #121826', dark: '3px 3px 0 #000000', note: 'Cards & floating dock (Expressive)' },
   { name: '--kante-shadow-lg', tier: 'Elevation', light: '4px 4px 0 #121826', dark: '4px 4px 0 #000000', note: 'Modals, popovers & sheets' },
+  { name: '--kante-surface-shadow-sm', tier: 'Elevation', light: 'shadow-sm (exp) / none (ws)', dark: 'shadow-sm (exp) / none (ws)', note: 'Zero resting shadow in Workspace mode' },
+  { name: '--kante-surface-shadow-md', tier: 'Elevation', light: 'shadow-md (exp) / none (ws)', dark: 'shadow-md (exp) / none (ws)', note: 'Zero resting shadow in Workspace mode' },
+  { name: '--kante-cta-shadow', tier: 'Elevation', light: '2px (exp) / 1.5px (ws)', dark: '2px (exp) / none (ws)', note: 'Preserves tactile punch on primary CTAs' },
+  { name: '--kante-overlay-shadow', tier: 'Elevation', light: '4px (exp) / 3px soft (ws)', dark: '4px (exp) / soft blur (ws)', note: 'Drawers, dialogs & chart tooltips' },
 ];

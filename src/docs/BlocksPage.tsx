@@ -1,11 +1,12 @@
 import {
   KanteAuthBlock,
+  KanteDashboardShowcaseBlock,
   KanteErrorStateBlock,
   KanteHeroBlock,
   KanteKpiBentoBlock,
   KantePricingBlock,
   KanteSettingsBlock,
-} from '../../packages/kante/blocks/PageBlocks';
+} from '../../packages/kante';
 import { KanteStamp } from '../../packages/kante/components';
 import type { DocPageId } from './docsData';
 
@@ -16,6 +17,12 @@ export function BlocksPage({ onNavigate }: { onNavigate: (id: DocPageId) => void
     description: string;
     node: React.ReactNode;
   }> = [
+    {
+      title: 'KanteDashboardShowcaseBlock',
+      tag: 'Workspace v2.0',
+      description: 'Full Console operational dashboard shell with 2-row staff footer, KPIs, Recharts, Event Meter, and TanStack DataGrid.',
+      node: <KanteDashboardShowcaseBlock />,
+    },
     {
       title: 'KanteHeroBlock',
       tag: 'Landing',
@@ -59,14 +66,14 @@ export function BlocksPage({ onNavigate }: { onNavigate: (id: DocPageId) => void
       <section className="space-y-3">
         <div className="flex flex-wrap items-center gap-2">
           <KanteStamp tone="gold">Page Blocks</KanteStamp>
-          <KanteStamp tone="emerald">6 Ready-to-Ship</KanteStamp>
+          <KanteStamp tone="emerald">7 Ready-to-Ship</KanteStamp>
         </div>
         <h1 className="font-display text-[30px] font-bold tracking-[-0.03em] sm:text-[38px]">
           Copy-and-Own Page Blocks
         </h1>
         <p className="max-w-2xl text-[14.5px] leading-relaxed text-[var(--kante-ink-muted)]">
-          Full composite sections built strictly from Kante v1.0.0 primitives in{' '}
-          <code>packages/kante/blocks/PageBlocks.tsx</code>.
+          Full composite sections built strictly from Kante v2.0.0 primitives in{' '}
+          <code>packages/kante/blocks/</code>.
         </p>
       </section>
 

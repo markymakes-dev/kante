@@ -8,7 +8,14 @@ import {
   KanteSwatchLabel,
   resolveKanteTransition,
 } from '../../packages/kante/components';
-import { ACCENT_PRESETS, NEUTRAL_SCALE, type DocPageId, type KanteAccent } from './docsData';
+import {
+  ACCENT_PRESETS,
+  CANVAS_PRESETS,
+  NEUTRAL_SCALE,
+  type DocPageId,
+  type KanteAccent,
+  type KanteCanvasMaterial,
+} from './docsData';
 import { CodeBlock } from './CodeBlock';
 
 const QUICK_INSTALL_CODE = `/* 1. Import Kante tokens in src/main.tsx or src/styles.css */
@@ -42,47 +49,47 @@ export function OverviewPage({ onNavigate }: { onNavigate: (id: DocPageId) => vo
     <div className="space-y-10">
       <section className="space-y-5">
         <div className="flex flex-wrap items-center gap-2">
-          <KanteStamp variant="gold">Swiss Neo-Brutalist Expressive</KanteStamp>
-          <KanteStamp tone="cobalt">v1.0.0</KanteStamp>
-          <KanteStamp tone="emerald">React 19 · Tailwind v4 · Base UI</KanteStamp>
+          <KanteStamp variant="gold">Dual-Mode Swiss Design System</KanteStamp>
+          <KanteStamp tone="cobalt">v2.0.0</KanteStamp>
+          <KanteStamp tone="emerald">Expressive + Workspace</KanteStamp>
         </div>
 
         <h1 className="font-display text-[32px] font-bold leading-[1.06] tracking-[-0.03em] sm:text-[48px]">
-          Crisp edges. Mechanical springs. Zero mush.
+          Crisp edges. Mechanical springs. Calm dashboards.
         </h1>
 
         <p className="max-w-2xl text-[15px] leading-relaxed text-[var(--kante-ink-muted)] sm:text-[16.5px]">
           <strong>Kante</strong> (German for <em>edge</em>) pairs Swiss International grid rigor
-          with expressive spring physics, 12-step OKLCH polarity, chamfered geometry, and AI-ready
-          distribution. Built inside <strong>LevelUpSIDS</strong> and shipped as a copy-and-own
-          component kit.
+          with dual surface modes (<strong>Expressive</strong> for brand/action surfaces,{' '}
+          <strong>Workspace</strong> for quiet high-density consoles), 4 light canvas materials,
+          fixed Matte Slate PCB Dark Mode, and AI-ready distribution.
         </p>
 
         <div className="flex flex-wrap gap-2.5 pt-1">
           <button
             type="button"
-            onClick={() => onNavigate('number-field')}
+            onClick={() => onNavigate('workspace-lab')}
             className="kante-btn kante-btn-accent min-h-[44px]"
           >
-            <span>Explore Components</span>
+            <span>Open Dashboard &amp; Material Lab</span>
             <ArrowRight size={15} aria-hidden="true" />
           </button>
           <button
             type="button"
-            onClick={() => onNavigate('colors')}
+            onClick={() => onNavigate('number-field')}
             className="kante-btn kante-btn-surface min-h-[44px]"
           >
-            <span>OKLCH Color Scale</span>
+            <span>Explore Components</span>
           </button>
         </div>
       </section>
 
       <section className="grid grid-cols-2 gap-3 sm:grid-cols-4">
         {[
-          { label: 'Exported Primitives', value: '55+', note: '36 live docs pages' },
-          { label: 'Animated Icons', value: '16', note: 'Pure SVG + Motion' },
-          { label: 'Charts & Loaders', value: '17', note: '11 charts · 6 loaders' },
-          { label: 'Page Blocks', value: '6', note: 'Zero purple/violet' },
+          { label: 'Exported Primitives', value: '60+', note: '37 live docs pages' },
+          { label: 'Surface Modes', value: '2', note: 'Expressive & Workspace' },
+          { label: 'Light Canvases', value: '4', note: 'Paper · Stone · Chalk · Swiss' },
+          { label: 'Page Blocks', value: '7', note: 'Includes Console showcase' },
         ].map((stat) => (
           <div key={stat.label} className="kante-card-sm p-4 space-y-1">
             <p className="font-mono text-[10.5px] font-bold uppercase tracking-wider text-[var(--kante-ink-muted)]">
@@ -168,7 +175,7 @@ export function OverviewPage({ onNavigate }: { onNavigate: (id: DocPageId) => vo
             12-System Benchmark Summary
           </h2>
           <p className="text-[13.5px] text-[var(--kante-ink-muted)]">
-            Key engineering patterns distilled from industry standards into Kante v1.0.0.
+            Key engineering patterns distilled from industry standards into Kante v2.0.0.
           </p>
         </div>
 
@@ -183,11 +190,11 @@ export function OverviewPage({ onNavigate }: { onNavigate: (id: DocPageId) => vo
             <tbody className="divide-y divide-[var(--kante-divider)]">
               {[
                 ['W3C DTCG 2025.10', '3-tier token schema (Primitive → Semantic → Component) in tokens.dtcg.json'],
-                ['Radix Colors', '12-step OKLCH Paper Light & Obsidian Dark neutral scale with functional step roles'],
+                ['IBM Carbon & Fluent 2', 'Dual Surface Modes: Expressive (brand/auth) vs. Workspace (1px hairline dashboards)'],
+                ['Braun / Geist / Stripe', '4 light canvas materials (Paper, Braun Stone, Cool Chalk, Swiss White) & high data-ink ratio'],
+                ['Radix Colors', '12-step OKLCH neutral scale with Matte Slate PCB silkscreen dark borders'],
                 ['Material 3 Expressive', 'Spatial (spring) vs. Effects (zero-bounce cubic) motion grammar'],
-                ['IBM Carbon & Linear', 'Flat 1px hairlines inside tables; crisp 1.5px borders on elevated containers'],
                 ['shadcn/ui + Base UI', 'Copy-and-own registry.json, @base-ui/react headless a11y, data-slot hooks'],
-                ['Meta Astryx & Vercel Geist', 'Compact /llms.txt AI reference & high-contrast Swiss typography'],
                 ['Apple HIG / WCAG 2.2', '44px mobile touch target floor & single gold focus ring guarantee'],
               ].map(([system, adopted]) => (
                 <tr key={system}>
@@ -209,10 +216,14 @@ export function ColorsPage({
   dark,
   accent,
   onAccentChange,
+  canvas,
+  onCanvasChange,
 }: {
   dark: boolean;
   accent: KanteAccent;
   onAccentChange: (next: KanteAccent) => void;
+  canvas: KanteCanvasMaterial;
+  onCanvasChange: (next: KanteCanvasMaterial) => void;
 }) {
   const [copiedToken, setCopiedToken] = useState<string | null>(null);
 
@@ -234,19 +245,62 @@ export function ColorsPage({
           <KanteStamp tone="emerald">OKLCH · Zero !important</KanteStamp>
         </div>
         <h1 className="font-display text-[30px] font-bold tracking-[-0.03em] sm:text-[38px]">
-          Colors &amp; Polarity
+          Colors, Canvases &amp; Polarity
         </h1>
         <p className="max-w-2xl text-[14.5px] leading-relaxed text-[var(--kante-ink-muted)]">
-          Kante ships a 12-step OKLCH neutral ramp modeled after Radix Colors&rsquo; functional
-          jobs. Toggle Paper Light / Obsidian Dark in the top bar to watch every step invert
-          predictably.
+          Kante v2.0 ships 4 selectable light canvas materials plus a fixed{' '}
+          <strong>Matte Slate PCB Dark Mode</strong> where resting borders use neutral silkscreen
+          hairlines instead of neon-yellow outlines.
         </p>
+      </section>
+
+      <section className="space-y-4">
+        <div className="space-y-1">
+          <h2 className="font-display text-[20px] font-bold">4 Light Canvas Materials</h2>
+          <p className="text-[13px] text-[var(--kante-ink-muted)]">
+            Click any swatch to switch <code>data-canvas</code> live across the entire catalog.
+          </p>
+        </div>
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          {CANVAS_PRESETS.map((preset) => {
+            const active = !dark && canvas === preset.id;
+            return (
+              <button
+                key={preset.id}
+                type="button"
+                onClick={() => onCanvasChange(preset.id)}
+                className={`kante-card-sm flex flex-col gap-2.5 p-3.5 text-left cursor-pointer ${
+                  active ? 'ring-2 ring-[var(--kante-accent)] ring-offset-2 ring-offset-[var(--kante-paper)]' : ''
+                }`}
+              >
+                <div
+                  className="flex h-12 items-center justify-between rounded-[6px] border px-2.5 font-mono text-[11px] font-bold text-[#121826]"
+                  style={{ backgroundColor: preset.hex, borderColor: preset.borderHex }}
+                >
+                  <span>{preset.hex}</span>
+                  {active ? <Check size={14} strokeWidth={2.8} aria-hidden="true" /> : null}
+                </div>
+                <div className="space-y-0.5">
+                  <div className="flex items-center gap-1.5">
+                    <span className="font-display text-[13.5px] font-bold text-[var(--kante-ink)]">
+                      {preset.label}
+                    </span>
+                    {preset.recommended ? (
+                      <KanteStamp variant="soft" tone="gold" showPip={false}>Top Pick</KanteStamp>
+                    ) : null}
+                  </div>
+                  <p className="text-[11.5px] text-[var(--kante-ink-muted)]">{preset.inspiration}</p>
+                </div>
+              </button>
+            );
+          })}
+        </div>
       </section>
 
       <section className="space-y-4">
         <div className="flex flex-wrap items-baseline justify-between gap-2">
           <h2 className="font-display text-[20px] font-bold">
-            12-Step Neutral Scale ({dark ? 'Obsidian Dark' : 'Paper Light'})
+            12-Step Neutral Scale ({dark ? 'Matte Slate PCB Dark' : 'Light Polarity'})
           </h2>
           <span className="font-mono text-[11.5px] text-[var(--kante-ink-muted)]">
             {copiedToken ? `Copied ${copiedToken}` : 'Click any step to copy CSS variable'}

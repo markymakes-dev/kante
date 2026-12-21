@@ -98,7 +98,7 @@ export function KantePagination({
           disabled={page <= 1}
           onClick={() => onPageChange(page - 1)}
           aria-label="Previous page"
-          className="inline-flex h-10 w-10 items-center justify-center rounded-[6px] border-[1.5px] border-[var(--kante-border)] bg-[var(--kante-surface)] text-[var(--kante-ink)] disabled:opacity-40 cursor-pointer sm:h-9 sm:w-9"
+          className="inline-flex h-10 w-10 items-center justify-center rounded-[6px] border-[length:var(--kante-edge-width)] border-[var(--kante-border)] bg-[var(--kante-surface)] text-[var(--kante-ink)] disabled:opacity-40 cursor-pointer sm:h-9 sm:w-9"
         >
           <ChevronLeft size={15} aria-hidden="true" />
         </button>
@@ -116,9 +116,9 @@ export function KantePagination({
                 aria-current={p === page ? 'page' : undefined}
                 onClick={() => onPageChange(p)}
                 className={cn(
-                  'inline-flex h-9 min-w-[36px] items-center justify-center rounded-[6px] border-[1.5px] px-2 font-mono text-[12px] font-bold tabular-nums cursor-pointer',
+                  'inline-flex h-9 min-w-[36px] items-center justify-center rounded-[6px] border-[length:var(--kante-edge-width)] px-2 font-mono text-[12px] font-bold tabular-nums cursor-pointer',
                   p === page
-                    ? 'border-[#121826] bg-[var(--kante-accent)] text-[var(--kante-accent-fg)] shadow-[1px_1px_0_var(--kante-shadow)]'
+                    ? 'border-[var(--kante-border-emphasis)] bg-[var(--kante-accent)] text-[var(--kante-accent-fg)] shadow-[var(--kante-cta-shadow)]'
                     : 'border-[var(--kante-divider)] bg-[var(--kante-surface)] text-[var(--kante-ink)] hover:border-[var(--kante-border)]',
                 )}
               >
@@ -133,7 +133,7 @@ export function KantePagination({
           disabled={page >= totalPages}
           onClick={() => onPageChange(page + 1)}
           aria-label="Next page"
-          className="inline-flex h-10 w-10 items-center justify-center rounded-[6px] border-[1.5px] border-[var(--kante-border)] bg-[var(--kante-surface)] text-[var(--kante-ink)] disabled:opacity-40 cursor-pointer sm:h-9 sm:w-9"
+          className="inline-flex h-10 w-10 items-center justify-center rounded-[6px] border-[length:var(--kante-edge-width)] border-[var(--kante-border)] bg-[var(--kante-surface)] text-[var(--kante-ink)] disabled:opacity-40 cursor-pointer sm:h-9 sm:w-9"
         >
           <ChevronRight size={15} aria-hidden="true" />
         </button>
@@ -161,7 +161,7 @@ export function KanteDescriptionList({
     <dl
       data-slot="kante-description-list"
       className={cn(
-        'm-0 grid overflow-hidden rounded-[10px] border-[1.5px] border-[var(--kante-border)] bg-[var(--kante-surface)]',
+        'm-0 grid overflow-hidden rounded-[10px] border-[length:var(--kante-edge-width)] border-[var(--kante-border)] bg-[var(--kante-surface)]',
         columns === 2 ? 'grid-cols-1 sm:grid-cols-2' : 'grid-cols-1',
         className,
       )}
@@ -276,7 +276,7 @@ export function KanteTreeView({
       data-slot="kante-tree-view"
       role="tree"
       className={cn(
-        'm-0 list-none space-y-0.5 rounded-[10px] border-[1.5px] border-[var(--kante-border)] bg-[var(--kante-surface)] p-2',
+        'm-0 list-none space-y-0.5 rounded-[10px] border-[length:var(--kante-edge-width)] border-[var(--kante-border)] bg-[var(--kante-surface)] p-2',
         className,
       )}
     >

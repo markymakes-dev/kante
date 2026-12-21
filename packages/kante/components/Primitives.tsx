@@ -24,15 +24,15 @@ export interface KanteButtonProps extends ButtonHTMLAttributes<HTMLButtonElement
 
 const BTN_VARIANTS: Record<KanteButtonVariant, string> = {
   accent:
-    'border-[#121826] bg-[var(--kante-accent)] text-[var(--kante-accent-fg)] shadow-[var(--kante-shadow-sm)] hover:bg-[var(--kante-accent-hover)]',
+    'border-[#121826]/80 bg-[var(--kante-accent)] text-[var(--kante-accent-fg)] shadow-[var(--kante-cta-shadow)] hover:bg-[var(--kante-accent-hover)]',
   gold:
-    'border-[#121826] bg-[var(--kante-gold)] text-[#121826] shadow-[var(--kante-shadow-sm)] hover:bg-[var(--kante-gold-hover)]',
+    'border-[#121826]/80 bg-[var(--kante-gold)] text-[#121826] shadow-[var(--kante-cta-shadow)] hover:bg-[var(--kante-gold-hover)]',
   surface:
-    'border-[var(--kante-border)] bg-[var(--kante-surface)] text-[var(--kante-ink)] shadow-[var(--kante-shadow-sm)] hover:bg-[var(--kante-surface-subtle)]',
+    'border-[var(--kante-border)] bg-[var(--kante-surface)] text-[var(--kante-ink)] shadow-[var(--kante-btn-shadow)] hover:bg-[var(--kante-surface-subtle)]',
   ink:
-    'border-[var(--kante-border)] bg-[#121826] text-[#F4F1E8] shadow-[var(--kante-shadow-sm)] hover:bg-[#1E293B]',
+    'border-[var(--kante-border-emphasis)] bg-[#121826] text-[#F4F1E8] shadow-[var(--kante-btn-shadow)] hover:bg-[#1E293B]',
   danger:
-    'border-[#121826] bg-[#9F1239] text-[#FFFFFF] shadow-[var(--kante-shadow-sm)] hover:bg-[#881337]',
+    'border-[#121826]/80 bg-[#9F1239] text-[#FFFFFF] shadow-[var(--kante-btn-shadow)] hover:bg-[#881337]',
   ghost:
     'border-transparent bg-transparent text-[var(--kante-ink)] shadow-none hover:bg-[var(--kante-surface-subtle)]',
 };
@@ -66,7 +66,7 @@ export function KanteButton({
       disabled={isDisabled}
       focusableWhenDisabled={focusableWhenDisabled}
       className={cn(
-        'inline-flex shrink-0 items-center justify-center rounded-[8px] border-[1.5px] font-bold leading-none select-none cursor-pointer transition-[transform,box-shadow,background-color] duration-120 active:translate-x-[1.5px] active:translate-y-[1.5px] active:shadow-none disabled:opacity-45 disabled:cursor-not-allowed disabled:shadow-none disabled:active:translate-x-0 disabled:active:translate-y-0',
+        'inline-flex shrink-0 items-center justify-center rounded-[8px] border-[length:var(--kante-edge-width)] font-bold leading-none select-none cursor-pointer transition-[transform,box-shadow,background-color] duration-120 active:translate-x-[1px] active:translate-y-[1px] active:shadow-none disabled:opacity-45 disabled:cursor-not-allowed disabled:shadow-none disabled:active:translate-x-0 disabled:active:translate-y-0',
         BTN_VARIANTS[variant],
         BTN_SIZES[size],
         full && 'w-full',
@@ -105,7 +105,7 @@ export function KanteButtonGroup({
       className={cn(
         'inline-flex max-w-full flex-wrap items-stretch',
         attached
-          ? 'overflow-hidden rounded-[8px] border-[1.5px] border-[var(--kante-border)] shadow-[var(--kante-shadow-sm)] divide-x divide-[var(--kante-border)] [&>*]:rounded-none [&>*]:border-0 [&>*]:shadow-none'
+          ? 'overflow-hidden rounded-[8px] border-[length:var(--kante-edge-width)] border-[var(--kante-border)] shadow-[var(--kante-btn-shadow)] divide-x divide-[var(--kante-border)] [&>*]:rounded-none [&>*]:border-0 [&>*]:shadow-none'
           : 'gap-2',
         className,
       )}
@@ -156,10 +156,10 @@ export function KanteCopyButton({
       onClick={() => void handleCopy()}
       aria-label={copied ? copiedLabel : label ? `Copy ${label}` : 'Copy to clipboard'}
       className={cn(
-        'inline-flex shrink-0 items-center gap-1.5 rounded-[6px] border-[1.5px] font-mono font-bold transition-colors cursor-pointer',
+        'inline-flex shrink-0 items-center gap-1.5 rounded-[6px] border-[length:var(--kante-edge-width)] font-mono font-bold transition-colors cursor-pointer',
         size === 'sm' ? 'min-h-[32px] px-2.5 text-[11px]' : 'min-h-[40px] px-3 text-[12px]',
         variant === 'accent'
-          ? 'border-[#121826] bg-[var(--kante-accent)] text-[var(--kante-accent-fg)]'
+          ? 'border-[#121826]/80 bg-[var(--kante-accent)] text-[var(--kante-accent-fg)]'
           : variant === 'ghost'
             ? 'border-transparent bg-transparent text-[var(--kante-ink-muted)] hover:bg-[var(--kante-surface-subtle)] hover:text-[var(--kante-ink)]'
             : 'border-[var(--kante-border)] bg-[var(--kante-surface)] text-[var(--kante-ink)] hover:bg-[var(--kante-surface-subtle)]',
@@ -204,26 +204,26 @@ export function KanteCard({
     elevation === 'none'
       ? ''
       : elevation === 'sm'
-        ? 'shadow-[var(--kante-shadow-sm)]'
+        ? 'shadow-[var(--kante-surface-shadow-sm)]'
         : elevation === 'lg'
-          ? 'shadow-[var(--kante-shadow-lg)]'
-          : 'shadow-[var(--kante-shadow-md)]';
+          ? 'shadow-[var(--kante-overlay-shadow)]'
+          : 'shadow-[var(--kante-surface-shadow-md)]';
 
   return (
     <div
       data-slot="kante-card"
       className={cn(
-        'min-w-0 overflow-hidden rounded-[10px] border-[1.5px] border-[var(--kante-border)] bg-[var(--kante-surface)] text-[var(--kante-ink)]',
+        'min-w-0 overflow-hidden rounded-[10px] border-[length:var(--kante-edge-width)] border-[var(--kante-border)] bg-[var(--kante-surface)] text-[var(--kante-ink)]',
         shadowClass,
         chamfer && 'kante-chamfer',
         interactive &&
-          'transition-[transform,box-shadow] duration-150 hover:-translate-x-[1px] hover:-translate-y-[1px] hover:shadow-[var(--kante-shadow-lg)]',
+          'transition-[transform,box-shadow,border-color] duration-150 hover:border-[var(--kante-border-emphasis)] hover:-translate-y-[1px]',
         className,
       )}
       {...props}
     >
       {topBar ? (
-        <div className="h-[6px] w-full border-b-[1.5px] border-[var(--kante-border)] bg-[var(--kante-accent)]" />
+        <div className="h-[6px] w-full border-b-[length:var(--kante-edge-width)] border-[var(--kante-border)] bg-[var(--kante-accent)]" />
       ) : null}
       {children}
     </div>
@@ -277,7 +277,7 @@ export function KanteKbd({ keys, className, children, ...props }: KanteKbdProps)
         {keys.map((k, idx) => (
           <kbd
             key={`${k}-${idx}`}
-            className="inline-flex min-w-[22px] items-center justify-center rounded-[4px] border border-[var(--kante-border)] bg-[var(--kante-surface-subtle)] px-1.5 py-0.5 font-mono text-[10.5px] font-bold leading-none text-[var(--kante-ink)] shadow-[1px_1px_0_var(--kante-shadow)]"
+            className="inline-flex min-w-[22px] items-center justify-center rounded-[4px] border border-[var(--kante-border)] bg-[var(--kante-surface-subtle)] px-1.5 py-0.5 font-mono text-[10.5px] font-bold leading-none text-[var(--kante-ink)] shadow-[var(--kante-surface-shadow-sm)]"
           >
             {k}
           </kbd>
@@ -289,7 +289,7 @@ export function KanteKbd({ keys, className, children, ...props }: KanteKbdProps)
     <kbd
       data-slot="kante-kbd"
       className={cn(
-        'inline-flex min-w-[22px] items-center justify-center rounded-[4px] border border-[var(--kante-border)] bg-[var(--kante-surface-subtle)] px-1.5 py-0.5 font-mono text-[10.5px] font-bold leading-none text-[var(--kante-ink)] shadow-[1px_1px_0_var(--kante-shadow)]',
+        'inline-flex min-w-[22px] items-center justify-center rounded-[4px] border border-[var(--kante-border)] bg-[var(--kante-surface-subtle)] px-1.5 py-0.5 font-mono text-[10.5px] font-bold leading-none text-[var(--kante-ink)] shadow-[var(--kante-surface-shadow-sm)]',
         className,
       )}
       {...props}
@@ -410,7 +410,7 @@ export function KanteAvatar({
     <span data-slot="kante-avatar" className={cn('relative inline-flex shrink-0', className)}>
       <Avatar.Root
         className={cn(
-          'inline-flex items-center justify-center overflow-hidden rounded-[8px] border-[1.5px] border-[var(--kante-border)] bg-[var(--kante-surface-subtle)] font-display font-bold tracking-[-0.02em] text-[var(--kante-ink)] shadow-[1px_1px_0_var(--kante-shadow)]',
+          'inline-flex items-center justify-center overflow-hidden rounded-[8px] border-[length:var(--kante-edge-width)] border-[var(--kante-border)] bg-[var(--kante-surface-subtle)] font-display font-bold tracking-[-0.02em] text-[var(--kante-ink)] shadow-[var(--kante-surface-shadow-sm)]',
           AVATAR_SIZE[size],
           chamfer && 'kante-chamfer',
         )}
@@ -484,7 +484,7 @@ export function KanteScrollArea({
     <ScrollArea.Root
       data-slot="kante-scroll-area"
       className={cn(
-        'relative overflow-hidden rounded-[8px] border-[1.5px] border-[var(--kante-border)] bg-[var(--kante-surface)]',
+        'relative overflow-hidden rounded-[8px] border-[length:var(--kante-edge-width)] border-[var(--kante-border)] bg-[var(--kante-surface)]',
         className,
       )}
     >

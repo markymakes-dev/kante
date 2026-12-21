@@ -100,8 +100,8 @@ export function TokensReferencePage() {
                 <tr className="border-b border-[var(--kante-border)] bg-[var(--kante-surface-subtle)] font-mono text-[11px] font-bold uppercase tracking-wider text-[var(--kante-ink-muted)]">
                   <th className="px-3.5 py-2.5">Token</th>
                   <th className="px-3.5 py-2.5">Tier</th>
-                  <th className="px-3.5 py-2.5">Paper Light</th>
-                  <th className="px-3.5 py-2.5">Obsidian Dark</th>
+                  <th className="px-3.5 py-2.5">Light Mode</th>
+                  <th className="px-3.5 py-2.5">Matte PCB Dark</th>
                   <th className="px-3.5 py-2.5">Notes</th>
                 </tr>
               </thead>

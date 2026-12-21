@@ -20,7 +20,7 @@ export const KanteEmptyState: React.FC<KanteEmptyStateProps> = ({
     <div
       data-slot="kante-empty-state"
       className={cn(
-        'flex flex-col items-center justify-center rounded-[10px] border-[1.5px] border-dashed border-[var(--kante-border)] bg-[var(--kante-surface-subtle)] px-5 py-10 text-center',
+        'flex flex-col items-center justify-center rounded-[10px] border-[length:var(--kante-edge-width)] border-dashed border-[var(--kante-border)] bg-[var(--kante-surface-subtle)] px-5 py-10 text-center',
         className,
       )}
     >

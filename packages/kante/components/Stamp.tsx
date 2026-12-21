@@ -30,13 +30,23 @@ export function normalizeKanteTone(tone?: string | null): KanteTone {
 }
 
 export const KANTE_PIP_BG: Record<KanteTone, string> = {
-  ink: 'bg-[#121826]',
+  ink: 'bg-[var(--kante-ink)]',
   gold: 'bg-[#F5C518]',
   cobalt: 'bg-[#2563EB]',
   emerald: 'bg-[#047857]',
   orange: 'bg-[#EA580C]',
   crimson: 'bg-[#E11D48]',
   slate: 'bg-[#475569]',
+};
+
+const KANTE_PIP_HEX: Record<KanteTone, string> = {
+  ink: '#121826',
+  gold: '#F5C518',
+  cobalt: '#2563EB',
+  emerald: '#047857',
+  orange: '#EA580C',
+  crimson: '#E11D48',
+  slate: '#64748B',
 };
 
 const STAMP_TEXT: Record<KanteTone, string> = {
@@ -94,7 +104,7 @@ export const KanteSwatchLabel: React.FC<KanteSwatchLabelProps> = ({
   );
 };
 
-export type KanteStampVariant = 'paper' | 'gold' | 'ink' | 'muted';
+export type KanteStampVariant = 'paper' | 'soft' | 'gold' | 'ink' | 'muted';
 
 export interface KanteStampProps {
   tone?: string | null;
@@ -116,21 +126,40 @@ export const KanteStamp: React.FC<KanteStampProps> = ({
   title,
 }) => {
   const safeTone = normalizeKanteTone(tone);
-  const displayPip = showPip ?? (variant === 'paper' && !icon);
+  const displayPip = showPip ?? ((variant === 'paper' || variant === 'soft') && !icon);
+  const toneHex = KANTE_PIP_HEX[safeTone];
 
   const variantClasses =
     variant === 'gold'
       ? 'border-[#121826] bg-[#F5C518] text-[#121826]'
       : variant === 'ink'
-        ? 'border-[var(--kante-border)] bg-[#121826] text-[#F4F1E8]'
+        ? 'border-[var(--kante-border-emphasis)] bg-[#121826] text-[#F4F1E8]'
         : variant === 'muted'
           ? 'border-[var(--kante-divider)] bg-[var(--kante-surface-subtle)] text-[var(--kante-ink-muted)]'
-          : cn('border-[var(--kante-border)] bg-[var(--kante-surface)]', STAMP_TEXT[safeTone]);
+          : variant === 'soft'
+            ? STAMP_TEXT[safeTone]
+            : cn('border-[var(--kante-border)] bg-[var(--kante-surface)]', STAMP_TEXT[safeTone]);
+
+  const softStyle =
+    variant === 'soft'
+      ? {
+          backgroundColor:
+            safeTone === 'ink'
+              ? 'var(--kante-surface-subtle)'
+              : `color-mix(in srgb, ${toneHex} 12%, var(--kante-surface))`,
+          borderColor:
+            safeTone === 'ink'
+              ? 'var(--kante-divider)'
+              : `color-mix(in srgb, ${toneHex} 28%, transparent)`,
+        }
+      : undefined;
 
   return (
     <span
       data-slot="kante-stamp"
+      data-variant={variant}
       title={title}
+      style={softStyle}
       className={cn(
         'inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-[4px] border px-2 py-0.5 font-mono text-[11px] font-bold leading-tight tabular-nums',
         variantClasses,
@@ -145,7 +174,8 @@ export const KanteStamp: React.FC<KanteStampProps> = ({
         <span
           aria-hidden="true"
           className={cn(
-            'h-[6px] w-[6px] shrink-0 rounded-[1.5px] border border-[#121826]',
+            'h-[6px] w-[6px] shrink-0 rounded-[1.5px]',
+            variant === 'soft' ? '' : 'border border-[var(--kante-divider)]',
             KANTE_PIP_BG[safeTone],
           )}
         />

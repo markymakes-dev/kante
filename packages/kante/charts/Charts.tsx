@@ -118,7 +118,7 @@ export function KanteChartTooltip({
 }) {
   if (!active || !payload || payload.length === 0) return null;
   return (
-    <div className="rounded-[8px] border-[1.5px] border-[var(--kante-border)] bg-[var(--kante-surface)] px-3 py-2 text-[12px] text-[var(--kante-ink)] shadow-[var(--kante-shadow-sm)]">
+    <div className="rounded-[8px] border-[length:var(--kante-edge-width)] border-[var(--kante-border-emphasis)] bg-[var(--kante-surface)] px-3 py-2 text-[12px] text-[var(--kante-ink)] shadow-[var(--kante-overlay-shadow)]">
       {label !== undefined ? (
         <p className="mb-1.5 font-mono text-[10.5px] font-bold uppercase tracking-wider text-[var(--kante-ink-muted)]">
           {label}
@@ -190,7 +190,7 @@ export function KanteBarChart({
               name={s.label}
               stackId={stacked ? 'stack' : undefined}
               fill={s.color ?? KANTE_CHART_COLORS[idx % KANTE_CHART_COLORS.length]}
-              stroke="#121826"
+              stroke="var(--kante-surface)"
               strokeWidth={1}
               radius={[4, 4, 0, 0]}
             />
@@ -370,7 +370,7 @@ export function KanteComposedChart({
           <XAxis dataKey={xKey} tick={AXIS_TICK} axisLine={{ stroke: 'var(--kante-divider)' }} tickLine={false} />
           <YAxis tick={AXIS_TICK} axisLine={false} tickLine={false} />
           <Tooltip content={<KanteChartTooltip formatValue={formatValue} />} />
-          <Bar dataKey={barKey} name={barLabel} fill={barColor} stroke="#121826" strokeWidth={1} radius={[4, 4, 0, 0]} />
+          <Bar dataKey={barKey} name={barLabel} fill={barColor} stroke="var(--kante-surface)" strokeWidth={1} radius={[4, 4, 0, 0]} />
           <Line type="monotone" dataKey={lineKey} name={lineLabel} stroke={lineColor} strokeWidth={2.5} dot={{ r: 3 }} />
         </ComposedChart>
       </ResponsiveContainer>

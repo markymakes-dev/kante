@@ -53,8 +53,8 @@ export function KanteTabs({
         className={cn(
           'relative flex max-w-full items-center gap-1 overflow-x-auto',
           variant === 'boxed'
-            ? 'rounded-[10px] border-[1.5px] border-[var(--kante-border)] bg-[var(--kante-surface-subtle)] p-1'
-            : 'border-b-[1.5px] border-[var(--kante-divider)]',
+            ? 'rounded-[10px] border-[length:var(--kante-edge-width)] border-[var(--kante-border)] bg-[var(--kante-surface-subtle)] p-1'
+            : 'border-b-[length:var(--kante-edge-width)] border-[var(--kante-divider)]',
         )}
       >
         {items.map((item) => (
@@ -65,7 +65,7 @@ export function KanteTabs({
             className={cn(
               'relative inline-flex min-h-[38px] shrink-0 items-center gap-2 whitespace-nowrap px-3.5 py-1.5 text-[13px] font-bold transition-colors cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed',
               variant === 'boxed'
-                ? 'rounded-[6px] text-[var(--kante-ink-muted)] data-[active]:border-[1.5px] data-[active]:border-[#121826] data-[active]:bg-[var(--kante-accent)] data-[active]:text-[var(--kante-accent-fg)] data-[active]:shadow-[1px_1px_0_var(--kante-shadow)]'
+                ? 'rounded-[6px] text-[var(--kante-ink-muted)] data-[active]:border-[length:var(--kante-edge-width)] data-[active]:border-[var(--kante-border-emphasis)] data-[active]:bg-[var(--kante-accent)] data-[active]:text-[var(--kante-accent-fg)] data-[active]:shadow-[var(--kante-cta-shadow)]'
                 : 'border-b-[2.5px] border-transparent text-[var(--kante-ink-muted)] hover:text-[var(--kante-ink)] data-[active]:border-[var(--kante-accent)] data-[active]:text-[var(--kante-ink)]',
             )}
           >
@@ -90,7 +90,7 @@ export function KanteTabs({
               initial={reduced ? false : { opacity: 0, y: 4 }}
               animate={{ opacity: 1, y: 0 }}
               transition={resolveKanteTransition('effectsDefault', reduced)}
-              className="rounded-[10px] border-[1.5px] border-[var(--kante-border)] bg-[var(--kante-surface)] p-4 text-[13.5px] text-[var(--kante-ink)]"
+              className="rounded-[10px] border-[length:var(--kante-edge-width)] border-[var(--kante-border)] bg-[var(--kante-surface)] p-4 text-[13.5px] text-[var(--kante-ink)]"
             >
               {item.content}
             </motion.div>
@@ -127,7 +127,7 @@ export function KanteAccordion({
       multiple={multiple}
       defaultValue={defaultValue}
       className={cn(
-        'divide-y divide-[var(--kante-border)] overflow-hidden rounded-[10px] border-[1.5px] border-[var(--kante-border)] bg-[var(--kante-surface)] shadow-[var(--kante-shadow-sm)]',
+        'divide-y divide-[var(--kante-divider)] overflow-hidden rounded-[10px] border-[length:var(--kante-edge-width)] border-[var(--kante-border)] bg-[var(--kante-surface)] shadow-[var(--kante-surface-shadow-sm)]',
         className,
       )}
     >
@@ -177,7 +177,7 @@ export function KanteCollapsible({
       data-slot="kante-collapsible"
       defaultOpen={defaultOpen}
       className={cn(
-        'overflow-hidden rounded-[8px] border-[1.5px] border-[var(--kante-border)] bg-[var(--kante-surface)]',
+        'overflow-hidden rounded-[8px] border-[length:var(--kante-edge-width)] border-[var(--kante-border)] bg-[var(--kante-surface)]',
         className,
       )}
     >

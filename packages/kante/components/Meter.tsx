@@ -56,7 +56,7 @@ export const KanteMeter: React.FC<KanteMeterProps> = ({
         aria-valuemax={100}
         aria-label={ariaLabel}
         className={cn(
-          'flex w-full overflow-hidden rounded-[4px] border-[1.5px] border-[var(--kante-border)] bg-[var(--kante-surface-subtle)]',
+          'flex w-full overflow-hidden rounded-[4px] border-[length:var(--kante-edge-width)] border-[var(--kante-border)] bg-[var(--kante-surface-subtle)]',
           size === 'compact' ? 'h-2.5' : 'h-3.5',
         )}
       >

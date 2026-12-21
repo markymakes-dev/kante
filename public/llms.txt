@@ -1,6 +1,6 @@
-# Kante Design System (`v1.0.0`)
+# Kante Design System (`v2.0.0`)
 
-> Swiss Neo-Brutalist Expressive Design System for React 19, Tailwind v4, Base UI, Motion, Recharts v3, and TanStack Table v9.
+> Dual-Mode Swiss Neo-Brutalist Design System (`Expressive` + `Workspace`) for React 19, Tailwind v4, Base UI, Motion, Recharts v3, and TanStack Table v9.
 > Live catalog: https://kante.levelupsids.bond
 > Registry (shadcn v4): https://kante.levelupsids.bond/registry.json
 > Source: https://github.com/markymakes-dev/kante
@@ -12,8 +12,9 @@
 4. **Null-safe `KanteNumberField`.** Never coerce `null` or `""` to `0` while editing. Backspace cleanly deletes `0`, focus on `0` auto-selects it, and `inputMode="decimal"` is required.
 5. **Spatial vs. Effects Motion Split.** Springs (`KANTE_MOTION.spatial*`) are strictly for geometry/position; zero-bounce cubic curves (`KANTE_MOTION.effects*`) are strictly for opacity/color/overlays. Honor OS `prefers-reduced-motion` and `[data-motion="reduce"]`.
 6. **Touch Target Floor & Mobile Safety.** Interactive mobile controls target `>= 44px` hit height and inputs set `max-width: 100%; min-width: 0` for zero horizontal overflow at `360px`.
-7. **Zero `!important` dark-mode overrides.** Use semantic `var(--kante-*)` tokens switched via `data-theme="light" | "dark"` and `data-accent="gold" | "cobalt" | "emerald" | "orange" | "crimson"`.
+7. **Matte Slate PCB Dark Mode (Zero `!important`).** Use semantic `var(--kante-*)` tokens switched via `data-theme="light" | "dark"` and `data-accent="gold" | "cobalt" | "emerald" | "orange" | "crimson"`. Resting borders in dark mode MUST use calm neutral silkscreen hairlines (`rgba(244,241,232,0.12)` in Workspace / `0.26` in Expressive) — NEVER map `--kante-border` to `var(--kante-accent)`.
 8. **Slot Hooks.** Every primitive emits `data-slot="kante-<name>"`.
+9. **Dual Surface Mode & Light Canvases.** Set `data-surface="expressive" | "workspace"` on `<html>` or any scoped container: `expressive` keeps `1.5px` ink borders + hard offset shadows for brand/action surfaces; `workspace` switches resting surfaces to `1px` quiet hairlines + zero offset shadows + compact ledger rows while keeping primary CTAs and active nav bold. Light polarity supports `data-canvas="paper" | "stone" | "chalk" | "swiss"`.
 
 ## Barrel Export (`packages/kante/index.ts`)
 - **Core Primitives (`Primitives.tsx`):** `KanteButton`, `KanteButtonGroup`, `KanteCopyButton`, `KanteCard`, `KanteCardHeader`, `KanteCardBody`, `KanteCardFooter`, `KanteKbd`, `KanteSeparator`, `KanteAvatar`, `KanteAvatarGroup`, `KanteScrollArea`
@@ -23,12 +24,12 @@
 - **Toast & Feedback (`Toast.tsx`, `Alert.tsx`, `EmptyState.tsx`):** `KanteToastProvider`, `useKanteToast`, `KanteAlert`, `KanteEmptyState`
 - **Progress & Loaders (`Progress.tsx`, `Meter.tsx`, `Stepper.tsx`):** `KanteProgress`, `KanteRadialProgress`, `KanteTopProgress`, `KanteLoader` (`hex-pulse` | `block-step` | `equalizer` | `dot-matrix` | `chamfer-ring` | `bars`), `KanteSkeleton` (`line` | `card` | `kpi` | `table`), `KanteBanner`, `KanteMeter`, `KanteStepper`
 - **Navigation & Wayfinding (`Navigation.tsx`, `Wayfinding.tsx`):** `KanteAppBar`, `KanteFloatingDock`, `KanteRailNav`, `KanteBreadcrumb`, `KantePagination`, `KanteDescriptionList`, `KanteTreeView`, `KanteCommandPalette`
-- **Badges (`Stamp.tsx`):** `KanteStamp`, `KanteSwatchLabel`
+- **Badges (`Stamp.tsx`):** `KanteStamp` (`variant="paper" | "soft" | "gold" | "ink" | "muted"`), `KanteSwatchLabel`
 - **Animated Icons (`icons/AnimatedIcons.tsx` — 16 pure SVG + Motion):** `KanteIconCheck`, `KanteIconCopy`, `KanteIconBell`, `KanteIconRefresh`, `KanteIconSunMoon`, `KanteIconLock`, `KanteIconTrash`, `KanteIconSend`, `KanteIconSearch`, `KanteIconSparkles`, `KanteIconUpload`, `KanteIconDownload`, `KanteIconChevron`, `KanteIconPlusMinus`, `KanteIconBolt`, `KanteIconShield`
 - **Tier 1 Micro-Charts (`charts/MicroCharts.tsx` — 0 deps):** `KanteSparkline`, `KanteBarList`, `KanteTracker`, `KanteHeatmap`, `KanteRadialGauge`, `KanteStatCard`
 - **Tier 2 Recharts v3 Suite (`charts/Charts.tsx`):** `KANTE_CHART_COLORS`, `KanteChartContainer`, `KanteChartTooltip`, `KanteBarChart`, `KanteLineChart`, `KanteAreaChart`, `KanteDonutChart`, `KanteComposedChart`
 - **Data Workspace (`DataWorkspace.tsx` — TanStack Table v9):** `KanteDataGrid`, `KanteFilterBar`, `KanteFilterChip`, `KanteTimeline`, `KanteDiffPill`, `KanteCalendar`, `KanteDateRangePicker`, `KanteCodeBlock`
-- **Page Blocks (`blocks/PageBlocks.tsx` — 6 blocks):** `KanteAuthBlock`, `KanteKpiBentoBlock`, `KanteSettingsBlock`, `KanteHeroBlock`, `KantePricingBlock`, `KanteErrorStateBlock`
+- **Page Blocks (`blocks/` — 7 blocks):** `KanteDashboardShowcaseBlock`, `KanteSurfaceCompareCard`, `KanteAuthBlock`, `KanteKpiBentoBlock`, `KanteSettingsBlock`, `KanteHeroBlock`, `KantePricingBlock`, `KanteErrorStateBlock`
 
 ## Minimal Usage
 ```tsx

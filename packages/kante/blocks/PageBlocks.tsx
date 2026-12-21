@@ -205,7 +205,7 @@ export function KanteHeroBlock({
     >
       <div className="max-w-xl space-y-4">
         <div className="flex flex-wrap gap-2">
-          <KanteStamp variant="gold">Kante v1.0</KanteStamp>
+          <KanteStamp variant="gold">Kante v2.0</KanteStamp>
           <KanteStamp tone="cobalt">55+ Primitives</KanteStamp>
         </div>
         <h2 className="font-display text-[28px] font-bold leading-[1.08] tracking-[-0.03em] sm:text-[38px] text-[var(--kante-ink)]">
@@ -257,10 +257,10 @@ export function KantePricingBlock({ className }: { className?: string }) {
         <div
           key={t.name}
           className={cn(
-            'flex flex-col justify-between gap-4 rounded-[10px] border-[1.5px] p-5',
+            'flex flex-col justify-between gap-4 rounded-[10px] border-[length:var(--kante-edge-width)] p-5',
             t.featured
-              ? 'border-[#121826] bg-[color-mix(in_srgb,var(--kante-gold)_16%,var(--kante-surface))] shadow-[var(--kante-shadow-md)]'
-              : 'border-[var(--kante-border)] bg-[var(--kante-surface)] shadow-[var(--kante-shadow-sm)]',
+              ? 'border-[var(--kante-border-emphasis)] bg-[color-mix(in_srgb,var(--kante-gold)_14%,var(--kante-surface))] shadow-[var(--kante-surface-shadow-md)]'
+              : 'border-[var(--kante-border)] bg-[var(--kante-surface)] shadow-[var(--kante-surface-shadow-sm)]',
           )}
         >
           <div className="space-y-3">
@@ -309,13 +309,13 @@ export function KanteErrorStateBlock({
     <div
       data-slot="kante-error-state-block"
       className={cn(
-        'flex flex-col items-center rounded-[12px] border-[1.5px] border-dashed border-[var(--kante-border)] bg-[var(--kante-surface)] px-6 py-10 text-center',
+        'flex flex-col items-center rounded-[12px] border-[length:var(--kante-edge-width)] border-dashed border-[var(--kante-border)] bg-[var(--kante-surface)] px-6 py-10 text-center',
         className,
       )}
     >
       <span
         aria-hidden="true"
-        className="kante-chamfer mb-4 inline-flex h-12 w-12 items-center justify-center border-[1.5px] border-[#121826] bg-[#FFE4E6] text-[#9F1239]"
+        className="kante-chamfer mb-4 inline-flex h-12 w-12 items-center justify-center border-[length:var(--kante-edge-width)] border-[color-mix(in_srgb,#9F1239_36%,transparent)] bg-[color-mix(in_srgb,#9F1239_14%,var(--kante-surface))] text-[var(--kante-crimson-text)]"
       >
         <ShieldAlert size={22} />
       </span>

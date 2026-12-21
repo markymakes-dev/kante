@@ -7,7 +7,7 @@
       "name": "kante-tokens",
       "type": "registry:style",
       "title": "Kante Tokens & Theme CSS",
-      "description": "W3C DTCG 2025.10 + 12-step OKLCH Paper Light / Obsidian Dark polarity, 5-ink Swiss accents, kinetic loader keyframes, and single-focus-ring base layer.",
+      "description": "W3C DTCG 2025.10 + Dual Surface Mode (Expressive/Workspace), 4 Light Canvas Materials, Matte Slate PCB Dark Mode, 5-ink Swiss accents, kinetic loader keyframes, and single-focus-ring base layer.",
       "files": [
         { "path": "packages/kante/tokens.css", "type": "registry:style" },
         { "path": "packages/kante/tokens.dtcg.json", "type": "registry:file", "target": "kante/tokens.dtcg.json" }
@@ -115,10 +115,13 @@
     {
       "name": "kante-blocks",
       "type": "registry:block",
-      "title": "Kante Page Blocks (6)",
-      "description": "Hero, KPI Bento, Auth, Settings, Pricing Tiers, and Error State copy-and-own sections.",
-      "registryDependencies": ["kante-primitives", "kante-pin-otp", "kante-toggle", "kante-micro-charts"],
-      "files": [{ "path": "packages/kante/blocks/PageBlocks.tsx", "type": "registry:block" }]
+      "title": "Kante Page Blocks (7)",
+      "description": "Console Dashboard Showcase, Side-by-Side Compare Card, Hero, KPI Bento, Auth, Settings, Pricing Tiers, and Error State copy-and-own sections.",
+      "registryDependencies": ["kante-primitives", "kante-pin-otp", "kante-toggle", "kante-micro-charts", "kante-charts", "kante-data-workspace", "kante-meter", "kante-sheet"],
+      "files": [
+        { "path": "packages/kante/blocks/PageBlocks.tsx", "type": "registry:block" },
+        { "path": "packages/kante/blocks/DashboardShowcaseBlock.tsx", "type": "registry:block" }
+      ]
     },
     {
       "name": "kante-stamp",

@@ -1,9 +1,9 @@
 {
   "name": "kante",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "private": false,
   "type": "module",
-  "description": "Kante — Swiss Neo-Brutalist Expressive Design System for React & Tailwind v4",
+  "description": "Kante — Dual-Mode Swiss Neo-Brutalist Design System (Expressive + Workspace) for React & Tailwind v4",
   "license": "MIT",
   "repository": {
     "type": "git",
