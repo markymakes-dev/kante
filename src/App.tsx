@@ -23,6 +23,7 @@ import {
 } from './docs/docsData';
 import { CommandSearch } from './docs/CommandSearch';
 import { ColorsPage, MotionPage, OverviewPage, TypographyPage } from './docs/FoundationsPages';
+import { CrewShowcaseLabPage } from './docs/CrewShowcaseLabPage';
 import { WorkspaceLabPage } from './docs/WorkspaceLabPage';
 import { renderComponentDoc } from './docs/ComponentsPages';
 import { BlocksPage } from './docs/BlocksPage';
@@ -222,6 +223,8 @@ export default function App() {
   const pageBody =
     page === 'overview' ? (
       <OverviewPage onNavigate={navigate} />
+    ) : page === 'crew-lab' ? (
+      <CrewShowcaseLabPage />
     ) : page === 'workspace-lab' ? (
       <WorkspaceLabPage
         surfaceMode={surfaceMode}
@@ -254,7 +257,7 @@ export default function App() {
       renderComponentDoc(page, reducedMotion)
     );
 
-  const isWidePage = page === 'workspace-lab' || page === 'blocks';
+  const isWidePage = page === 'crew-lab' || page === 'workspace-lab' || page === 'blocks';
 
   return (
     <KanteToastProvider>
@@ -287,7 +290,7 @@ export default function App() {
                 Kante
               </span>
               <KanteStamp variant="ink" showPip={false} className="hidden sm:inline-flex">
-                v2.0.0
+                v3.0.0
               </KanteStamp>
             </button>
           </div>

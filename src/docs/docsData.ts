@@ -1,5 +1,6 @@
 export type DocPageId =
   | 'overview'
+  | 'crew-lab'
   | 'workspace-lab'
   | 'colors'
   | 'typography'
@@ -137,7 +138,15 @@ export const DOC_PAGES: DocNavEntry[] = [
     title: 'Overview & Philosophy',
     section: 'Getting Started',
     description: 'Design manifesto, dual surface modes, quick start, and AI-ready links.',
-    keywords: ['home', 'intro', 'install', 'start', 'benchmark', 'swiss', 'neo-brutalism', 'v2'],
+    keywords: ['home', 'intro', 'install', 'start', 'benchmark', 'swiss', 'neo-brutalism', 'v2', 'v3'],
+  },
+  {
+    id: 'crew-lab',
+    title: 'Crew UI Lab (Dual Showcase)',
+    section: 'Getting Started',
+    description: 'Compare Hardware HUD (Devlets / Nothing OS) vs. Riso Print (free300), leaderboard podiums, and detached dock + Claim Volts patterns live.',
+    keywords: ['crew', 'devlets', 'nothing', 'riso', 'free300', 'hud', 'podium', 'leaderboard', 'dock', 'claim', 'volts', 'heatmap', 'doto', 'bricolage', 'v3'],
+    badge: 'v3.0',
   },
   {
     id: 'workspace-lab',

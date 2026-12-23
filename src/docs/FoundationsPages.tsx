@@ -50,8 +50,8 @@ export function OverviewPage({ onNavigate }: { onNavigate: (id: DocPageId) => vo
       <section className="space-y-5">
         <div className="flex flex-wrap items-center gap-2">
           <KanteStamp variant="gold">Dual-Mode Swiss Design System</KanteStamp>
-          <KanteStamp tone="cobalt">v2.0.0</KanteStamp>
-          <KanteStamp tone="emerald">Expressive + Workspace</KanteStamp>
+          <KanteStamp tone="cobalt">v3.0.0</KanteStamp>
+          <KanteStamp tone="emerald">HUD + Riso Lab</KanteStamp>
         </div>
 
         <h1 className="font-display text-[32px] font-bold leading-[1.06] tracking-[-0.03em] sm:text-[48px]">
@@ -68,18 +68,18 @@ export function OverviewPage({ onNavigate }: { onNavigate: (id: DocPageId) => vo
         <div className="flex flex-wrap gap-2.5 pt-1">
           <button
             type="button"
-            onClick={() => onNavigate('workspace-lab')}
+            onClick={() => onNavigate('crew-lab')}
             className="kante-btn kante-btn-accent min-h-[44px]"
           >
-            <span>Open Dashboard &amp; Material Lab</span>
+            <span>Open Crew UI Lab (v3.0)</span>
             <ArrowRight size={15} aria-hidden="true" />
           </button>
           <button
             type="button"
-            onClick={() => onNavigate('number-field')}
+            onClick={() => onNavigate('workspace-lab')}
             className="kante-btn kante-btn-surface min-h-[44px]"
           >
-            <span>Explore Components</span>
+            <span>Dashboard &amp; Material Lab</span>
           </button>
         </div>
       </section>

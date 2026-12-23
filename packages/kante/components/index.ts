@@ -48,3 +48,7 @@ export * from './Wayfinding';
 
 // Wave 3 — Data Workspace
 export * from './DataWorkspace';
+
+// v3.0.0 — Dual Showcase Primitives (Hardware HUD + Riso Print)
+export * from './HardwareHud';
+export * from './RisoExpressive';

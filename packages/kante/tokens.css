@@ -4,6 +4,9 @@
   --font-display: "Space Grotesk", "Inter", system-ui, sans-serif;
   --font-sans: "Inter", system-ui, -apple-system, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --font-riso: "Bricolage Grotesque", "Space Grotesk", system-ui, sans-serif;
+  --font-doto: "Doto", "JetBrains Mono", ui-monospace, monospace;
+  --font-dm-mono: "DM Mono", "JetBrains Mono", ui-monospace, monospace;
 }
 
 :root {
@@ -59,6 +62,35 @@
   --kante-crimson: #9F1239;
   --kante-crimson-text: #9F1239;
   --kante-slate: #475569;
+  --kante-cyan: #0891B2;
+  --kante-cyan-fill: #4FD3DC;
+
+  /* Riso Print spot-fill tokens (strictly zero purple/violet) */
+  --kante-riso-gold: #FFD23F;
+  --kante-riso-mint: #3CCF8E;
+  --kante-riso-cobalt: #7B95FF;
+  --kante-riso-coral: #FF6B5E;
+  --kante-riso-orange: #FF9A3C;
+  --kante-riso-cyan: #4FD3DC;
+
+  /* Hardware HUD tokens (Devlets / Nothing OS inspired) */
+  --kante-hud-dot: rgba(18, 24, 38, 0.14);
+  --kante-hud-obsidian: #18181A;
+  --kante-hud-obsidian-fg: #F4F4F5;
+  --kante-hud-obsidian-sub: #9C9CA4;
+  --kante-hud-obsidian-track: #303035;
+  --kante-hud-obsidian-hi: #27272B;
+  --kante-hud-light: #FFFFFF;
+  --kante-hud-light-fg: #121826;
+  --kante-hud-light-sub: #5E5E66;
+  --kante-hud-light-track: #DADADF;
+  --kante-hud-pill-row: #F0F1F4;
+  --kante-hud-dot-empty: #303035;
+  --kante-hud-light-shadow: 0 2px 10px rgba(18, 24, 38, 0.045);
+  --kante-hud-light-border: transparent;
+  --kante-hud-obsidian-border: transparent;
+  --kante-riso-dot: rgba(20, 20, 20, 0.075);
+  --kante-riso-paper-bg: #FBFAF7;
 
   /* Single-knob active accent (defaults to Gold) */
   --kante-accent: var(--kante-gold);
@@ -178,6 +210,25 @@
   --kante-border: rgba(244, 241, 232, 0.26);
   --kante-border-emphasis: rgba(244, 241, 232, 0.34);
   --kante-shadow: #000000;
+
+  /* Dark-mode Hardware HUD & Riso overrides (no !important) */
+  --kante-hud-dot: rgba(244, 244, 246, 0.11);
+  --kante-hud-obsidian: #18181A;
+  --kante-hud-obsidian-fg: #F4F4F5;
+  --kante-hud-obsidian-sub: #9C9CA4;
+  --kante-hud-obsidian-track: #303035;
+  --kante-hud-obsidian-hi: #27272B;
+  --kante-hud-obsidian-border: rgba(255, 255, 255, 0.10);
+  --kante-hud-light: #232938;
+  --kante-hud-light-fg: #F4F1E8;
+  --kante-hud-light-sub: #A3B1C6;
+  --kante-hud-light-track: #343C4E;
+  --kante-hud-pill-row: #1A202E;
+  --kante-hud-dot-empty: #2D313A;
+  --kante-hud-light-shadow: none;
+  --kante-hud-light-border: rgba(244, 241, 232, 0.10);
+  --kante-riso-dot: rgba(244, 239, 228, 0.06);
+  --kante-riso-paper-bg: #15130F;
   --kante-divider: rgba(244, 241, 232, 0.10);
 
   --kante-cobalt-text: #60A5FA;
@@ -545,4 +596,215 @@
   background: var(--kante-ink-muted);
   border: 1.5px solid var(--kante-surface-subtle);
   border-radius: 2px;
+}
+
+/* ============================================================================
+ * Kante v3.0.0 — Dual Showcase Utilities (Hardware HUD + Riso Print)
+ * Strictly scoped so v2.0 pages remain unaffected. Zero !important dark rules.
+ * ============================================================================ */
+
+.font-riso {
+  font-family: var(--font-riso);
+  font-optical-sizing: auto;
+}
+
+.font-doto {
+  font-family: var(--font-doto);
+  font-variant-numeric: tabular-nums;
+}
+
+.font-dm-mono {
+  font-family: var(--font-dm-mono);
+}
+
+/* Hardware HUD (Devlets / Nothing OS inspired) */
+.kante-dot-canvas {
+  background-color: var(--kante-paper);
+  background-image: radial-gradient(circle, var(--kante-hud-dot) 1.2px, transparent 1.3px);
+  background-size: 12px 12px;
+}
+
+[data-theme="light"] .kante-dot-canvas {
+  background-color: #EFEFF2;
+}
+
+[data-theme="dark"] .kante-dot-canvas {
+  background-color: #0B0B0D;
+}
+
+.kante-hud-obsidian {
+  background-color: var(--kante-hud-obsidian);
+  color: var(--kante-hud-obsidian-fg);
+  border: 1px solid var(--kante-hud-obsidian-border);
+}
+
+.kante-hud-light {
+  background-color: var(--kante-hud-light);
+  color: var(--kante-hud-light-fg);
+  border: 1px solid var(--kante-hud-light-border);
+  box-shadow: var(--kante-hud-light-shadow);
+}
+
+.kante-hud-pill-row {
+  background-color: var(--kante-hud-pill-row);
+}
+
+/* Riso Print (free300.pages.dev inspired) */
+.kante-riso-paper {
+  background-color: var(--kante-riso-paper-bg);
+  background-image: radial-gradient(var(--kante-riso-dot) 1px, transparent 1.3px);
+  background-size: 7px 7px;
+}
+
+/* Lock dark high-contrast ink inside vivid solid-color fills (both light & dark polarity) */
+.kante-on-fill {
+  --kante-ink: #121826;
+  --kante-ink-muted: #2D3542;
+  --kante-border: #121826;
+  --kante-surface: #FFFFFF;
+  color: #121826;
+}
+
+.kante-halftone {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.kante-halftone::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image: radial-gradient(rgba(18, 24, 38, 0.17) 1.1px, transparent 1.5px);
+  background-size: 6px 6px;
+  -webkit-mask-image: linear-gradient(140deg, transparent 42%, #000 100%);
+  mask-image: linear-gradient(140deg, transparent 42%, #000 100%);
+}
+
+.kante-riso-hl {
+  background-color: #F5C518;
+  color: #121826;
+  padding: 0 0.14em;
+  border-radius: 0.08em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+.kante-riso-tile {
+  border-radius: 20px;
+  transition: transform 0.2s cubic-bezier(0.2, 0.7, 0.2, 1), box-shadow 0.2s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.kante-riso-tile:hover {
+  transform: translate(-3px, -3px);
+  box-shadow: 6px 6px 0 var(--kante-border);
+}
+
+.kante-riso-tile:active {
+  transform: translate(0, 0);
+  box-shadow: 2px 2px 0 var(--kante-border);
+}
+
+.kante-ink-card {
+  border: 2px solid var(--kante-border);
+  border-radius: 18px;
+  background-color: var(--kante-surface);
+  color: var(--kante-ink);
+  box-shadow: 5px 5px 0 var(--kante-tile-ink, #121826);
+  transition: transform 0.15s cubic-bezier(0.2, 0.7, 0.2, 1), box-shadow 0.15s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.kante-ink-card:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 7px 7px 0 var(--kante-tile-ink, #121826);
+}
+
+.kante-riso-row {
+  position: relative;
+  overflow: hidden;
+  transition: background-color 0.15s ease;
+}
+
+.kante-riso-row::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 6px;
+  background-color: var(--kante-tile-ink, #F5C518);
+  opacity: 0;
+  transform: translateX(-6px);
+  transition: opacity 0.16s ease, transform 0.16s ease;
+}
+
+.kante-riso-row:hover {
+  background-color: color-mix(in srgb, var(--kante-tile-ink, #F5C518) 14%, var(--kante-surface));
+}
+
+.kante-riso-row:hover::before {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.kante-riso-sticker {
+  border: 2px solid #121826;
+  background-color: #FFD23F;
+  color: #121826;
+  box-shadow: 3px 3px 0 #121826;
+  transform: rotate(-10deg);
+  transition: transform 0.22s var(--kante-ease-bounce), box-shadow 0.2s ease;
+}
+
+.kante-riso-sticker:hover {
+  transform: rotate(6deg) scale(1.06);
+  box-shadow: 4px 4px 0 #121826;
+}
+
+/* v3.0.0 Motion keyframes */
+@keyframes kanteRise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes kanteSwap {
+  from {
+    opacity: 0;
+    transform: translateY(10px) rotate(-0.6deg);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes kantePop {
+  from {
+    opacity: 0;
+    transform: translateY(-8px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.kante-anim-rise {
+  animation: kanteRise 0.35s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.kante-anim-swap {
+  animation: kanteSwap 0.38s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.kante-anim-pop {
+  animation: kantePop 0.22s var(--kante-ease-snap) both;
 }
