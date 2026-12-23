@@ -713,6 +713,24 @@
   mask-image: linear-gradient(140deg, transparent 42%, #000 100%);
 }
 
+.kante-halftone-light {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.kante-halftone-light::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image: radial-gradient(rgba(247, 245, 238, 0.14) 1.1px, transparent 1.5px);
+  background-size: 6px 6px;
+  -webkit-mask-image: linear-gradient(140deg, transparent 40%, #000 100%);
+  mask-image: linear-gradient(140deg, transparent 40%, #000 100%);
+}
+
 .kante-riso-hl {
   background-color: #F5C518;
   color: #121826;

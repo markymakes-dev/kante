@@ -50,8 +50,8 @@ export function OverviewPage({ onNavigate }: { onNavigate: (id: DocPageId) => vo
       <section className="space-y-5">
         <div className="flex flex-wrap items-center gap-2">
           <KanteStamp variant="gold">Dual-Mode Swiss Design System</KanteStamp>
-          <KanteStamp tone="cobalt">v3.1.0</KanteStamp>
-          <KanteStamp tone="emerald">SIDS Modules Lab</KanteStamp>
+          <KanteStamp tone="cobalt">v3.2.0</KanteStamp>
+          <KanteStamp tone="emerald">Kante Fusion Lab</KanteStamp>
         </div>
 
         <h1 className="font-display text-[32px] font-bold leading-[1.06] tracking-[-0.03em] sm:text-[48px]">
@@ -71,7 +71,7 @@ export function OverviewPage({ onNavigate }: { onNavigate: (id: DocPageId) => vo
             onClick={() => onNavigate('crew-lab')}
             className="kante-btn kante-btn-accent min-h-[44px]"
           >
-            <span>Open Crew UI Lab (v3.1)</span>
+            <span>Open Crew UI Lab (v3.2)</span>
             <ArrowRight size={15} aria-hidden="true" />
           </button>
           <button

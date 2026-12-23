@@ -142,11 +142,11 @@ export const DOC_PAGES: DocNavEntry[] = [
   },
   {
     id: 'crew-lab',
-    title: 'Crew UI Lab (3 Versions)',
+    title: 'Crew UI Lab (Kante Fusion)',
     section: 'Getting Started',
-    description: 'Compare SIDS Modules (branded LevelUpSIDS), Hardware HUD (Devlets), and Riso Print (free300) with Committee Fund transparency, clean dock, and floating Claim Volts pill.',
-    keywords: ['crew', 'modules', 'sids', 'devlets', 'nothing', 'riso', 'free300', 'hud', 'bank', 'fund', 'receipt', 'podium', 'leaderboard', 'dock', 'claim', 'volts', 'heatmap', 'doto', 'bricolage', 'v3', 'v3.1'],
-    badge: 'v3.1',
+    description: 'Test Kante Fusion (80% Devlets / 15% Riso / 5% LevelUpSIDS), Bottom Search vs. 4-Tab Pill docks, Quick-Jump Search sheet, and Customize Home module ordering.',
+    keywords: ['crew', 'fusion', 'blend', 'modules', 'sids', 'devlets', 'nothing', 'riso', 'free300', 'hud', 'dock', 'search', 'customize', 'bank', 'fund', 'podium', 'leaderboard', 'claim', 'volts', 'v3.2'],
+    badge: 'v3.2',
   },
   {
     id: 'workspace-lab',

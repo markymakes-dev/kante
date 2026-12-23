@@ -55,3 +55,6 @@ export * from './RisoExpressive';
 
 // v3.1.0 — Branded LevelUpSIDS Hardware Modules
 export * from './KanteModules';
+
+// v3.2.0 — Kante Fusion (80/15/5 Blend + Dock Deliberation)
+export * from './KanteFusion';

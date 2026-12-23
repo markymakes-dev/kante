@@ -250,6 +250,14 @@
       "description": "LevelUpSIDS-branded modular cards: HexBoltMark, GoalRingCard, CommitteeFundCard (bank account & receipt transparency), UpcomingCard, QuickLauncher, ActionPill, and ModuleEmptyState.",
       "dependencies": ["lucide-react", "clsx", "tailwind-merge"],
       "files": [{ "path": "packages/kante/components/KanteModules.tsx", "type": "registry:ui" }]
+    },
+    {
+      "name": "kante-fusion",
+      "type": "registry:ui",
+      "title": "Kante Fusion (v3.2.0)",
+      "description": "80/15/5 blend of Devlets, Riso Print, and LevelUpSIDS: FusionHeroCard, FusionPodium, DetachedTabDock, QuickJumpSheet, and CustomizeModulesSheet.",
+      "dependencies": ["lucide-react", "clsx", "tailwind-merge"],
+      "files": [{ "path": "packages/kante/components/KanteFusion.tsx", "type": "registry:ui" }]
     }
   ]
 }
