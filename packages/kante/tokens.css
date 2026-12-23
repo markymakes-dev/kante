@@ -92,6 +92,21 @@
   --kante-riso-dot: rgba(20, 20, 20, 0.075);
   --kante-riso-paper-bg: #FBFAF7;
 
+  /* SIDS Modules tokens (v3.1.0 — Branded LevelUpSIDS Hardware Modules) */
+  --kante-sids-canvas: #F5F3EC;
+  --kante-sids-dot: rgba(18, 24, 38, 0.13);
+  --kante-sids-navy: #121826;
+  --kante-sids-navy-fg: #F7F5EE;
+  --kante-sids-navy-sub: #94A3B8;
+  --kante-sids-navy-hi: #1E293B;
+  --kante-sids-navy-border: transparent;
+  --kante-sids-light: #FFFFFF;
+  --kante-sids-light-fg: #121826;
+  --kante-sids-light-sub: #5B6678;
+  --kante-sids-light-border: rgba(18, 24, 38, 0.06);
+  --kante-sids-pill-row: #F1EFE8;
+  --kante-sids-light-shadow: 0 2px 10px rgba(18, 24, 38, 0.045);
+
   /* Single-knob active accent (defaults to Gold) */
   --kante-accent: var(--kante-gold);
   --kante-accent-hover: var(--kante-gold-hover);
@@ -229,6 +244,21 @@
   --kante-hud-light-border: rgba(244, 241, 232, 0.10);
   --kante-riso-dot: rgba(244, 239, 228, 0.06);
   --kante-riso-paper-bg: #15130F;
+
+  /* Dark-mode SIDS Modules overrides (zero !important) */
+  --kante-sids-canvas: #0E1117;
+  --kante-sids-dot: rgba(245, 197, 24, 0.10);
+  --kante-sids-navy: #141A26;
+  --kante-sids-navy-fg: #F4F1E8;
+  --kante-sids-navy-sub: #94A3B8;
+  --kante-sids-navy-hi: #1F293B;
+  --kante-sids-navy-border: rgba(244, 241, 232, 0.10);
+  --kante-sids-light: #1E2636;
+  --kante-sids-light-fg: #F4F1E8;
+  --kante-sids-light-sub: #A3B1C6;
+  --kante-sids-light-border: rgba(244, 241, 232, 0.10);
+  --kante-sids-pill-row: #141A26;
+  --kante-sids-light-shadow: none;
   --kante-divider: rgba(244, 241, 232, 0.10);
 
   --kante-cobalt-text: #60A5FA;
@@ -807,4 +837,31 @@
 
 .kante-anim-pop {
   animation: kantePop 0.22s var(--kante-ease-snap) both;
+}
+
+/* ============================================================================
+ * Kante v3.1.0 — SIDS Modules (LevelUpSIDS-Branded Hardware Modules)
+ * ============================================================================ */
+
+.kante-sids-canvas {
+  background-color: var(--kante-sids-canvas);
+  background-image: radial-gradient(circle, var(--kante-sids-dot) 1.15px, transparent 1.3px);
+  background-size: 12px 12px;
+}
+
+.kante-sids-navy {
+  background-color: var(--kante-sids-navy);
+  color: var(--kante-sids-navy-fg);
+  border: 1px solid var(--kante-sids-navy-border);
+}
+
+.kante-sids-light {
+  background-color: var(--kante-sids-light);
+  color: var(--kante-sids-light-fg);
+  border: 1px solid var(--kante-sids-light-border);
+  box-shadow: var(--kante-sids-light-shadow);
+}
+
+.kante-sids-pill-row {
+  background-color: var(--kante-sids-pill-row);
 }

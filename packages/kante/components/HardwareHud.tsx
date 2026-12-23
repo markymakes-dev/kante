@@ -397,7 +397,7 @@ export interface KanteFloatingClaimProps {
   state: ClaimPromoState;
   label?: string;
   rewardText?: string;
-  variant?: 'hud' | 'riso';
+  variant?: 'sids' | 'hud' | 'riso';
   onClaim?: () => void;
   onDismiss?: () => void;
   onExpand?: () => void;
@@ -414,13 +414,15 @@ export function KanteFloatingClaim({
   state,
   label = 'Claim Volts',
   rewardText = '+15V',
-  variant = 'hud',
+  variant = 'sids',
   onClaim,
   onDismiss,
   onExpand,
   className,
 }: KanteFloatingClaimProps) {
   if (state === 'claimed') return null;
+
+  const isRiso = variant === 'riso';
 
   if (state === 'collapsed') {
     return (
@@ -430,10 +432,10 @@ export function KanteFloatingClaim({
         data-slot="kante-floating-claim"
         aria-label={`${label} (${rewardText})`}
         className={cn(
-          'kante-anim-pop inline-flex h-11 w-11 items-center justify-center rounded-full border-[2px] border-[#121826] bg-[#F5C518] text-[#121826] cursor-pointer transition-transform hover:scale-105 active:scale-95',
-          variant === 'riso'
-            ? 'shadow-[3px_3px_0_#121826]'
-            : 'shadow-[0_4px_14px_rgba(18,24,38,0.22)]',
+          'kante-anim-pop inline-flex h-11 w-11 items-center justify-center rounded-full bg-[#F5C518] text-[#121826] cursor-pointer transition-transform hover:scale-105 active:scale-95',
+          isRiso
+            ? 'border-[2px] border-[#121826] shadow-[3px_3px_0_#121826]'
+            : 'border border-[#121826]/10 shadow-[0_8px_22px_rgba(18,24,38,0.22)]',
           className,
         )}
       >
@@ -446,10 +448,10 @@ export function KanteFloatingClaim({
     <div
       data-slot="kante-floating-claim"
       className={cn(
-        'kante-anim-pop inline-flex items-center gap-1 rounded-full border-[2px] border-[#121826] bg-[#F5C518] py-1 pl-3 pr-1 text-[#121826]',
-        variant === 'riso'
-          ? 'shadow-[4px_4px_0_#121826] -rotate-[1.2deg]'
-          : 'shadow-[0_6px_18px_rgba(18,24,38,0.22)]',
+        'kante-anim-pop inline-flex items-center gap-1 rounded-full bg-[#F5C518] py-1 pl-3 pr-1 text-[#121826]',
+        isRiso
+          ? 'border-[2px] border-[#121826] shadow-[4px_4px_0_#121826] -rotate-[1.2deg]'
+          : 'border border-[#121826]/10 shadow-[0_8px_22px_rgba(18,24,38,0.22)]',
         className,
       )}
     >
@@ -487,18 +489,20 @@ export interface KanteDetachedDockProps {
   onSearchClick?: () => void;
   onHomeClick?: () => void;
   hasUnread?: boolean;
+  /** Highlights which outer circle renders dark (Devlets active black/white swap). */
+  activeSlot?: 'menu' | 'home';
   /** Optional inline CIDS Gold claim chip tucked inside the center Search pill. */
   showInlineClaim?: boolean;
   inlineClaimLabel?: string;
   onClaimClick?: () => void;
-  variant?: 'hud' | 'riso';
+  variant?: 'sids' | 'hud' | 'riso';
   className?: string;
 }
 
 /**
  * Detached 3-piece mobile thumb dock inspired by Devlets:
- * `[Obsidian Circle Grid] [White Center Search Pill (+ optional inline Claim)] [White Circle Home]`
- * with elongated pagination dots directly above.
+ * `[Grid Circle] [Pure Search Pill] [Home Circle]` with active Black/White circle swap
+ * and elongated pagination dots directly above.
  */
 export function KanteDetachedDock({
   pageCount = 0,
@@ -509,13 +513,29 @@ export function KanteDetachedDock({
   onSearchClick,
   onHomeClick,
   hasUnread = false,
+  activeSlot = 'home',
   showInlineClaim = false,
   inlineClaimLabel = 'Claim',
   onClaimClick,
-  variant = 'hud',
+  variant = 'sids',
   className,
 }: KanteDetachedDockProps) {
   const isRiso = variant === 'riso';
+  const isSids = variant === 'sids';
+  const menuActive = activeSlot === 'menu';
+  const homeActive = activeSlot === 'home';
+
+  const darkCircleClass = isRiso
+    ? 'border-[2px] border-[var(--kante-border)] bg-[#121826] text-[#FFFFFF] shadow-[3px_3px_0_var(--kante-border)]'
+    : isSids
+      ? 'kante-sids-navy shadow-[0_4px_14px_rgba(18,24,38,0.16)]'
+      : 'kante-hud-obsidian';
+
+  const lightCircleClass = isRiso
+    ? 'border-[2px] border-[var(--kante-border)] bg-[var(--kante-surface)] text-[var(--kante-ink)] shadow-[3px_3px_0_var(--kante-border)]'
+    : isSids
+      ? 'kante-sids-light'
+      : 'kante-hud-light';
 
   return (
     <div data-slot="kante-detached-dock" className={cn('flex flex-col items-center gap-2.5', className)}>
@@ -536,7 +556,9 @@ export function KanteDetachedDock({
                   active
                     ? isRiso
                       ? 'w-5 bg-[#121826] dark:bg-[#F4EFE4]'
-                      : 'w-5 bg-[var(--kante-ink)]'
+                      : isSids
+                        ? 'w-5 bg-[#F5C518] ring-1 ring-[#121826]/20'
+                        : 'w-5 bg-[var(--kante-ink)]'
                     : 'w-[5px] bg-[var(--kante-ink)]/25 hover:bg-[var(--kante-ink)]/45',
                 )}
               />
@@ -550,17 +572,16 @@ export function KanteDetachedDock({
           type="button"
           onClick={onMenuClick}
           aria-label="Open Crew menu"
+          aria-pressed={menuActive}
           className={cn(
-            'relative inline-flex h-[48px] w-[48px] shrink-0 items-center justify-center rounded-full cursor-pointer transition-transform active:scale-95',
-            isRiso
-              ? 'border-[2px] border-[var(--kante-border)] bg-[#121826] text-[#FFFFFF] shadow-[3px_3px_0_var(--kante-border)]'
-              : 'kante-hud-obsidian',
+            'relative inline-flex h-[48px] w-[48px] shrink-0 items-center justify-center rounded-full cursor-pointer transition-all duration-200 active:scale-95',
+            menuActive ? darkCircleClass : lightCircleClass,
           )}
         >
           <LayoutGrid size={19} strokeWidth={2.1} aria-hidden="true" />
           {hasUnread ? (
             <span
-              className="absolute right-1.5 top-1.5 h-2.5 w-2.5 rounded-full border-2 border-[#18181A] bg-[#F5C518]"
+              className="absolute right-1.5 top-1.5 h-2.5 w-2.5 rounded-full border-2 border-[#121826] bg-[#F5C518]"
               aria-hidden="true"
             />
           ) : null}
@@ -571,7 +592,9 @@ export function KanteDetachedDock({
             'flex h-[48px] min-w-0 flex-1 items-center gap-2 rounded-full pl-3.5 pr-1.5',
             isRiso
               ? 'border-[2px] border-[var(--kante-border)] bg-[var(--kante-surface)] text-[var(--kante-ink)] shadow-[3px_3px_0_var(--kante-border)]'
-              : 'kante-hud-light',
+              : isSids
+                ? 'kante-sids-light'
+                : 'kante-hud-light',
           )}
         >
           <button
@@ -599,11 +622,10 @@ export function KanteDetachedDock({
           type="button"
           onClick={onHomeClick}
           aria-label="Go to Home"
+          aria-pressed={homeActive}
           className={cn(
-            'inline-flex h-[48px] w-[48px] shrink-0 items-center justify-center rounded-full cursor-pointer transition-transform active:scale-95',
-            isRiso
-              ? 'border-[2px] border-[var(--kante-border)] bg-[var(--kante-surface)] text-[var(--kante-ink)] shadow-[3px_3px_0_var(--kante-border)]'
-              : 'kante-hud-light',
+            'inline-flex h-[48px] w-[48px] shrink-0 items-center justify-center rounded-full cursor-pointer transition-all duration-200 active:scale-95',
+            homeActive ? darkCircleClass : lightCircleClass,
           )}
         >
           <Home size={19} strokeWidth={2.1} aria-hidden="true" />

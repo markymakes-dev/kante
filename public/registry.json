@@ -242,6 +242,14 @@
       "description": "free300-inspired halftone bento tiles, colored-shadow ink cards, spotlight cards with tilted stickers, crop-marked spectrum bars, 2-1-3 podium, and sticky self-rank list.",
       "dependencies": ["lucide-react", "clsx", "tailwind-merge"],
       "files": [{ "path": "packages/kante/components/RisoExpressive.tsx", "type": "registry:ui" }]
+    },
+    {
+      "name": "kante-modules",
+      "type": "registry:ui",
+      "title": "Kante SIDS Modules (v3.1.0)",
+      "description": "LevelUpSIDS-branded modular cards: HexBoltMark, GoalRingCard, CommitteeFundCard (bank account & receipt transparency), UpcomingCard, QuickLauncher, ActionPill, and ModuleEmptyState.",
+      "dependencies": ["lucide-react", "clsx", "tailwind-merge"],
+      "files": [{ "path": "packages/kante/components/KanteModules.tsx", "type": "registry:ui" }]
     }
   ]
 }

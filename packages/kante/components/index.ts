@@ -52,3 +52,6 @@ export * from './DataWorkspace';
 // v3.0.0 — Dual Showcase Primitives (Hardware HUD + Riso Print)
 export * from './HardwareHud';
 export * from './RisoExpressive';
+
+// v3.1.0 — Branded LevelUpSIDS Hardware Modules
+export * from './KanteModules';

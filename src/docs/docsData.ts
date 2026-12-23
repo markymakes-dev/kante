@@ -142,11 +142,11 @@ export const DOC_PAGES: DocNavEntry[] = [
   },
   {
     id: 'crew-lab',
-    title: 'Crew UI Lab (Dual Showcase)',
+    title: 'Crew UI Lab (3 Versions)',
     section: 'Getting Started',
-    description: 'Compare Hardware HUD (Devlets / Nothing OS) vs. Riso Print (free300), leaderboard podiums, and detached dock + Claim Volts patterns live.',
-    keywords: ['crew', 'devlets', 'nothing', 'riso', 'free300', 'hud', 'podium', 'leaderboard', 'dock', 'claim', 'volts', 'heatmap', 'doto', 'bricolage', 'v3'],
-    badge: 'v3.0',
+    description: 'Compare SIDS Modules (branded LevelUpSIDS), Hardware HUD (Devlets), and Riso Print (free300) with Committee Fund transparency, clean dock, and floating Claim Volts pill.',
+    keywords: ['crew', 'modules', 'sids', 'devlets', 'nothing', 'riso', 'free300', 'hud', 'bank', 'fund', 'receipt', 'podium', 'leaderboard', 'dock', 'claim', 'volts', 'heatmap', 'doto', 'bricolage', 'v3', 'v3.1'],
+    badge: 'v3.1',
   },
   {
     id: 'workspace-lab',

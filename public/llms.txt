@@ -1,4 +1,4 @@
-# Kante Design System (`v3.0.0`)
+# Kante Design System (`v3.1.0`)
 
 > Dual-Mode Swiss Neo-Brutalist Design System (`Expressive` + `Workspace`) for React 19, Tailwind v4, Base UI, Motion, Recharts v3, and TanStack Table v9.
 > Live catalog: https://kante.levelupsids.bond
@@ -32,6 +32,7 @@
 - **Page Blocks (`blocks/` — 7 blocks):** `KanteDashboardShowcaseBlock`, `KanteSurfaceCompareCard`, `KanteAuthBlock`, `KanteKpiBentoBlock`, `KanteSettingsBlock`, `KanteHeroBlock`, `KantePricingBlock`, `KanteErrorStateBlock`
 - **Hardware HUD (`HardwareHud.tsx` — v3.0.0):** `KanteHudDial`, `KanteHudMetricPill`, `KanteDotHeatmap`, `KanteHudStatusGroup`, `KanteDetachedDock`, `KanteFloatingClaim`
 - **Riso Print & Leaderboard (`RisoExpressive.tsx` — v3.0.0):** `KanteBentoTile`, `KanteInkCard`, `KanteSpotlightCard`, `KanteSpectrumBar`, `KantePodium`, `KanteRankedList`
+- **SIDS Modules (`KanteModules.tsx` — v3.1.0):** `KanteHexBoltMark`, `KanteGoalRingCard`, `KanteCommitteeFundCard`, `KanteUpcomingCard`, `KanteQuickLauncher`, `KanteActionPill`, `KanteModuleEmptyState`
 
 ## Minimal Usage
 ```tsx

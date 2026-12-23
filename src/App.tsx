@@ -290,7 +290,7 @@ export default function App() {
                 Kante
               </span>
               <KanteStamp variant="ink" showPip={false} className="hidden sm:inline-flex">
-                v3.0.0
+                v3.1.0
               </KanteStamp>
             </button>
           </div>

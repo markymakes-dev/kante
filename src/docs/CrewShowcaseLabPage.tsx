@@ -1,38 +1,49 @@
 import { useMemo, useState } from 'react';
 import {
   Award,
+  Bell,
   CalendarCheck,
   CheckSquare,
   Flame,
+  Landmark,
+  QrCode,
   Receipt,
   Sparkles,
   Users,
   Zap,
 } from 'lucide-react';
 import {
+  KanteActionPill,
   KanteBentoTile,
+  KanteCommitteeFundCard,
   KanteDetachedDock,
   KanteDotHeatmap,
   KanteFloatingClaim,
+  KanteGoalRingCard,
+  KanteHexBoltMark,
   KanteHudDial,
   KanteHudMetricPill,
   KanteHudStatusGroup,
   KanteInkCard,
+  KanteModuleEmptyState,
   KantePodium,
+  KanteQuickLauncher,
   KanteRankedList,
   KanteSpectrumBar,
   KanteSpotlightCard,
   KanteStamp,
+  KanteUpcomingCard,
   type ClaimPromoState,
   type KanteLeaderboardEntry,
   type KanteSpectrumSegment,
 } from '../../packages/kante/components';
 import { CodeBlock } from './CodeBlock';
 
-type LabViewMode = 'both' | 'hud' | 'riso';
-type LabScreen = 'home' | 'leaderboard';
+type LabKitId = 'sids' | 'hud' | 'riso';
+type LabViewMode = 'all' | LabKitId;
+type LabScreen = 'home' | 'leaderboard' | 'empty';
 type LabBoardScope = 'month' | 'semester' | 'committees';
-type DockClaimMode = 'inline' | 'floating' | 'collapsed' | 'claimed';
+type FloatingClaimMode = 'floating' | 'collapsed' | 'claimed';
 
 const CANONICAL_TRACK: KanteSpectrumSegment[] = [
   { id: 'starter', label: 'Starter', value: 20, color: '#CBD5E1', detail: '0% fee off · 0V' },
@@ -93,52 +104,56 @@ const COMMITTEE_RANKED: KanteLeaderboardEntry[] = [
   { id: 'c5', name: 'Secretariat', committee: '8 members · Co-op', committeeColor: '#4FD3DC', points: 2280 },
 ];
 
-const SNIPPET_HUD = `import {
-  KanteHudDial,
-  KanteHudMetricPill,
-  KanteDotHeatmap,
-  KanteHudStatusGroup,
+const SNIPPET_MODULES = `import {
+  KanteHexBoltMark,
+  KanteQuickLauncher,
+  KanteGoalRingCard,
+  KanteCommitteeFundCard,
+  KanteUpcomingCard,
+  KanteActionPill,
+  KanteModuleEmptyState,
   KanteDetachedDock,
   KanteFloatingClaim,
 } from './packages/kante/components';
 
-<div className="kante-dot-canvas p-4 space-y-3">
-  <KanteHudDial value={58} tone="obsidian" accentColor="#F5C518" label="Volts" sublabel="58%" icon={<Zap size={14} />} />
-  <KanteHudMetricPill tone="light" label="Volts earned" value="1,450" subtitle="Builder · 40% off" />
-  <KanteDotHeatmap title="Activity" levels={levels} accent="emerald" footerLabel="42 sparks & tasks" />
-  <KanteDetachedDock pageCount={4} activePageIndex={0} showInlineClaim onClaimClick={openSpark} />
-</div>`;
-
-const SNIPPET_RISO = `import {
-  KanteSpotlightCard,
-  KanteBentoTile,
-  KanteInkCard,
-  KanteSpectrumBar,
-  KantePodium,
-  KanteRankedList,
-} from './packages/kante/components';
-
-<div className="kante-riso-paper p-4 space-y-3">
-  <KanteSpotlightCard
-    tone="gold"
-    eyebrow="Logistics · Builder"
-    headline="1,450 Volts"
-    highlight="40% off"
-    ghostText="14"
-    stickerText="Claim +15V"
+<div className="kante-sids-canvas p-4 space-y-3">
+  <KanteGoalRingCard
+    title="Your Progress"
+    percent={58}
+    currentText="1,450V"
+    targetText="of 2,500V"
+    caption="Builder · 40% fee off · 50V to next step"
   />
-  <KanteSpectrumBar segments={tiers} leftCaption="6 TIERS · CANONICAL" rightCaption="2,500V MAX" />
-  <KanteBentoTile tone="emerald" indexLabel="01 · LIVE" icon={<CalendarCheck size={15} />} title="Check-In" subtitle="Open now" ghostText="01" />
+  <KanteCommitteeFundCard
+    committeeName="Logistics"
+    bankLabel="LandBank •••4821"
+    statusLabel="Active"
+    transferredAmount={10000}
+    expensesAmount={6200}
+    recentExpenses={expenses}
+  />
+  <KanteDetachedDock
+    variant="sids"
+    activeSlot="home"
+    pageCount={4}
+    activePageIndex={0}
+    searchPlaceholder="Search tasks & crew"
+  />
 </div>`;
+
+const SNIPPET_HUD_RISO = `// Kit A (Hardware HUD) & Kit B (Riso Print) remain available
+import { KanteHudDial, KanteDotHeatmap, KanteHudStatusGroup } from './packages/kante/components';
+import { KanteSpotlightCard, KanteBentoTile, KanteInkCard } from './packages/kante/components';`;
 
 interface SparkPickerProps {
-  variant: 'hud' | 'riso';
+  variant: LabKitId;
   onPick: (award: number) => void;
   onClose: () => void;
 }
 
 function MiniSparkPicker({ variant, onPick, onClose }: SparkPickerProps) {
   const isRiso = variant === 'riso';
+  const isSids = variant === 'sids';
   const sparks = [
     { id: 1, reward: 15, label: 'Spark 1' },
     { id: 2, reward: 20, label: 'Spark 2' },
@@ -150,10 +165,12 @@ function MiniSparkPicker({ variant, onPick, onClose }: SparkPickerProps) {
       className={`kante-anim-pop absolute inset-x-3 bottom-[84px] z-30 p-3.5 ${
         isRiso
           ? 'rounded-[20px] border-[2px] border-[#121826] bg-[var(--kante-surface)] shadow-[5px_5px_0_#121826]'
-          : 'kante-hud-obsidian rounded-[26px] shadow-[0_14px_32px_rgba(0,0,0,0.4)]'
+          : isSids
+            ? 'kante-sids-navy rounded-[26px] shadow-[0_14px_32px_rgba(0,0,0,0.4)]'
+            : 'kante-hud-obsidian rounded-[26px] shadow-[0_14px_32px_rgba(0,0,0,0.4)]'
       }`}
     >
-      <div className="flex items-center justify-between gap-2 mb-2.5">
+      <div className="mb-2.5 flex items-center justify-between gap-2">
         <p className={`text-[12.5px] font-bold ${isRiso ? 'font-riso' : ''}`}>
           Pick today&apos;s Daily Spark
         </p>
@@ -187,12 +204,12 @@ function MiniSparkPicker({ variant, onPick, onClose }: SparkPickerProps) {
 }
 
 interface PhonePreviewProps {
-  variant: 'hud' | 'riso';
+  variant: LabKitId;
   screen: LabScreen;
   onChangeScreen: (next: LabScreen) => void;
   boardScope: LabBoardScope;
   onChangeBoardScope: (next: LabBoardScope) => void;
-  dockClaimMode: DockClaimMode;
+  floatingMode: FloatingClaimMode;
   volts: number;
   claimedToday: boolean;
   sparkAward: number | null;
@@ -210,7 +227,7 @@ function CrewPhonePreview({
   onChangeScreen,
   boardScope,
   onChangeBoardScope,
-  dockClaimMode,
+  floatingMode,
   volts,
   claimedToday,
   sparkAward,
@@ -222,75 +239,200 @@ function CrewPhonePreview({
   onExpandFloating,
 }: PhonePreviewProps) {
   const isRiso = variant === 'riso';
-  const showInlineClaim = !claimedToday && dockClaimMode === 'inline';
+  const isSids = variant === 'sids';
   const floatingState: ClaimPromoState =
-    claimedToday || dockClaimMode === 'claimed' || dockClaimMode === 'inline'
+    claimedToday || floatingMode === 'claimed'
       ? 'claimed'
-      : dockClaimMode === 'collapsed'
+      : floatingMode === 'collapsed'
         ? 'collapsed'
         : 'unclaimed';
 
   const activeTop3 = boardScope === 'month' ? MONTH_TOP3 : SEM_TOP3;
   const activeRest = boardScope === 'month' ? MONTH_REST : SEM_REST;
-  const pageIdx = screen === 'home' ? 0 : 3;
+  const pageIdx = screen === 'home' ? 0 : screen === 'empty' ? 1 : 3;
+  const activeSlot: 'menu' | 'home' = screen === 'home' ? 'home' : 'menu';
+  const pct = Math.min(100, Math.round((volts / 2500) * 100));
+
+  const kitBadge = isSids ? 'Kit C · Recommended' : isRiso ? 'Kit B' : 'Kit A';
+  const kitTitle = isSids
+    ? 'SIDS Modules'
+    : isRiso
+      ? 'Riso Print (free300)'
+      : 'Hardware HUD (Devlets)';
+  const kitMeta = isSids ? 'Navy + Gold + Doto' : isRiso ? 'Bricolage + DM Mono' : 'Doto + Inter';
+  const canvasClass = isSids
+    ? 'kante-sids-canvas'
+    : isRiso
+      ? 'kante-riso-paper'
+      : 'kante-dot-canvas';
+  const podiumVariant: 'hud' | 'riso' = isRiso ? 'riso' : 'hud';
 
   return (
-    <div className="mx-auto w-full max-w-[392px] min-w-0">
+    <div className="mx-auto w-full max-w-[380px] min-w-0">
       {/* Frame Label */}
       <div className="mb-2.5 flex items-center justify-between gap-2 px-1">
         <div className="flex min-w-0 items-center gap-2">
-          <KanteStamp variant={isRiso ? 'gold' : 'ink'} showPip={false}>
-            {isRiso ? 'Kit B' : 'Kit A'}
+          <KanteStamp variant={isSids || isRiso ? 'gold' : 'ink'} showPip={false}>
+            {kitBadge}
           </KanteStamp>
-          <span className="truncate font-display text-[14px] font-bold">
-            {isRiso ? 'Riso Print (free300)' : 'Hardware HUD (Devlets)'}
-          </span>
+          <span className="truncate font-display text-[14px] font-bold">{kitTitle}</span>
         </div>
-        <span className="shrink-0 font-dm-mono text-[10.5px] text-[var(--kante-ink-muted)]">
-          {isRiso ? 'Bricolage + DM Mono' : 'Doto + Geist/Inter'}
+        <span className="hidden shrink-0 font-dm-mono text-[10px] text-[var(--kante-ink-muted)] sm:inline">
+          {kitMeta}
         </span>
       </div>
 
       {/* Simulated Mobile Shell */}
       <div
-        className={`relative flex min-h-[670px] flex-col justify-between overflow-hidden rounded-[32px] border-[2px] border-[var(--kante-border)] ${
-          isRiso ? 'kante-riso-paper' : 'kante-dot-canvas'
-        }`}
+        className={`relative flex min-h-[700px] flex-col justify-between overflow-hidden rounded-[32px] border-[2px] border-[var(--kante-border)] ${canvasClass}`}
       >
         {/* Top App Bar */}
-        <div className="flex items-center justify-between gap-2 px-4 pt-3.5 pb-2">
+        <div className="flex items-center justify-between gap-2 px-4 pb-2 pt-3.5">
           <div className="flex min-w-0 items-center gap-2">
+            {isSids ? (
+              <KanteHexBoltMark size={26} />
+            ) : (
+              <span
+                className={`inline-flex h-7 w-7 shrink-0 items-center justify-center font-dm-mono text-[11px] font-bold ${
+                  isRiso
+                    ? 'rounded-[8px] border-[2px] border-[#121826] bg-[#F5C518] text-[#121826] shadow-[2px_2px_0_#121826]'
+                    : 'kante-hud-obsidian rounded-[9px]'
+                }`}
+              >
+                S
+              </span>
+            )}
             <span
-              className={`inline-flex h-7 w-7 shrink-0 items-center justify-center font-dm-mono text-[11px] font-bold ${
-                isRiso
-                  ? 'rounded-[8px] border-[2px] border-[#121826] bg-[#F5C518] text-[#121826] shadow-[2px_2px_0_#121826]'
-                  : 'kante-hud-obsidian rounded-[9px]'
-              }`}
-            >
-              S
-            </span>
-            <span
-              className={`truncate text-[15px] tracking-[-0.025em] text-[var(--kante-ink)] ${
+              className={`truncate text-[14.5px] tracking-[-0.025em] text-[var(--kante-ink)] ${
                 isRiso ? 'font-riso font-extrabold' : 'font-display font-bold'
               }`}
             >
-              Crew
+              {isSids ? 'LevelUpSIDS' : 'Crew'}
             </span>
+            {isSids ? (
+              <span className="kante-sids-navy rounded-[4px] px-1.5 py-0.5 font-dm-mono text-[9px] font-medium uppercase tracking-[0.06em]">
+                Crew
+              </span>
+            ) : null}
           </div>
 
-          <span className="shrink-0 font-dm-mono text-[10px] font-medium uppercase tracking-[0.06em] text-[var(--kante-ink-muted)]">
-            {screen === 'home' ? 'LOGISTICS · 1 / 4' : 'STANDINGS · 4 / 4'}
+          <span className="shrink-0 font-dm-mono text-[9.5px] font-medium uppercase tracking-[0.06em] text-[var(--kante-ink-muted)]">
+            {screen === 'home'
+              ? 'LOGISTICS · 1 / 4'
+              : screen === 'empty'
+                ? 'TASKS · 2 / 4'
+                : 'STANDINGS · 4 / 4'}
           </span>
         </div>
 
-        {/* Main Scrollable Screen Body */}
+        {/* Main Scrollable Body */}
         <div
-          className={`flex-1 space-y-3.5 px-3.5 pt-1 ${
-            floatingState !== 'claimed' ? 'pb-[132px]' : 'pb-[88px]'
+          className={`flex-1 space-y-3 px-3.5 pt-1 ${
+            floatingState !== 'claimed' ? 'pb-[138px]' : 'pb-[90px]'
           }`}
         >
-          {screen === 'home' ? (
-            isRiso ? (
+          {screen === 'empty' ? (
+            <div className="kante-anim-rise">
+              <KanteModuleEmptyState
+                title="No tasks yet"
+                description="Tasks assigned to you by your committee head show up here."
+                ctaLabel="Back to Home"
+                onCtaClick={() => onChangeScreen('home')}
+              />
+            </div>
+          ) : screen === 'home' ? (
+            isSids ? (
+              /* ====================== KIT C: SIDS MODULES HOME ====================== */
+              <div className="kante-anim-rise space-y-3">
+                {/* 5-Icon Midnight Navy Launcher Pill */}
+                <KanteQuickLauncher
+                  items={[
+                    { id: 'qr', label: 'Scan QR', icon: <QrCode size={17} strokeWidth={2.2} />, accent: '#F5C518' },
+                    { id: 'tasks', label: 'Tasks', icon: <CheckSquare size={17} strokeWidth={2.1} />, onClick: () => onChangeScreen('empty') },
+                    { id: 'podium', label: 'Leaderboard', icon: <Award size={17} strokeWidth={2.1} />, onClick: () => onChangeScreen('leaderboard') },
+                    { id: 'fund', label: 'Committee Fund', icon: <Landmark size={17} strokeWidth={2.1} /> },
+                    { id: 'alerts', label: 'Alerts', icon: <Bell size={17} strokeWidth={2.1} />, badge: true },
+                  ]}
+                />
+
+                {/* Goal Ring Card (Your Progress) */}
+                <KanteGoalRingCard
+                  title="Your Progress"
+                  icon={<Zap size={13} strokeWidth={2.4} />}
+                  percent={pct}
+                  currentText={`${volts.toLocaleString()}V`}
+                  targetText="of 2,500V"
+                  caption={
+                    claimedToday
+                      ? `Daily Spark +${sparkAward ?? 15}V claimed · Builder 40% off`
+                      : `Builder · 40% fee off · ${2500 - volts}V to Champion`
+                  }
+                />
+
+                {/* Compact Action Pill (morphs after Daily Spark claim) */}
+                <KanteActionPill
+                  claimed={claimedToday}
+                  title={claimedToday ? 'Daily Spark claimed' : 'Daily Spark ready'}
+                  subtitle={claimedToday ? 'Resets 12:00 AM PHT' : 'Pick 1 of 3 equal-odds sparks'}
+                  rewardText={claimedToday ? `+${sparkAward ?? 15}V` : '+15V'}
+                  onClick={claimedToday ? undefined : onOpenSpark}
+                />
+
+                {/* Committee Bank Account & Expense Transparency Module */}
+                <KanteCommitteeFundCard
+                  committeeName="Logistics"
+                  bankLabel="LandBank •••4821"
+                  statusLabel="Active"
+                  transferredAmount={10000}
+                  expensesAmount={6200}
+                  recentExpenses={[
+                    {
+                      id: 'e1',
+                      vendor: 'Tarpaulin printing',
+                      orNumber: '1042',
+                      uploadedBy: 'Juan',
+                      amount: 2400,
+                      verified: true,
+                    },
+                    {
+                      id: 'e2',
+                      vendor: 'Stage clamps & tape',
+                      orNumber: '1089',
+                      uploadedBy: 'Claire',
+                      amount: 1150,
+                      verified: false,
+                    },
+                  ]}
+                />
+
+                {/* Upcoming Events (Solid Gold LIVE top pill) */}
+                <KanteUpcomingCard
+                  title="Upcoming Events"
+                  icon={<CalendarCheck size={13} strokeWidth={2.2} />}
+                  events={[
+                    {
+                      id: 'ev1',
+                      countdown: 'LIVE',
+                      title: 'Intramurals Opening',
+                      detail: 'CHS Room · Login open now',
+                      isLive: true,
+                    },
+                    {
+                      id: 'ev2',
+                      countdown: '6d',
+                      title: 'T-Shirt Distribution',
+                      detail: 'Jan 4 · 8:00 AM – 4:00 PM',
+                    },
+                    {
+                      id: 'ev3',
+                      countdown: '14d',
+                      title: 'General Assembly',
+                      detail: 'Jan 12 · Gym Auditorium',
+                    },
+                  ]}
+                />
+              </div>
+            ) : isRiso ? (
               /* ====================== KIT B: RISO PRINT HOME ====================== */
               <div className="kante-anim-rise space-y-3.5">
                 <KanteSpotlightCard
@@ -314,7 +456,6 @@ function CrewPhonePreview({
                   }
                 />
 
-                {/* 2x2 Vivid Bento Tiles */}
                 <div className="grid grid-cols-2 gap-2.5">
                   <KanteBentoTile
                     tone="emerald"
@@ -343,15 +484,14 @@ function CrewPhonePreview({
                   />
                   <KanteBentoTile
                     tone="cyan"
-                    indexLabel="04 · BUDGET"
+                    indexLabel="04 · FUND"
                     icon={<Receipt size={15} strokeWidth={2.3} />}
-                    title="Receipts"
-                    subtitle="₱4,200 released"
+                    title="₱3,800 left"
+                    subtitle="LandBank •••4821"
                     ghostText="₱"
                   />
                 </div>
 
-                {/* Colored-Shadow Task Card */}
                 <KanteInkCard
                   tone="crimson"
                   indexLabel="DUE TODAY"
@@ -365,19 +505,18 @@ function CrewPhonePreview({
             ) : (
               /* ====================== KIT A: HARDWARE HUD HOME ====================== */
               <div className="kante-anim-rise space-y-3">
-                {/* 4 Circular Progress Dials */}
                 <div className="grid grid-cols-4 gap-2 pt-0.5">
                   <KanteHudDial
-                    size={68}
-                    value={Math.min(100, Math.round((volts / 2500) * 100))}
+                    size={66}
+                    value={pct}
                     tone="obsidian"
                     accentColor="#F5C518"
                     label="Volts"
-                    sublabel={`${Math.round((volts / 2500) * 100)}%`}
+                    sublabel={`${pct}%`}
                     icon={<Zap size={14} strokeWidth={2.4} />}
                   />
                   <KanteHudDial
-                    size={68}
+                    size={66}
                     value={100}
                     tone="light"
                     accentColor="#2563EB"
@@ -386,7 +525,7 @@ function CrewPhonePreview({
                     icon={<CalendarCheck size={14} strokeWidth={2.2} />}
                   />
                   <KanteHudDial
-                    size={68}
+                    size={66}
                     value={72}
                     tone="obsidian"
                     accentColor="#3CCF8E"
@@ -395,7 +534,7 @@ function CrewPhonePreview({
                     icon={<CheckSquare size={14} strokeWidth={2.2} />}
                   />
                   <KanteHudDial
-                    size={68}
+                    size={66}
                     value={64}
                     tone="light"
                     accentColor="#EA580C"
@@ -406,7 +545,6 @@ function CrewPhonePreview({
                   />
                 </div>
 
-                {/* Alternating White/Obsidian Metric Pills + Tall Dot-Matrix Heatmap */}
                 <div className="grid grid-cols-2 gap-2.5">
                   <div className="flex flex-col gap-2.5">
                     <KanteHudMetricPill
@@ -439,7 +577,6 @@ function CrewPhonePreview({
                   />
                 </div>
 
-                {/* Nested Pill Status Rows (`Deploys` pattern) */}
                 <KanteHudStatusGroup
                   title="Action queue"
                   icon={<CheckSquare size={13} strokeWidth={2.2} />}
@@ -472,9 +609,8 @@ function CrewPhonePreview({
               </div>
             )
           ) : (
-            /* ====================== LEADERBOARD SCREEN (BOTH KITS) ====================== */
+            /* ====================== LEADERBOARD SCREEN (ALL 3 KITS) ====================== */
             <div className="kante-anim-rise space-y-3">
-              {/* Scope Pills */}
               <div className="grid grid-cols-3 gap-1 rounded-full border border-[var(--kante-divider)] bg-[var(--kante-surface-subtle)] p-1">
                 {(
                   [
@@ -493,7 +629,9 @@ function CrewPhonePreview({
                         active
                           ? isRiso
                             ? 'border-[1.5px] border-[#121826] bg-[#FFD23F] font-bold text-[#121826]'
-                            : 'bg-[#18181A] font-bold text-[#F4F4F5]'
+                            : isSids
+                              ? 'kante-sids-navy font-bold'
+                              : 'bg-[#18181A] font-bold text-[#F4F4F5]'
                           : 'text-[var(--kante-ink-muted)] hover:text-[var(--kante-ink)]'
                       }`}
                     >
@@ -509,7 +647,9 @@ function CrewPhonePreview({
                     className={`p-3.5 ${
                       isRiso
                         ? 'rounded-[18px] border-[2px] border-[var(--kante-border)] bg-[var(--kante-surface)] shadow-[4px_4px_0_var(--kante-border)]'
-                        : 'kante-hud-obsidian rounded-[24px]'
+                        : isSids
+                          ? 'kante-sids-navy rounded-[24px]'
+                          : 'kante-hud-obsidian rounded-[24px]'
                     }`}
                   >
                     <div className="mb-2 flex items-center gap-2">
@@ -528,22 +668,25 @@ function CrewPhonePreview({
                   <KanteRankedList
                     entries={COMMITTEE_RANKED}
                     startRank={1}
-                    variant={variant}
+                    variant={podiumVariant}
                     unit="V"
                   />
                 </div>
               ) : (
                 <div className="space-y-3">
-                  <KantePodium topThree={activeTop3} variant={variant} unit="V" />
+                  <KantePodium topThree={activeTop3} variant={podiumVariant} unit="V" />
                   <KanteRankedList
                     entries={activeRest}
                     startRank={4}
-                    variant={variant}
+                    variant={podiumVariant}
                     unit="V"
                     stickySelfRank={{
                       rank: 14,
                       name: 'Juan Dela Cruz (You)',
-                      points: boardScope === 'month' ? 320 + (claimedToday ? (sparkAward ?? 15) : 0) : volts,
+                      points:
+                        boardScope === 'month'
+                          ? 320 + (claimedToday ? (sparkAward ?? 15) : 0)
+                          : volts,
                       nudgeText: '45V to pass #13',
                     }}
                   />
@@ -555,16 +698,12 @@ function CrewPhonePreview({
 
         {/* Mini Spark Picker Overlay */}
         {sparkOpen ? (
-          <MiniSparkPicker
-            variant={variant}
-            onPick={onClaimSpark}
-            onClose={onCloseSpark}
-          />
+          <MiniSparkPicker variant={variant} onPick={onClaimSpark} onClose={onCloseSpark} />
         ) : null}
 
-        {/* Floating Claim Volts Pill (Shopee-inspired option) */}
+        {/* Floating Claim Volts Pill (Shopee-inspired, cleanly above pagination dots) */}
         {floatingState !== 'claimed' ? (
-          <div className="pointer-events-none absolute inset-x-0 bottom-[88px] z-20 flex justify-end px-3.5">
+          <div className="pointer-events-none absolute inset-x-0 bottom-[90px] z-20 flex justify-end px-3.5">
             <div className="pointer-events-auto">
               <KanteFloatingClaim
                 state={floatingState}
@@ -579,23 +718,22 @@ function CrewPhonePreview({
           </div>
         ) : null}
 
-        {/* Detached 3-Piece Bottom Dock + Pagination Dots */}
+        {/* Pure Clean Detached 3-Piece Dock (zero inline Claim chip inside Search!) */}
         <div
           className="absolute inset-x-0 bottom-0 z-20 px-3.5 pb-3 pt-2"
           style={{
-            background:
-              'linear-gradient(to top, rgba(128,128,128,0.06), transparent)',
+            background: 'linear-gradient(to top, rgba(128,128,128,0.06), transparent)',
           }}
         >
           <KanteDetachedDock
             pageCount={4}
             activePageIndex={pageIdx}
-            onSelectPage={(idx) => onChangeScreen(idx === 3 ? 'leaderboard' : 'home')}
+            activeSlot={activeSlot}
+            onSelectPage={(idx) =>
+              onChangeScreen(idx === 0 ? 'home' : idx === 1 ? 'empty' : 'leaderboard')
+            }
             searchPlaceholder="Search tasks & crew"
             hasUnread={!claimedToday}
-            showInlineClaim={showInlineClaim}
-            inlineClaimLabel="Claim"
-            onClaimClick={onOpenSpark}
             onHomeClick={() => onChangeScreen('home')}
             onMenuClick={() => onChangeScreen(screen === 'home' ? 'leaderboard' : 'home')}
             variant={variant}
@@ -607,17 +745,18 @@ function CrewPhonePreview({
 }
 
 export function CrewShowcaseLabPage() {
-  const [viewMode, setViewMode] = useState<LabViewMode>('both');
+  const [viewMode, setViewMode] = useState<LabViewMode>('all');
+  const [mobileKit, setMobileKit] = useState<LabKitId>('sids');
   const [screen, setScreen] = useState<LabScreen>('home');
   const [boardScope, setBoardScope] = useState<LabBoardScope>('month');
-  const [dockClaimMode, setDockClaimMode] = useState<DockClaimMode>('inline');
+  const [floatingMode, setFloatingMode] = useState<FloatingClaimMode>('floating');
   const [volts, setVolts] = useState(1450);
   const [claimedToday, setClaimedToday] = useState(false);
   const [sparkAward, setSparkAward] = useState<number | null>(null);
   const [sparkOpen, setSparkOpen] = useState(false);
 
-  const handleSelectClaimMode = (next: DockClaimMode) => {
-    setDockClaimMode(next);
+  const handleSelectFloatingMode = (next: FloatingClaimMode) => {
+    setFloatingMode(next);
     setSparkOpen(false);
     if (next === 'claimed') {
       setClaimedToday(true);
@@ -634,30 +773,34 @@ export function CrewShowcaseLabPage() {
     setSparkAward(amount);
     setClaimedToday(true);
     setSparkOpen(false);
-    setDockClaimMode('claimed');
+    setFloatingMode('claimed');
   };
 
   const comparisonRows = useMemo(
     () => [
       {
-        axis: 'Visual Vibe',
-        hud: 'Calm Nothing OS / Braun hardware HUD; white vs. obsidian tiles on dot-matrix canvas.',
-        riso: 'Editorial print-shop energy (free300); vivid halftone tiles, thick borders, colored shadows.',
+        axis: 'Palette & Brand',
+        sids: 'Warm Paper #F5F3EC + Midnight Navy #121826 + CIDS Gold #F5C518 + 02 HEX BOLT.',
+        hud: 'Neutral cool gray #EFEFF2 + pure Obsidian #18181A (Devlets aesthetic).',
+        riso: 'Thick 2px borders + vivid halftone fills + tilted stickers (free300).',
       },
       {
-        axis: 'Typography',
-        hud: 'Doto dot-matrix KPI digits + Geist/Inter UI + DM Mono micro-labels.',
-        riso: 'Bricolage Grotesque 800 display + DM Mono catalog indices.',
+        axis: 'Committee Fund',
+        sids: 'Full transparency module (Bank •••4821, In Bank / Spent / Left, receipt rows).',
+        hud: 'Dial / status pill only (needs custom card).',
+        riso: 'Single cyan bento summary tile.',
       },
       {
-        axis: 'Best Strength',
-        hud: 'Zero visual clutter on 360px phones; effortless light/dark contrast; glanceable rings & heatmaps.',
-        riso: 'Unmistakable brand punch & joyful bentos; great for spotlights, stickers, and milestones.',
+        axis: 'Dock & Claim Pill',
+        sids: 'Pure Search pill + active Navy/White swap + borderless matte gold floating pill.',
+        hud: 'Pure Search pill + active Black/White swap + matte gold floating pill.',
+        riso: 'Pure Search pill + 2px bordered tilted floating pill.',
       },
       {
-        axis: 'Claim Volts Fit',
-        hud: 'Inline gold chip inside the center Search pill keeps zero overlap; disappears once claimed.',
-        riso: 'Tilted corner sticker or floating Riso pill feels natural on print cards; auto-vanishes on claim.',
+        axis: 'Best For Crew?',
+        sids: 'Best fit — unmistakable LevelUpSIDS identity with Devlets mobile clarity.',
+        hud: 'Strong baseline, feels slightly closer to Devlets than SIDS.',
+        riso: 'Fun for posters/catalogs, slightly loud for daily ops on 360px phones.',
       },
     ],
     [],
@@ -668,7 +811,7 @@ export function CrewShowcaseLabPage() {
     onChangeScreen: setScreen,
     boardScope,
     onChangeBoardScope: setBoardScope,
-    dockClaimMode,
+    floatingMode,
     volts,
     claimedToday,
     sparkAward,
@@ -676,8 +819,8 @@ export function CrewShowcaseLabPage() {
     onOpenSpark: () => setSparkOpen(true),
     onCloseSpark: () => setSparkOpen(false),
     onClaimSpark: handleClaimSpark,
-    onDismissFloating: () => setDockClaimMode('claimed'),
-    onExpandFloating: () => setDockClaimMode('floating'),
+    onDismissFloating: () => setFloatingMode('claimed'),
+    onExpandFloating: () => setFloatingMode('floating'),
   };
 
   return (
@@ -685,18 +828,17 @@ export function CrewShowcaseLabPage() {
       {/* Header */}
       <section className="space-y-3">
         <div className="flex flex-wrap items-center gap-2">
-          <KanteStamp variant="gold">v3.0.0 Lab</KanteStamp>
-          <KanteStamp tone="cobalt" showPip={false}>Dual Showcase</KanteStamp>
-          <KanteStamp tone="emerald" showPip={false}>Crew UI Preview</KanteStamp>
+          <KanteStamp variant="gold">v3.1.0 Lab</KanteStamp>
+          <KanteStamp tone="cobalt" showPip={false}>3-Way Comparison</KanteStamp>
+          <KanteStamp tone="emerald" showPip={false}>Kante Modules</KanteStamp>
         </div>
         <h1 className="font-riso text-[30px] font-extrabold leading-[1.04] tracking-[-0.035em] sm:text-[42px]">
-          Hardware HUD vs. Riso Print
+          SIDS Modules vs. HUD vs. Riso
         </h1>
         <p className="max-w-3xl text-[14.5px] leading-relaxed text-[var(--kante-ink-muted)]">
-          Compare both candidate aesthetics for <strong>LevelUpSIDS Crew</strong> live on your phone
-          before we touch the Crew app. Switch between <strong>Crew Home</strong> and{' '}
-          <strong>Leaderboard</strong>, toggle the <strong>Claim Volts</strong> dock pattern, and
-          tap <strong>Claim</strong> to test the live 3-spark flip and auto-hide flow.
+          Compare all <strong>3 Crew UI directions</strong> live with the clutter-free Search pill,
+          active dock circle swap, matte floating <strong>Claim Volts</strong> pill, and the new{' '}
+          <strong>Committee Fund</strong> bank-account transparency module.
         </p>
       </section>
 
@@ -707,28 +849,44 @@ export function CrewShowcaseLabPage() {
             1. Compare Kit
           </p>
           <div className="flex flex-wrap gap-1.5">
+            <button
+              type="button"
+              onClick={() => setViewMode('all')}
+              className={`hidden xl:inline-flex rounded-[8px] border-[1.5px] px-2.5 py-1.5 text-[12px] font-bold cursor-pointer ${
+                viewMode === 'all'
+                  ? 'border-[#121826] bg-[var(--kante-gold)] text-[#121826]'
+                  : 'border-[var(--kante-border)] bg-[var(--kante-surface)] text-[var(--kante-ink)] hover:bg-[var(--kante-surface-subtle)]'
+              }`}
+            >
+              All 3
+            </button>
             {(
               [
-                { id: 'both', label: 'Side-by-Side', hideOnMobile: true },
-                { id: 'hud', label: 'Hardware HUD', hideOnMobile: false },
-                { id: 'riso', label: 'Riso Print', hideOnMobile: false },
+                { id: 'sids', label: 'SIDS Modules' },
+                { id: 'hud', label: 'Hardware HUD' },
+                { id: 'riso', label: 'Riso Print' },
               ] as const
-            ).map((opt) => (
-              <button
-                key={opt.id}
-                type="button"
-                onClick={() => setViewMode(opt.id)}
-                className={`rounded-[8px] border-[1.5px] px-2.5 py-1.5 text-[12px] font-bold cursor-pointer ${
-                  opt.hideOnMobile ? 'hidden xl:inline-flex' : 'inline-flex'
-                } ${
-                  viewMode === opt.id
-                    ? 'border-[#121826] bg-[var(--kante-gold)] text-[#121826]'
-                    : 'border-[var(--kante-border)] bg-[var(--kante-surface)] text-[var(--kante-ink)] hover:bg-[var(--kante-surface-subtle)]'
-                }`}
-              >
-                {opt.label}
-              </button>
-            ))}
+            ).map((opt) => {
+              const activeDesktop = viewMode === opt.id;
+              const activeMobile = mobileKit === opt.id;
+              return (
+                <button
+                  key={opt.id}
+                  type="button"
+                  onClick={() => {
+                    setViewMode(opt.id);
+                    setMobileKit(opt.id);
+                  }}
+                  className={`rounded-[8px] border-[1.5px] px-2.5 py-1.5 text-[12px] font-bold cursor-pointer ${
+                    activeDesktop || activeMobile
+                      ? 'border-[#121826] bg-[var(--kante-gold)] text-[#121826]'
+                      : 'border-[var(--kante-border)] bg-[var(--kante-surface)] text-[var(--kante-ink)] hover:bg-[var(--kante-surface-subtle)]'
+                  }`}
+                >
+                  {opt.label}
+                </button>
+              );
+            })}
           </div>
         </div>
 
@@ -741,6 +899,7 @@ export function CrewShowcaseLabPage() {
               [
                 { id: 'home', label: 'Crew Home' },
                 { id: 'leaderboard', label: 'Leaderboard' },
+                { id: 'empty', label: 'Empty State' },
               ] as const
             ).map((opt) => (
               <button
@@ -761,12 +920,11 @@ export function CrewShowcaseLabPage() {
 
         <div className="space-y-1.5">
           <p className="font-dm-mono text-[10.5px] font-medium uppercase tracking-wider text-[var(--kante-ink-muted)]">
-            3. Claim Volts &amp; Dock
+            3. Floating Claim Pill
           </p>
           <div className="flex flex-wrap gap-1.5">
             {(
               [
-                { id: 'inline', label: 'Inline Chip' },
                 { id: 'floating', label: 'Floating Pill' },
                 { id: 'collapsed', label: 'Collapsed' },
                 { id: 'claimed', label: 'Claimed' },
@@ -775,9 +933,9 @@ export function CrewShowcaseLabPage() {
               <button
                 key={opt.id}
                 type="button"
-                onClick={() => handleSelectClaimMode(opt.id)}
+                onClick={() => handleSelectFloatingMode(opt.id)}
                 className={`rounded-[8px] border-[1.5px] px-2.5 py-1.5 text-[11.5px] font-bold cursor-pointer ${
-                  dockClaimMode === opt.id
+                  floatingMode === opt.id
                     ? 'border-[#121826] bg-[#F5C518] text-[#121826]'
                     : 'border-[var(--kante-border)] bg-[var(--kante-surface)] text-[var(--kante-ink)] hover:bg-[var(--kante-surface-subtle)]'
                 }`}
@@ -791,45 +949,47 @@ export function CrewShowcaseLabPage() {
 
       {/* Phone Showcase Area */}
       <section className="space-y-4">
-        {/* Mobile/Tablet: always single-column to guarantee 0px overflow on 360px */}
+        {/* Mobile/Tablet: strictly 1 phone column to guarantee 0px overflow on 360px */}
         <div className="xl:hidden">
-          <CrewPhonePreview
-            variant={viewMode === 'riso' ? 'riso' : 'hud'}
-            {...sharedProps}
-          />
+          <CrewPhonePreview variant={mobileKit} {...sharedProps} />
         </div>
 
-        {/* Desktop xl+: supports true side-by-side */}
+        {/* Desktop xl+: 2-col at 1280-1535px, 3-col at >=1536px */}
         <div
           className={`hidden xl:grid gap-6 ${
-            viewMode === 'both' ? 'grid-cols-2' : 'grid-cols-1'
+            viewMode === 'all' ? 'xl:grid-cols-2 2xl:grid-cols-3' : 'grid-cols-1'
           }`}
         >
-          {viewMode === 'both' || viewMode === 'hud' ? (
+          {viewMode === 'all' || viewMode === 'sids' ? (
+            <CrewPhonePreview variant="sids" {...sharedProps} />
+          ) : null}
+          {viewMode === 'all' || viewMode === 'hud' ? (
             <CrewPhonePreview variant="hud" {...sharedProps} />
           ) : null}
-          {viewMode === 'both' || viewMode === 'riso' ? (
+          {viewMode === 'all' || viewMode === 'riso' ? (
             <CrewPhonePreview variant="riso" {...sharedProps} />
           ) : null}
         </div>
       </section>
 
-      {/* Decision Matrix */}
+      {/* 3-Way Comparison Matrix */}
       <section className="space-y-3">
-        <h2 className="font-display text-[20px] font-bold">Side-by-Side Comparison</h2>
+        <h2 className="font-display text-[20px] font-bold">3-Version Comparison</h2>
         <div className="overflow-x-auto rounded-[10px] border-[1.5px] border-[var(--kante-border)] bg-[var(--kante-surface)]">
-          <table className="w-full min-w-[540px] border-collapse text-left text-[13px]">
+          <table className="w-full min-w-[680px] border-collapse text-left text-[13px]">
             <thead>
               <tr className="border-b border-[var(--kante-divider)] bg-[var(--kante-surface-subtle)] font-dm-mono text-[10.5px] uppercase tracking-wider text-[var(--kante-ink-muted)]">
                 <th className="px-4 py-2.5">Criterion</th>
-                <th className="px-4 py-2.5">Kit A · Hardware HUD (Devlets)</th>
-                <th className="px-4 py-2.5">Kit B · Riso Print (free300)</th>
+                <th className="px-4 py-2.5">Kit C · SIDS Modules (v3.1)</th>
+                <th className="px-4 py-2.5">Kit A · Hardware HUD</th>
+                <th className="px-4 py-2.5">Kit B · Riso Print</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-[var(--kante-divider)]">
               {comparisonRows.map((row) => (
                 <tr key={row.axis}>
                   <td className="px-4 py-3 font-bold">{row.axis}</td>
+                  <td className="px-4 py-3 text-[var(--kante-ink)]">{row.sids}</td>
                   <td className="px-4 py-3 text-[var(--kante-ink-muted)]">{row.hud}</td>
                   <td className="px-4 py-3 text-[var(--kante-ink-muted)]">{row.riso}</td>
                 </tr>
@@ -839,15 +999,15 @@ export function CrewShowcaseLabPage() {
         </div>
       </section>
 
-      {/* Usage Code */}
+      {/* Code Snippets */}
       <section className="grid gap-4 lg:grid-cols-2">
         <div className="space-y-2">
-          <h3 className="font-display text-[16px] font-bold">Hardware HUD Primitives</h3>
-          <CodeBlock code={SNIPPET_HUD} label="HardwareHud.tsx" language="tsx" />
+          <h3 className="font-display text-[16px] font-bold">Kante Modules (v3.1.0)</h3>
+          <CodeBlock code={SNIPPET_MODULES} label="KanteModules.tsx" language="tsx" />
         </div>
         <div className="space-y-2">
-          <h3 className="font-display text-[16px] font-bold">Riso Print Primitives</h3>
-          <CodeBlock code={SNIPPET_RISO} label="RisoExpressive.tsx" language="tsx" />
+          <h3 className="font-display text-[16px] font-bold">HUD &amp; Riso Presets (v3.0.0)</h3>
+          <CodeBlock code={SNIPPET_HUD_RISO} label="Presets" language="tsx" />
         </div>
       </section>
     </div>
